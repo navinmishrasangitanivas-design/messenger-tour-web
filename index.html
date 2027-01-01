@@ -1664,8 +1664,9 @@
     .profile-stat-box{background:var(--input-bg);border-radius:12px;padding:10px 12px;border:1px solid var(--border)}
     .profile-stat-val{font-size:18px;font-weight:900;color:var(--accent)}
     .profile-stat-lbl{font-size:11px;color:var(--muted);font-weight:600}
-    .profile-media-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-    .profile-media-thumb{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;cursor:pointer;background:var(--input-bg)}
+    .profile-media-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;width:100%}
+    .profile-media-thumb{width:100%;height:78px;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:10px;cursor:pointer;background:var(--input-bg);border:1px solid var(--border);transition:transform .12s ease}
+    .profile-media-thumb:hover{transform:scale(1.03)}
     .profile-info-row{padding:9px 0;border-bottom:1px solid var(--border)}
     .profile-info-lbl{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.4px}
     .profile-info-val{font-size:13.5px;font-weight:600;color:var(--text);margin-top:2px;word-break:break-word}
@@ -6130,10 +6131,15 @@
         const chunksRef = fb.fsMod.collection(fb.db, "statuses", username, "status_media", statusId, "chunks");
         const q = fb.fsMod.query(chunksRef, fb.fsMod.orderBy("idx"));
         const snap = await fb.fsMod.getDocs(q);
-        const pieces = snap.docs
-          .sort((a, b) => Number(a.data()?.idx ?? 0) - Number(b.data()?.idx ?? 0))
-          .map((d) => String(d.data()?.data || ""));
-        const resolved = pieces.join("");
+        const docs = snap.docs
+          .map((d) => d.data() || {})
+          .sort((a, b) => Number(a.idx ?? 0) - Number(b.idx ?? 0));
+        const expectedTotal = Number(docs[0]?.total || 0);
+        if (expectedTotal > 0 && docs.length < expectedTotal) {
+          console.warn("status_chunked incomplete", docs.length, "of", expectedTotal);
+          return "";
+        }
+        const resolved = docs.map((d) => String(d.data || "")).join("");
         if (resolved) statusMediaCache.set(raw, resolved);
         return resolved;
       } catch (err) {
@@ -6619,6 +6625,8 @@
         imgEl.classList.add("hidden");
         vidEl.classList.remove("hidden");
         muteBtn.classList.remove("hidden");
+        vidEl.loop = false;
+        vidEl.playsInline = true;
         vidEl.src = resolvedUrl;
         vidEl.currentTime = 0;
         vidEl.muted = false;
@@ -7315,6 +7323,7 @@
       mediaWrap.classList.toggle("hidden", !mediaUrls.length);
       mediaUrls.slice(-12).reverse().forEach((url, idx, arr) => {
         const img = document.createElement("img");
+        img.className = "profile-media-thumb";
         img.src = url;
         img.alt = "Shared media";
         img.loading = "lazy";
