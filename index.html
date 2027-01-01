@@ -1611,6 +1611,75 @@
       .apk-pill-label { display: none; }
       .call-local-pip { width: 96px; height: 132px; right: 12px; bottom: 118px; }
     }
+    /* === Home Status Strip === */
+    .home-status-strip{display:flex;gap:10px;overflow-x:auto;padding:8px 10px 10px;margin:-4px 0 8px;border-bottom:1px solid var(--border);scrollbar-width:thin}
+    .home-status-chip{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px;max-width:66px;cursor:pointer;background:transparent;border:none;color:var(--text);padding:0;flex-shrink:0}
+    .home-status-ring{position:relative;width:52px;height:52px;border-radius:50%;padding:2.5px;display:flex;align-items:center;justify-content:center;background:conic-gradient(#10b981,#6366f1,#10b981)}
+    .home-status-ring.seen{background:var(--border)}
+    .home-status-ring.empty{background:transparent;border:2px dashed var(--border)}
+    .home-status-ring-inner{width:100%;height:100%;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .home-status-plus{position:absolute;right:-1px;bottom:-1px;width:20px;height:20px;border-radius:50%;background:#10b981;color:#fff;border:2px solid var(--card);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+    .home-status-label{font-size:10.5px;font-weight:700;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+
+    /* === Status Video Stage === */
+    .story-stage video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000}
+    .story-loading-pill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:13px;font-weight:700;background:rgba(0,0,0,0.55);z-index:3;pointer-events:none}
+    .story-ctrl-btn{background:rgba(0,0,0,0.55);color:#fff;border:1px solid rgba(255,255,255,0.22);border-radius:999px;height:30px;padding:0 10px;font-size:11.5px;font-weight:700;cursor:pointer;z-index:5}
+    .story-privacy-badge{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.18);color:#fff;font-weight:700}
+
+    /* === Image Grouping Collage === */
+    .img-collage{display:grid;gap:3px;border-radius:12px;overflow:hidden;max-width:290px;margin-bottom:4px}
+    .img-collage.count-2{grid-template-columns:1fr 1fr}
+    .img-collage.count-3{grid-template-columns:1fr 1fr;grid-template-rows:120px 120px}
+    .img-collage.count-3 .collage-cell:first-child{grid-row:1 / span 2;height:100%}
+    .img-collage.count-4{grid-template-columns:1fr 1fr;grid-template-rows:120px 120px}
+    .collage-cell{position:relative;overflow:hidden;cursor:pointer;background:var(--input-bg);height:126px}
+    .collage-cell img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0!important;max-height:none!important}
+    .collage-more{position:absolute;inset:0;background:rgba(15,23,42,0.58);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+    /* === Lightbox Nav === */
+    .lb-nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,0.72);color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:22px;font-weight:800;cursor:pointer;z-index:110;display:flex;align-items:center;justify-content:center}
+    .lb-nav-btn.prev{left:18px}
+    .lb-nav-btn.next{right:18px}
+    .lb-counter{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.75);color:#fff;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:110}
+
+    /* === Improved To-Do UX === */
+    .todo-filter-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+    .todo-filter-pill{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
+    .todo-filter-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .todo-inline-add{display:flex;gap:5px;margin-top:8px}
+    .todo-inline-add input{flex:1;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);padding:0 8px;font-size:12px;min-width:0}
+    .todo-inline-add button{height:30px;padding:0 10px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
+    .todo-del-btn{border:none;background:transparent;color:#dc2626;cursor:pointer;font-size:13px;font-weight:800;padding:2px 5px;border-radius:6px;opacity:0.75}
+    .todo-del-btn:hover{opacity:1;background:rgba(220,38,38,0.1)}
+    .todo-jump-btn{border:1px solid var(--border);background:transparent;color:var(--accent);border-radius:8px;font-size:11px;font-weight:700;padding:2px 8px;cursor:pointer}
+
+    /* === Peer Profile Modal === */
+    .profile-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+    .profile-hero-avatar{cursor:zoom-in;border-radius:50%}
+    .profile-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .profile-act-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+    .profile-act-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .profile-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .profile-stat-box{background:var(--input-bg);border-radius:12px;padding:10px 12px;border:1px solid var(--border)}
+    .profile-stat-val{font-size:18px;font-weight:900;color:var(--accent)}
+    .profile-stat-lbl{font-size:11px;color:var(--muted);font-weight:600}
+    .profile-media-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+    .profile-media-thumb{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;cursor:pointer;background:var(--input-bg)}
+    .profile-info-row{padding:9px 0;border-bottom:1px solid var(--border)}
+    .profile-info-lbl{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.4px}
+    .profile-info-val{font-size:13.5px;font-weight:600;color:var(--text);margin-top:2px;word-break:break-word}
+    .header-clickable{cursor:pointer}
+    .header-clickable:hover .brand-title{color:var(--accent)}
+
+    /* === Auth QR Link Panel === */
+    .auth-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--input-bg);padding:4px;border-radius:12px;margin-bottom:14px}
+    .auth-mode-tab{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;height:36px;border-radius:9px;cursor:pointer}
+    .auth-mode-tab.active{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(15,23,42,0.12)}
+    .qr-link-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8px 0 4px}
+    .qr-canvas-box{width:214px;height:214px;padding:12px;border-radius:18px;background:#ffffff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(79,70,229,0.1)}
+    .pairing-code-box{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;font-weight:900;letter-spacing:3px;color:var(--accent);background:var(--input-bg);border:1.5px dashed var(--accent);border-radius:12px;padding:8px 18px;user-select:all}
+    .qr-steps{font-size:12px;color:var(--muted);line-height:1.55;text-align:left;background:var(--input-bg);padding:10px 12px;border-radius:12px;width:100%}
   </style>
 </head>
 <body>
@@ -1666,7 +1735,7 @@
     <!-- Main Stage -->
     <main class="main-stage">
       <div class="topbar">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <div id="headerProfileClickWrap" class="header-clickable" style="display:flex;align-items:center;gap:10px;min-width:0" title="View profile details">
           <button class="icon-btn" id="mobileMenuBtn" style="display:none" title="Chats Menu">☰</button>
           <div id="headerAvatarSlot" class="hidden"></div>
           <div style="min-width:0">
@@ -1701,36 +1770,63 @@
             </div>
           </div>
 
-          <div id="authNotice" class="msg-banner info">
-            Sign in with your <strong>email address and password</strong> to sync your chats, photos, and live calls.
-          </div>
-          <div id="authError" class="msg-banner err hidden"></div>
-
-          <div class="field">
-            <label for="loginIdentifier" id="identifierLabel">Email address (recommended)</label>
-            <input id="loginIdentifier" type="text" placeholder="you@example.com" autocomplete="username" />
-          </div>
-          <div class="field">
-            <label for="loginPassword">Password</label>
-            <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
-            <button type="button" class="pw-toggle" id="pwToggleBtn">Show</button>
-          </div>
-          <div class="field hidden" id="signupExtraFields">
-            <label for="signupUsername">Choose @username</label>
-            <input id="signupUsername" type="text" placeholder="letters, numbers, underscore" />
-          </div>
-          <div class="field hidden" id="signupNameField">
-            <label for="signupDisplayName">Display Name</label>
-            <input id="signupDisplayName" type="text" placeholder="Your name" />
+          <div class="auth-mode-tabs" role="tablist">
+            <button type="button" class="auth-mode-tab active" id="authTabEmailBtn">✉ Email Login</button>
+            <button type="button" class="auth-mode-tab" id="authTabQrBtn">▦ Link with Android</button>
           </div>
 
-          <div style="display:flex;justify-content:flex-end;margin:-6px 0 12px" id="forgotRow">
-            <button type="button" class="link-btn" id="forgotPwBtn">Forgot password?</button>
+          <div id="authEmailPane">
+            <div id="authNotice" class="msg-banner info">
+              Sign in with your <strong>email address and password</strong> to sync your chats, photos, and live calls.
+            </div>
+            <div id="authError" class="msg-banner err hidden"></div>
+
+            <div class="field">
+              <label for="loginIdentifier" id="identifierLabel">Email address (recommended)</label>
+              <input id="loginIdentifier" type="text" placeholder="you@example.com" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle" id="pwToggleBtn">Show</button>
+            </div>
+            <div class="field hidden" id="signupExtraFields">
+              <label for="signupUsername">Choose @username</label>
+              <input id="signupUsername" type="text" placeholder="letters, numbers, underscore" />
+            </div>
+            <div class="field hidden" id="signupNameField">
+              <label for="signupDisplayName">Display Name</label>
+              <input id="signupDisplayName" type="text" placeholder="Your name" />
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin:-6px 0 12px" id="forgotRow">
+              <button type="button" class="link-btn" id="forgotPwBtn">Forgot password?</button>
+            </div>
+
+            <div class="row-actions">
+              <button type="submit" class="primary-btn" id="authSubmitBtn" style="flex:1">Sign In</button>
+              <button type="button" class="secondary-btn" id="authToggleBtn">Create Account</button>
+            </div>
           </div>
 
-          <div class="row-actions">
-            <button type="submit" class="primary-btn" id="authSubmitBtn" style="flex:1">Sign In</button>
-            <button type="button" class="secondary-btn" id="authToggleBtn">Create Account</button>
+          <div id="authQrPane" class="qr-link-panel hidden">
+            <div class="qr-canvas-box">
+              <canvas id="linkQrCanvas" width="190" height="190" aria-label="QR Code for linking Android app"></canvas>
+              <div id="linkQrFallbackText" class="hidden" style="font-size:12px;color:#475569;font-weight:700;padding:8px">Use pairing code below</div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Or enter this unique pairing code</div>
+            <div class="pairing-code-box" id="linkPairingCodeDisplay">---- ----</div>
+            <div id="linkQrStatus" class="msg-banner info" style="width:100%;margin:0;text-align:center">Generating secure one-time link...</div>
+            <div class="qr-steps">
+              <strong>1.</strong> Open <strong>Messenger Tour</strong> on Android.<br />
+              <strong>2.</strong> Tap your avatar (top-right) &rarr; <strong>Link Device</strong> (or Settings &rarr; Active Sessions).<br />
+              <strong>3.</strong> Scan this QR code or type the pairing code above.
+            </div>
+            <div class="row-actions" style="width:100%">
+              <button type="button" class="secondary-btn" id="refreshLinkQrBtn" style="flex:1;height:38px;font-size:12.5px">↻ Refresh Code</button>
+              <button type="button" class="secondary-btn" id="copyPairingCodeBtn" style="flex:1;height:38px;font-size:12.5px">⧉ Copy Code</button>
+            </div>
+            <div style="font-size:11px;color:var(--muted)">No password is ever shared or stored. Manage linked devices anytime in Android Settings.</div>
           </div>
 
           <div class="auth-apk-box">
@@ -2013,7 +2109,7 @@
       <p class="lead">Expires automatically after 24 hours. Visible on both Web &amp; Android.</p>
       <div class="row-actions" style="margin-bottom:12px">
         <button type="button" class="rec-mode-btn active" id="statusModeTextBtn">✍ Text Story</button>
-        <button type="button" class="rec-mode-btn" id="statusModeImgBtn">🖼 Photo Story</button>
+        <button type="button" class="rec-mode-btn" id="statusModeImgBtn">🖼 Photo / Video</button>
       </div>
       <div id="statusTextWrap">
         <div class="field">
@@ -2023,13 +2119,25 @@
         <div class="swatch-row" id="statusSwatchRow"></div>
       </div>
       <div id="statusImgWrap" class="hidden">
-        <input type="file" id="statusFileInput" class="hidden" accept="image/*" />
-        <button type="button" class="secondary-btn" id="pickStatusImgBtn" style="width:100%;margin-bottom:10px">Choose Photo</button>
+        <input type="file" id="statusFileInput" class="hidden" accept="image/*,video/*" />
+        <button type="button" class="secondary-btn" id="pickStatusImgBtn" style="width:100%;margin-bottom:10px">Choose Photo or Video</button>
         <img id="statusImgPreview" class="hidden" alt="Status preview" style="width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:var(--input-bg);margin-bottom:10px" />
+        <video id="statusVideoPreview" class="hidden" controls playsinline style="width:100%;max-height:220px;border-radius:14px;background:#000;margin-bottom:10px"></video>
         <div class="field">
           <label for="statusCaptionInput">Caption (optional)</label>
           <input id="statusCaptionInput" type="text" placeholder="Add a caption..." />
         </div>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label for="statusPrivacySelect">Status Privacy</label>
+        <select id="statusPrivacySelect" style="width:100%;height:40px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);padding:0 12px;font-weight:600">
+          <option value="ALL">Everyone (All contacts)</option>
+          <option value="ONLY_SHARE_WITH">Only share with selected usernames...</option>
+        </select>
+      </div>
+      <div class="field hidden" id="statusAllowedWrap">
+        <label for="statusAllowedInput">Allowed @usernames (comma-separated)</label>
+        <input id="statusAllowedInput" type="text" placeholder="e.g. alice, bob" />
       </div>
       <div id="statusErr" class="msg-banner err hidden"></div>
       <div class="row-actions" style="justify-content:flex-end">
@@ -2044,19 +2152,29 @@
     <div class="story-viewer-card">
       <div class="story-progress-row" id="storyProgressRow"></div>
       <div class="story-header">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer" id="storyHeaderProfileTrigger">
           <div id="storyHeaderAvatar"></div>
           <div style="min-width:0">
             <div id="storyHeaderName" style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-            <div id="storyHeaderTime" style="font-size:11px;opacity:0.85"></div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div id="storyHeaderTime" style="font-size:11px;opacity:0.85"></div>
+              <span class="story-privacy-badge hidden" id="storyPrivacyBadge"></span>
+            </div>
           </div>
         </div>
-        <button type="button" class="icon-btn" id="closeStoryViewerBtn" style="background:rgba(0,0,0,0.45);color:#fff;border:none">×</button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="story-ctrl-btn hidden" id="storyMuteBtn" title="Mute / Unmute video">🔇</button>
+          <button type="button" class="icon-btn" id="closeStoryViewerBtn" style="background:rgba(0,0,0,0.45);color:#fff;border:none">×</button>
+        </div>
       </div>
       <div class="story-stage">
         <div class="story-nav-zone prev" id="storyPrevZone"></div>
         <div class="story-nav-zone next" id="storyNextZone"></div>
+        <div class="story-loading-pill hidden" id="storyLoadingOverlay">
+          <div id="storyLoadingText">Loading story media...</div>
+        </div>
         <img id="storyViewerImg" alt="Story" />
+        <video id="storyViewerVideo" class="hidden" playsinline controls></video>
       </div>
       <div class="story-caption">
         <div id="storyCaptionText"></div>
@@ -2145,6 +2263,62 @@
       </div>
 
       <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div class="settings-title">Privacy &amp; Visibility</div>
+        <div class="settings-sub">Synced with Messenger Tour Android</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+          <div>
+            <label for="privLastSeenSelect" style="font-size:11px;font-weight:700;color:var(--muted)">Last Seen</label>
+            <select id="privLastSeenSelect" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;padding:0 8px">
+              <option value="EVERYONE">Everyone</option>
+              <option value="MY_CONTACTS">My Contacts</option>
+              <option value="NOBODY">Nobody</option>
+            </select>
+          </div>
+          <div>
+            <label for="privOnlineSelect" style="font-size:11px;font-weight:700;color:var(--muted)">Online Status</label>
+            <select id="privOnlineSelect" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;padding:0 8px">
+              <option value="EVERYONE">Everyone</option>
+              <option value="SAME_AS_LAST_SEEN">Same as Last Seen</option>
+            </select>
+          </div>
+          <div>
+            <label for="privPhotoSelect" style="font-size:11px;font-weight:700;color:var(--muted)">Profile Photo</label>
+            <select id="privPhotoSelect" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;padding:0 8px">
+              <option value="EVERYONE">Everyone</option>
+              <option value="MY_CONTACTS">My Contacts</option>
+              <option value="NOBODY">Nobody</option>
+            </select>
+          </div>
+          <div>
+            <label for="privAboutSelect" style="font-size:11px;font-weight:700;color:var(--muted)">About / Bio</label>
+            <select id="privAboutSelect" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;padding:0 8px">
+              <option value="EVERYONE">Everyone</option>
+              <option value="MY_CONTACTS">My Contacts</option>
+              <option value="NOBODY">Nobody</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+          <div>
+            <div style="font-size:13px;font-weight:700">Read Receipts</div>
+            <div style="font-size:11px;color:var(--muted)">Show blue double ticks when you read messages</div>
+          </div>
+          <button type="button" class="toggle-pill on" id="settingReadReceiptsToggle"><span class="toggle-knob"></span></button>
+        </div>
+        <div style="margin-top:6px">
+          <label for="privStatusDefaultSelect" style="font-size:11px;font-weight:700;color:var(--muted)">Default Status Privacy</label>
+          <select id="privStatusDefaultSelect" style="width:100%;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:600;padding:0 8px;margin-top:2px">
+            <option value="MY_CONTACTS">All contacts</option>
+            <option value="ONLY_SHARE_WITH">Only share with selected</option>
+          </select>
+        </div>
+        <div style="margin-top:6px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted)" id="blockedUsersHeading">Blocked Users (0)</div>
+          <div id="blockedUsersList" style="display:flex;flex-direction:column;gap:5px;margin-top:5px"></div>
+        </div>
+      </div>
+
+      <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px">
         <button type="button" class="secondary-btn" id="settingsOpenProfileBtn" style="width:100%">👤 Edit Profile &amp; Photo</button>
         <a class="primary-btn" style="width:100%" href="https://drive.google.com/uc?export=download&id=12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB" target="_blank" rel="noopener noreferrer">⬇ Download Android APK</a>
         <a class="secondary-btn" style="width:100%;text-decoration:none" href="https://www.ujjwaltehc.linkpc.net/messenger-tour" target="_blank" rel="noopener noreferrer">ℹ About Messenger Tour</a>
@@ -2219,9 +2393,69 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Full Profile Details Modal (Peer / Group / Channel) -->
+  <div class="modal-backdrop hidden" id="peerProfileModal" style="z-index:90">
+    <div class="card" style="max-height:90vh;overflow-y:auto">
+      <div class="profile-hero">
+        <div class="profile-hero-avatar" id="peerProfileAvatar" title="Tap to zoom photo"></div>
+        <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+          <h1 id="peerProfileName" style="margin:0;font-size:20px">Profile</h1>
+          <span id="peerProfileVerified" class="verified-dot hidden" title="Verified">✓</span>
+        </div>
+        <div id="peerProfileHandle" style="font-size:13px;color:var(--accent);font-weight:700"></div>
+        <div id="peerProfileStatus" style="font-size:12px;color:var(--muted);font-weight:600"></div>
+      </div>
+
+      <div class="profile-actions-grid" id="peerProfileActions">
+        <button type="button" class="profile-act-btn" id="peerActMsgBtn"><span>💬</span><span>Message</span></button>
+        <button type="button" class="profile-act-btn" id="peerActVoiceBtn"><span>📞</span><span>Voice Call</span></button>
+        <button type="button" class="profile-act-btn" id="peerActVideoBtn"><span>📹</span><span>Video Call</span></button>
+      </div>
+
+      <div class="profile-info-row">
+        <div class="profile-info-lbl" id="peerAboutLabel">About / Bio</div>
+        <div class="profile-info-val" id="peerProfileBio">—</div>
+      </div>
+
+      <div class="profile-info-row" id="peerExtraRow">
+        <div class="profile-info-lbl" id="peerExtraLabel">Account Info</div>
+        <div class="profile-info-val" id="peerExtraVal">—</div>
+      </div>
+
+      <div class="profile-stat-grid">
+        <div class="profile-stat-box">
+          <div class="profile-stat-val" id="peerStatMedia">0</div>
+          <div class="profile-stat-lbl">Shared Media</div>
+        </div>
+        <div class="profile-stat-box">
+          <div class="profile-stat-val" id="peerStatLinks">0</div>
+          <div class="profile-stat-lbl">Links &amp; Files</div>
+        </div>
+      </div>
+
+      <div id="peerMediaPreviewWrap" class="hidden" style="margin-bottom:12px">
+        <div class="profile-info-lbl">Recent Media</div>
+        <div class="profile-media-strip" id="peerMediaStrip"></div>
+      </div>
+
+      <div id="peerMembersWrap" class="hidden" style="margin-bottom:12px">
+        <div class="profile-info-lbl" id="peerMembersLabel">Members</div>
+        <div id="peerMembersList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+      </div>
+
+      <div class="row-actions" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap">
+        <button type="button" class="secondary-btn hidden" id="peerBlockBtn" style="color:#dc2626;border-color:rgba(220,38,38,0.35)">🚫 Block User</button>
+        <button type="button" class="primary-btn" id="closePeerProfileBtn" style="margin-left:auto">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Gallery Modal -->
   <div class="modal-backdrop lightbox hidden" id="lightboxModal">
+    <button type="button" class="lb-nav-btn prev hidden" id="lbPrevBtn" aria-label="Previous image">‹</button>
     <img id="lightboxImg" alt="Preview" />
+    <button type="button" class="lb-nav-btn next hidden" id="lbNextBtn" aria-label="Next image">›</button>
+    <div class="lb-counter hidden" id="lbCounter"></div>
   </div>
 
   <div class="toast hidden" id="toast"></div>
@@ -2520,6 +2754,90 @@
       return normalizeImageUrl(obj.profilePhotoUrl || obj.photoUrl || obj.avatarUrl || obj.profileImage || obj.imageUrl || "");
     }
 
+    function isUserContact(targetUsername) {
+      const me = cleanUser(currentUser?.username);
+      const other = cleanUser(targetUsername);
+      if (!me || !other) return false;
+      if (me === other) return true;
+      return allChats.some((c) => {
+        if (!c || String(c.id || "").startsWith("group_") || String(c.id || "").startsWith("channel_")) return false;
+        const parts = Array.isArray(c.participants) ? c.participants.map(cleanUser) : [];
+        return parts.includes(me) && parts.includes(other);
+      });
+    }
+
+    function isUserBlockedByMe(username) {
+      const target = cleanUser(username);
+      if (!target || !currentUser || !Array.isArray(currentUser.blockedUsers)) return false;
+      return currentUser.blockedUsers.map(cleanUser).includes(target);
+    }
+
+    function isMeBlockedByUser(uObj) {
+      const me = cleanUser(currentUser?.username);
+      if (!me || !uObj || !Array.isArray(uObj.blockedUsers)) return false;
+      return uObj.blockedUsers.map(cleanUser).includes(me);
+    }
+
+    function canViewerSeeUserField(targetUser, fieldName) {
+      if (!targetUser) return false;
+      const me = cleanUser(currentUser?.username);
+      const other = cleanUser(targetUser.username);
+      if (me && other && me === other) return true;
+      if (isMeBlockedByUser(targetUser)) return false;
+
+      const rawPolicy = (() => {
+        if (fieldName === "online") {
+          const op = String(targetUser.onlinePrivacy || "EVERYONE").toUpperCase();
+          return op === "SAME_AS_LAST_SEEN"
+            ? String(targetUser.lastSeenPrivacy || "EVERYONE").toUpperCase()
+            : op;
+        }
+        if (fieldName === "lastSeen") return String(targetUser.lastSeenPrivacy || "EVERYONE").toUpperCase();
+        if (fieldName === "photo") return String(targetUser.profilePhotoPrivacy || "EVERYONE").toUpperCase();
+        if (fieldName === "about") return String(targetUser.aboutPrivacy || "EVERYONE").toUpperCase();
+        return "EVERYONE";
+      })();
+
+      if (rawPolicy === "NOBODY") return false;
+      if (rawPolicy === "MY_CONTACTS") return isUserContact(other);
+      return true;
+    }
+
+    function getVisibleUserPhoto(uObj) {
+      if (!uObj) return "";
+      if (!canViewerSeeUserField(uObj, "photo")) return "";
+      return getUserPhoto(uObj);
+    }
+
+    function isUserOnlineVisible(uObj) {
+      if (!uObj) return false;
+      if (!canViewerSeeUserField(uObj, "online")) return false;
+      return Boolean(uObj.isOnline && (Date.now() - Number(uObj.lastSeenTimestamp || 0) < 180_000));
+    }
+
+    function formatLastSeenLabel(ts) {
+      const num = Number(ts || 0);
+      if (!num) return "Offline";
+      const diff = Date.now() - num;
+      if (diff < 60_000) return "Last seen just now";
+      if (diff < 3_600_000) return "Last seen " + Math.max(1, Math.floor(diff / 60_000)) + "m ago";
+      const d = new Date(num);
+      const today = new Date();
+      if (d.toDateString() === today.toDateString()) {
+        return "Last seen today at " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+      return "Last seen " + d.toLocaleDateString([], { month: "short", day: "numeric" });
+    }
+
+    function getVisibleUserStatusSubtitle(uObj, fallbackHandle) {
+      if (!uObj) return fallbackHandle ? ("@" + cleanUser(fallbackHandle)) : "";
+      if (isUserOnlineVisible(uObj)) return "Online";
+      if (canViewerSeeUserField(uObj, "lastSeen") && uObj.lastSeenTimestamp) {
+        return formatLastSeenLabel(uObj.lastSeenTimestamp);
+      }
+      return "@" + cleanUser(uObj.username || fallbackHandle);
+    }
+
     function findUserByUsername(username) {
       const key = cleanUser(username);
       if (!key) return null;
@@ -2691,9 +3009,13 @@
 
         fb.authMod.onAuthStateChanged(fb.auth, async (fbUser) => {
           if (!fbUser) {
+            // Check if a QR-linked Web session exists locally and is still active in Firestore
+            const restored = await tryRestoreLinkedWebSession();
+            if (restored) return;
             cleanupCallSession(false);
             cleanupSubscriptions();
             currentUser = null;
+            isLinkedWebSession = false;
             logoutBtn.classList.add("hidden");
             profileBtn.classList.add("hidden");
             renderSidebar();
@@ -2701,11 +3023,15 @@
             return;
           }
           try {
+            stopQrLinkFlow();
+            isLinkedWebSession = false;
+            try { localStorage.removeItem(LINKED_SESSION_KEY); } catch {}
             currentUser = await loadOrRecoverUserProfile(fbUser);
             logoutBtn.classList.remove("hidden");
             profileBtn.classList.remove("hidden");
             refreshMyProfileButtonAvatar();
             setConnectionStatus("@" + currentUser.username, "online");
+            await registerWebSession(currentUser, false);
             startSyncListeners();
             switchMode(activeMode);
           } catch (err) {
@@ -2883,6 +3209,7 @@
 
     logoutBtn.addEventListener("click", async () => {
       cleanupCallSession(false);
+      await revokeOwnWebSession();
       if (fb && currentUser) {
         try {
           await fb.fsMod.setDoc(
@@ -2891,8 +3218,13 @@
             { merge: true }
           );
         } catch {}
-        await fb.authMod.signOut(fb.auth);
+        try {
+          if (fb.auth.currentUser) await fb.authMod.signOut(fb.auth);
+        } catch {}
       }
+      isLinkedWebSession = false;
+      try { localStorage.removeItem(LINKED_SESSION_KEY); } catch {}
+      stopQrLinkFlow();
       cleanupSubscriptions();
       currentUser = null;
       logoutBtn.classList.add("hidden");
@@ -3912,25 +4244,47 @@
 
       const hb = setInterval(() => {
         if (!fb || !currentUser) return;
-        fsMod.setDoc(fsMod.doc(db, "users", currentUser.uid), { isOnline: true, lastSeenTimestamp: Date.now() }, { merge: true }).catch(() => {});
+        const now = Date.now();
+        fsMod.setDoc(fsMod.doc(db, "users", currentUser.uid), { isOnline: true, lastSeenTimestamp: now }, { merge: true }).catch(() => {});
+        const sid = getActiveWebSessionId();
+        if (sid) {
+          fsMod.setDoc(fsMod.doc(db, "users", currentUser.uid, "sessions", sid), { lastActiveAt: now, status: "active" }, { merge: true }).catch(() => {});
+        }
       }, 60_000);
       unsubs.push(() => clearInterval(hb));
 
+      // Watch this Web device's session doc so Android Settings -> Terminate immediately signs it out
+      watchOwnWebSession(currentUser.uid);
+
       unsubs.push(fsMod.onSnapshot(fsMod.collection(db, "users"), (snap) => {
         allUsers = snap.docs.map((d) => d.data()).filter((u) => u && u.username);
-        // Keep current user's photo synced if changed on Android!
+        // Keep current user's photo, profile & privacy settings synced with Android!
         const mine = allUsers.find((u) => cleanUser(u.username) === me);
-        if (mine && mine.profilePhotoUrl && mine.profilePhotoUrl !== currentUser.profilePhotoUrl) {
-          currentUser = { ...currentUser, profilePhotoUrl: mine.profilePhotoUrl, displayName: mine.displayName || currentUser.displayName };
-          refreshMyProfileButtonAvatar();
+        if (mine) {
+          const prevPhoto = currentUser.profilePhotoUrl;
+          currentUser = {
+            ...currentUser,
+            displayName: mine.displayName || currentUser.displayName,
+            bio: mine.bio !== undefined ? mine.bio : currentUser.bio,
+            profilePhotoUrl: mine.profilePhotoUrl || currentUser.profilePhotoUrl,
+            isVerified: Boolean(mine.isVerified),
+            lastSeenPrivacy: mine.lastSeenPrivacy || currentUser.lastSeenPrivacy || "EVERYONE",
+            onlinePrivacy: mine.onlinePrivacy || currentUser.onlinePrivacy || "EVERYONE",
+            profilePhotoPrivacy: mine.profilePhotoPrivacy || currentUser.profilePhotoPrivacy || "EVERYONE",
+            aboutPrivacy: mine.aboutPrivacy || currentUser.aboutPrivacy || "EVERYONE",
+            readReceiptsEnabled: mine.readReceiptsEnabled !== false,
+            defaultStatusPrivacy: mine.defaultStatusPrivacy || currentUser.defaultStatusPrivacy || "MY_CONTACTS",
+            blockedUsers: Array.isArray(mine.blockedUsers) ? mine.blockedUsers : (currentUser.blockedUsers || [])
+          };
+          if (currentUser.profilePhotoUrl !== prevPhoto) refreshMyProfileButtonAvatar();
+          if (!$("settingsModal").classList.contains("hidden")) syncSettingsUI();
         }
         if (selectedTarget && selectedTarget.type === "direct") {
           const partner = findUserByUsername(selectedTarget.otherUsername);
           if (partner) {
-            const isOnline = Boolean(partner.isOnline && (Date.now() - (partner.lastSeenTimestamp || 0) < 180_000));
-            selectedTarget.isOnline = isOnline;
-            selectedTarget.photoUrl = getUserPhoto(partner);
-            selectedTarget.statusSub = isOnline ? "Online" : ("@" + cleanUser(partner.username));
+            selectedTarget.isOnline = isUserOnlineVisible(partner);
+            selectedTarget.photoUrl = getVisibleUserPhoto(partner);
+            selectedTarget.statusSub = getVisibleUserStatusSubtitle(partner, selectedTarget.otherUsername);
             if (activeMode === "chat") {
               renderHeaderAvatar(selectedTarget);
               headerSub.textContent = selectedTarget.statusSub;
@@ -3958,7 +4312,7 @@
 
       unsubs.push(fsMod.onSnapshot(fsMod.collection(db, "statuses"), (snap) => {
         allStatuses = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if (activeTab === "status") renderSidebar();
+        if (activeTab === "status" || activeTab === "chats") renderSidebar();
       }, () => {}));
 
       // Live incoming calls listener
@@ -4035,6 +4389,8 @@
       let items = [];
 
       if (activeTab === "chats") {
+        // Home Screen Self + Contacts Status Strip (matching Android)
+        renderHomeStatusStrip(me);
         const myChats = allChats
           .filter((c) => !c.id.startsWith("group_") && !c.id.startsWith("channel_"))
           .filter((c) => Array.isArray(c.participants) && c.participants.map(cleanUser).includes(me))
@@ -4047,13 +4403,13 @@
           seen.add(other);
           const uObj = findUserByUsername(other);
           const unread = Number(c["unreadCount_" + me] || 0);
-          const online = Boolean(uObj?.isOnline && (Date.now() - (uObj.lastSeenTimestamp || 0) < 180_000));
+          const online = isUserOnlineVisible(uObj);
           items.push({
             type: "direct", id: other, chatId: getChatId(me, other),
             otherUsername: uObj?.username || other,
             title: uObj?.displayName || ("@" + other),
             subtitle: c.lastMessageText || "Tap to chat",
-            photoUrl: getUserPhoto(uObj),
+            photoUrl: getVisibleUserPhoto(uObj),
             isOnline: online,
             isVerified: Boolean(uObj?.isVerified),
             unread,
@@ -4068,9 +4424,9 @@
             type: "direct", id: cleanUser(u.username), chatId: getChatId(me, u.username),
             otherUsername: u.username,
             title: u.displayName || ("@" + u.username),
-            subtitle: "@" + cleanUser(u.username) + (u.bio ? " • " + u.bio : ""),
-            photoUrl: getUserPhoto(u),
-            isOnline: Boolean(u.isOnline && (Date.now() - (u.lastSeenTimestamp || 0) < 180_000)),
+            subtitle: "@" + cleanUser(u.username) + (canViewerSeeUserField(u, "about") && u.bio ? " • " + u.bio : ""),
+            photoUrl: getVisibleUserPhoto(u),
+            isOnline: isUserOnlineVisible(u),
             isVerified: Boolean(u.isVerified),
             unread: 0,
             time: u.lastSeenTimestamp || 0
@@ -4159,6 +4515,22 @@
 
         meta.appendChild(top); meta.appendChild(bottom);
         row.appendChild(meta);
+        if (activeTab === "people") {
+          const infoBtn = document.createElement("button");
+          infoBtn.type = "button";
+          infoBtn.className = "icon-btn";
+          infoBtn.style.width = "32px";
+          infoBtn.style.height = "32px";
+          infoBtn.style.fontSize = "14px";
+          infoBtn.style.flexShrink = "0";
+          infoBtn.title = "View full profile";
+          infoBtn.textContent = "ⓘ";
+          infoBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openPeerProfileModal(it);
+          });
+          row.appendChild(infoBtn);
+        }
         row.addEventListener("click", () => selectConversation(it));
         sidebarList.appendChild(row);
       }
@@ -4207,7 +4579,14 @@
       $("videoCallBtn").classList.toggle("hidden", target.type !== "direct");
       renderHeaderAvatar(target);
       headerTitle.textContent = target.title;
-      headerSub.textContent = target.isOnline ? "Online" : (target.type === "direct" ? "@" + cleanUser(target.otherUsername) : target.type.toUpperCase());
+      if (target.type === "direct") {
+        const partner = findUserByUsername(target.otherUsername);
+        target.statusSub = getVisibleUserStatusSubtitle(partner, target.otherUsername);
+        headerSub.textContent = target.statusSub;
+      } else {
+        target.statusSub = target.type.toUpperCase();
+        headerSub.textContent = target.statusSub;
+      }
       renderSidebar();
 
       if (msgUnsub) { try { msgUnsub(); } catch {} msgUnsub = null; }
@@ -4233,6 +4612,19 @@
           .filter((m) => !(m.deletedFor || []).map(cleanUser).includes(me));
         const liveIds = new Set(currentMessages.map((m) => m.id));
         pendingOptimistic = pendingOptimistic.filter((m) => !liveIds.has(m.id));
+        // Send read receipts only when readReceiptsEnabled !== false
+        if (target.type === "direct" && currentUser?.readReceiptsEnabled !== false) {
+          const unreadIncoming = currentMessages.filter((m) =>
+            cleanUser(m.senderUsername) !== me &&
+            !(Array.isArray(m.readBy) && m.readBy.map(cleanUser).includes(me))
+          );
+          unreadIncoming.slice(-15).forEach((m) => {
+            fsMod.updateDoc(
+              fsMod.doc(db, "chats", target.chatId, "messages", m.id),
+              { readBy: fsMod.arrayUnion(me) }
+            ).catch(() => {});
+          });
+        }
         renderMessages();
       }, (err) => {
         composerError.textContent = "Could not sync messages: " + friendlyAuthError(err);
@@ -4263,8 +4655,48 @@
         return;
       }
 
+      function isGroupableImageMsg(msg) {
+        if (!msg || msg.mediaType === "todo" || msg.mediaType === "location" || msg.mediaType === "poll" || msg.mediaType === "call") return false;
+        const u = String(msg.mediaUrl || "");
+        if (!u) return false;
+        const safe = u.startsWith("data:") ? u : (normalizeImageUrl(u) || (/^https?:\/\//i.test(u) ? u : ""));
+        if (!safe) return false;
+        return msg.mediaType === "image" || msg.mediaType === "gif" || safe.startsWith("data:image/");
+      }
+
+      // Build grouped render entries (group consecutive images from same sender within 2 min)
+      const groupedEntries = [];
+      for (let i = 0; i < combined.length; i++) {
+        const cur = combined[i];
+        const curDay = formatDayLabel(cur.timestamp);
+        if (isGroupableImageMsg(cur) && !cur.text && !cur.replyToText) {
+          const batch = [cur];
+          const sender = cleanUser(cur.senderUsername);
+          while (i + 1 < combined.length) {
+            const nxt = combined[i + 1];
+            const sameDay = formatDayLabel(nxt.timestamp) === curDay;
+            const sameSender = cleanUser(nxt.senderUsername) === sender;
+            const closeTime = Math.abs(Number(nxt.timestamp || 0) - Number(batch[batch.length - 1].timestamp || 0)) <= 120_000;
+            if (sameDay && sameSender && closeTime && isGroupableImageMsg(nxt) && !nxt.text && !nxt.replyToText) {
+              batch.push(nxt);
+              i++;
+            } else {
+              break;
+            }
+          }
+          if (batch.length > 1) {
+            groupedEntries.push({ isGroup: true, items: batch, lead: batch[batch.length - 1] });
+          } else {
+            groupedEntries.push({ isGroup: false, item: cur });
+          }
+        } else {
+          groupedEntries.push({ isGroup: false, item: cur });
+        }
+      }
+
       let lastDay = "";
-      for (const m of combined) {
+      for (const entry of groupedEntries) {
+        const m = entry.isGroup ? entry.lead : entry.item;
         const day = formatDayLabel(m.timestamp);
         if (day && day !== lastDay) {
           lastDay = day;
@@ -4272,6 +4704,56 @@
           sep.className = "day-sep";
           sep.textContent = day;
           messagesContainer.appendChild(sep);
+        }
+
+        if (entry.isGroup) {
+          const isOut = cleanUser(m.senderUsername) === me;
+          const row = document.createElement("div");
+          row.className = "bubble-row " + (isOut ? "out" : "in");
+          const b = document.createElement("div");
+          b.className = "bubble" + (isOut ? " out" : "");
+          if (selectedTarget && selectedTarget.type !== "direct" && !isOut) {
+            const s = document.createElement("div");
+            s.className = "bubble-sender";
+            s.textContent = "@" + (m.senderUsername || "user");
+            b.appendChild(s);
+          }
+          const urls = entry.items.map((it) => it.mediaUrl.startsWith("data:") ? it.mediaUrl : (normalizeImageUrl(it.mediaUrl) || it.mediaUrl));
+          const showCount = Math.min(urls.length, 4);
+          const collage = document.createElement("div");
+          collage.className = "img-collage count-" + showCount;
+          for (let ci = 0; ci < showCount; ci++) {
+            const cell = document.createElement("div");
+            cell.className = "collage-cell";
+            const img = document.createElement("img");
+            img.src = urls[ci];
+            img.alt = entry.items[ci].fileName || ("Photo " + (ci + 1));
+            cell.appendChild(img);
+            if (ci === 3 && urls.length > 4) {
+              const more = document.createElement("div");
+              more.className = "collage-more";
+              more.textContent = "+" + (urls.length - 4);
+              cell.appendChild(more);
+            }
+            cell.addEventListener("click", () => openLightboxGallery(urls, ci));
+            collage.appendChild(cell);
+          }
+          b.appendChild(collage);
+          const foot = document.createElement("div");
+          foot.className = "bubble-foot";
+          const countSpan = document.createElement("span");
+          countSpan.textContent = urls.length + " photos • " + formatTime(m.timestamp);
+          foot.appendChild(countSpan);
+          if (isOut) {
+            const tick = document.createElement("span");
+            tick.textContent = m._pending ? "◷" : ((m.readBy && m.readBy.length > 1) ? "✓✓" : "✓");
+            if (m.readBy && m.readBy.length > 1) tick.style.color = "#2563eb";
+            foot.appendChild(tick);
+          }
+          b.appendChild(foot);
+          row.appendChild(b);
+          messagesContainer.appendChild(row);
+          continue;
         }
 
         const isOut = cleanUser(m.senderUsername) === me;
@@ -4315,10 +4797,7 @@
             const img = document.createElement("img");
             img.src = safeMedia;
             img.alt = m.fileName || "Photo";
-            img.addEventListener("click", () => {
-              $("lightboxImg").src = safeMedia;
-              $("lightboxModal").classList.remove("hidden");
-            });
+            img.addEventListener("click", () => openLightboxGallery([safeMedia], 0));
             mediaWrap.appendChild(img);
           } else if (m.mediaType === "audio" || safeMedia.startsWith("data:audio/")) {
             const aud = document.createElement("audio");
@@ -4487,7 +4966,44 @@
       } catch (err) { showToast("Delete failed: " + friendlyAuthError(err)); }
     }
 
+    // --- Lightbox Gallery ---
+    let lbGallery = [];
+    let lbIndex = 0;
+    function renderLightboxFrame() {
+      if (!lbGallery.length) return;
+      $("lightboxImg").src = lbGallery[lbIndex];
+      const hasMulti = lbGallery.length > 1;
+      $("lbPrevBtn").classList.toggle("hidden", !hasMulti);
+      $("lbNextBtn").classList.toggle("hidden", !hasMulti);
+      $("lbCounter").classList.toggle("hidden", !hasMulti);
+      $("lbCounter").textContent = (lbIndex + 1) + " / " + lbGallery.length;
+    }
+    function openLightboxGallery(urls, startIdx = 0) {
+      lbGallery = (urls || []).filter(Boolean);
+      lbIndex = Math.max(0, Math.min(startIdx, lbGallery.length - 1));
+      if (!lbGallery.length) return;
+      renderLightboxFrame();
+      $("lightboxModal").classList.remove("hidden");
+    }
+    $("lbPrevBtn").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (lbGallery.length < 2) return;
+      lbIndex = (lbIndex - 1 + lbGallery.length) % lbGallery.length;
+      renderLightboxFrame();
+    });
+    $("lbNextBtn").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (lbGallery.length < 2) return;
+      lbIndex = (lbIndex + 1) % lbGallery.length;
+      renderLightboxFrame();
+    });
     $("lightboxModal").addEventListener("click", () => $("lightboxModal").classList.add("hidden"));
+    document.addEventListener("keydown", (ev) => {
+      if ($("lightboxModal").classList.contains("hidden")) return;
+      if (ev.key === "Escape") $("lightboxModal").classList.add("hidden");
+      else if (ev.key === "ArrowLeft") $("lbPrevBtn").click();
+      else if (ev.key === "ArrowRight") $("lbNextBtn").click();
+    });
 
     messageInput.addEventListener("input", () => {
       if (!fb || !currentUser || !selectedTarget) return;
@@ -5121,9 +5637,16 @@
       options.forEach((optText, i) => {
         const checkedBy = votes[String(i)] || "";
         const isDone = Boolean(checkedBy);
+        const rowWrap = document.createElement("div");
+        rowWrap.style.display = "flex";
+        rowWrap.style.alignItems = "center";
+        rowWrap.style.gap = "2px";
+
         const rowBtn = document.createElement("button");
         rowBtn.type = "button";
         rowBtn.className = "todo-item";
+        rowBtn.style.flex = "1";
+        rowBtn.style.minWidth = "0";
         const box = document.createElement("span");
         box.className = "todo-check" + (isDone ? " done" : "");
         box.textContent = isDone ? "✓" : "";
@@ -5142,9 +5665,82 @@
         }
         rowBtn.appendChild(box); rowBtn.appendChild(labelWrap);
         rowBtn.addEventListener("click", () => toggleTodoCheckbox(chatId, m, i));
-        wrap.appendChild(rowBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "todo-del-btn";
+        delBtn.title = "Remove task";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          deleteTodoTask(chatId, m, i);
+        });
+
+        rowWrap.appendChild(rowBtn);
+        rowWrap.appendChild(delBtn);
+        wrap.appendChild(rowWrap);
       });
+
+      const addRow = document.createElement("div");
+      addRow.className = "todo-inline-add";
+      const addIn = document.createElement("input");
+      addIn.type = "text";
+      addIn.placeholder = "Add a task...";
+      const addGo = document.createElement("button");
+      addGo.type = "button";
+      addGo.textContent = "+ Add";
+      const submitNewTask = () => {
+        const val = addIn.value.trim();
+        if (!val) return;
+        addIn.value = "";
+        addTodoTask(chatId, m, val);
+      };
+      addGo.addEventListener("click", submitNewTask);
+      addIn.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); submitNewTask(); }
+      });
+      addRow.appendChild(addIn);
+      addRow.appendChild(addGo);
+      wrap.appendChild(addRow);
       return wrap;
+    }
+
+    async function addTodoTask(chatId, msg, newTaskText) {
+      if (!fb || !currentUser || !chatId || !msg) return;
+      const nextOpts = [...(Array.isArray(msg.pollOptions) ? msg.pollOptions : []), newTaskText];
+      msg.pollOptions = nextOpts;
+      renderMessages();
+      if (activeTab === "todos") renderSidebar();
+      try {
+        await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "chats", chatId, "messages", msg.id), { pollOptions: nextOpts });
+      } catch (err) {
+        showToast("Could not add task: " + friendlyAuthError(err));
+      }
+    }
+
+    async function deleteTodoTask(chatId, msg, removeIdx) {
+      if (!fb || !currentUser || !chatId || !msg) return;
+      const oldOpts = Array.isArray(msg.pollOptions) ? msg.pollOptions : [];
+      const oldVotes = (msg.pollVotes && typeof msg.pollVotes === "object") ? msg.pollVotes : {};
+      const nextOpts = oldOpts.filter((_, i) => i !== removeIdx);
+      const nextVotes = {};
+      oldOpts.forEach((_, oldI) => {
+        if (oldI === removeIdx) return;
+        const newI = oldI > removeIdx ? oldI - 1 : oldI;
+        if (oldVotes[String(oldI)]) nextVotes[String(newI)] = oldVotes[String(oldI)];
+      });
+      msg.pollOptions = nextOpts;
+      msg.pollVotes = nextVotes;
+      renderMessages();
+      if (activeTab === "todos") renderSidebar();
+      try {
+        await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "chats", chatId, "messages", msg.id), {
+          pollOptions: nextOpts,
+          pollVotes: nextVotes
+        });
+      } catch (err) {
+        showToast("Could not delete task: " + friendlyAuthError(err));
+      }
     }
 
     function buildLocationBubbleNode(m) {
@@ -5288,6 +5884,7 @@
       if (activeTab === "todos") renderSidebar();
     }
 
+    let todoSidebarFilter = "all"; // "all" | "pending" | "completed"
     function renderTodosSidebar(me, q) {
       const addBtn = document.createElement("button");
       addBtn.type = "button";
@@ -5295,6 +5892,21 @@
       addBtn.textContent = "＋ Create To-Do List";
       addBtn.addEventListener("click", openTodoModal);
       sidebarList.appendChild(addBtn);
+
+      const filterRow = document.createElement("div");
+      filterRow.className = "todo-filter-row";
+      [["all", "All"], ["pending", "Pending"], ["completed", "Completed"]].forEach(([key, label]) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "todo-filter-pill" + (todoSidebarFilter === key ? " active" : "");
+        pill.textContent = label;
+        pill.addEventListener("click", () => {
+          todoSidebarFilter = key;
+          renderSidebar();
+        });
+        filterRow.appendChild(pill);
+      });
+      sidebarList.appendChild(filterRow);
 
       if (todosLoading && !allTodoRecords.length) {
         const loading = document.createElement("div");
@@ -5304,15 +5916,23 @@
         return;
       }
       const list = allTodoRecords.filter((rec) => {
+        const opts = Array.isArray(rec.msg.pollOptions) ? rec.msg.pollOptions : [];
+        const votes = (rec.msg.pollVotes && typeof rec.msg.pollVotes === "object") ? rec.msg.pollVotes : {};
+        const done = opts.filter((_, i) => Boolean(votes[String(i)])).length;
+        const isComplete = opts.length > 0 && done >= opts.length;
+        if (todoSidebarFilter === "pending" && isComplete) return false;
+        if (todoSidebarFilter === "completed" && !isComplete) return false;
         if (!q) return true;
         return (rec.msg.pollQuestion || "").toLowerCase().includes(q)
           || (rec.chatTitle || "").toLowerCase().includes(q)
-          || (rec.msg.pollOptions || []).some((x) => String(x).toLowerCase().includes(q));
+          || opts.some((x) => String(x).toLowerCase().includes(q));
       });
       if (!list.length) {
         const empty = document.createElement("div");
         empty.className = "empty-sidebar";
-        empty.textContent = "No To-Do lists yet. Create one to share and check off tasks live with Android!";
+        empty.textContent = todoSidebarFilter === "all"
+          ? "No To-Do lists yet. Create one to share and check off tasks live with Android!"
+          : ("No " + todoSidebarFilter + " To-Do lists.");
         sidebarList.appendChild(empty);
         return;
       }
@@ -5321,7 +5941,21 @@
         card.className = "sidebar-todo-card";
         const meta = document.createElement("div");
         meta.className = "sidebar-todo-meta";
-        meta.textContent = rec.chatTitle + " • " + formatTime(rec.msg.timestamp);
+        meta.style.display = "flex";
+        meta.style.alignItems = "center";
+        meta.style.justifyContent = "space-between";
+        meta.style.gap = "6px";
+        const metaTxt = document.createElement("span");
+        metaTxt.textContent = rec.chatTitle + " • " + formatTime(rec.msg.timestamp);
+        const jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.className = "todo-jump-btn";
+        jumpBtn.textContent = "Chat ↗";
+        jumpBtn.addEventListener("click", () => {
+          if (rec.target) selectConversation(rec.target);
+        });
+        meta.appendChild(metaTxt);
+        meta.appendChild(jumpBtn);
         card.appendChild(meta);
         card.appendChild(buildTodoBubbleNode(rec.msg, rec.chatId, true));
         sidebarList.appendChild(card);
@@ -5449,12 +6083,143 @@
       }
     });
 
-    // --- Status (Stories) ---
-    function getActiveStatusItems(group) {
+    // --- Status (Stories) with Chunked Video Reassembly & Home Strip ---
+    const statusMediaCache = new Map();
+    let statusPendingVideoFile = null;
+    let statusPendingVideoPreviewUrl = "";
+    let statusViewerVideoEl = $("storyViewerVideo");
+    let statusSlideToken = 0;
+
+    function canViewerSeeStatusItem(item, ownerUsername, me) {
+      if (!item) return false;
+      if (cleanUser(ownerUsername) === me) return true;
+      if (item.privacyMode !== "ONLY_SHARE_WITH") return true;
+      const allowed = Array.isArray(item.allowedUsernames) ? item.allowedUsernames.map(cleanUser) : [];
+      return allowed.includes(me);
+    }
+
+    function getActiveStatusItems(group, me = cleanUser(currentUser?.username)) {
       const now = Date.now();
+      const owner = group?.username || group?.id || "";
       return (Array.isArray(group?.items) ? group.items : [])
         .filter((it) => it && (!it.expiresAt || Number(it.expiresAt) > now))
+        .filter((it) => !me || canViewerSeeStatusItem(it, owner, me))
         .sort((a, b) => Number(a.timestamp || 0) - Number(b.timestamp || 0));
+    }
+
+    function isVideoStatusItem(item, resolvedUrl = "") {
+      if (String(item?.mediaType || "").toLowerCase() === "video") return true;
+      const u = String(resolvedUrl || item?.mediaUrl || "").toLowerCase();
+      return u.startsWith("data:video/") || /\.mp4(\?|$)|\.webm(\?|$)|\.mov(\?|$)/.test(u);
+    }
+
+    async function resolveStatusMediaUrl(item) {
+      const raw = String(item?.mediaUrl || "").trim();
+      if (!raw) return "";
+      if (!raw.startsWith("status_chunked:")) {
+        if (raw.startsWith("data:") || /^https?:\/\//i.test(raw)) return raw;
+        return normalizeImageUrl(raw) || raw;
+      }
+      if (statusMediaCache.has(raw)) return statusMediaCache.get(raw);
+      if (!fb) return "";
+      const parts = raw.split(":");
+      const username = cleanUser(parts[1] || "");
+      const statusId = (parts[2] || "").trim();
+      if (!username || !statusId) return "";
+      try {
+        const chunksRef = fb.fsMod.collection(fb.db, "statuses", username, "status_media", statusId, "chunks");
+        const q = fb.fsMod.query(chunksRef, fb.fsMod.orderBy("idx"));
+        const snap = await fb.fsMod.getDocs(q);
+        const pieces = snap.docs
+          .sort((a, b) => Number(a.data()?.idx ?? 0) - Number(b.data()?.idx ?? 0))
+          .map((d) => String(d.data()?.data || ""));
+        const resolved = pieces.join("");
+        if (resolved) statusMediaCache.set(raw, resolved);
+        return resolved;
+      } catch (err) {
+        console.warn("status_chunked fetch failed", err);
+        return "";
+      }
+    }
+
+    async function uploadStatusChunksToFirestore(usernameClean, statusId, fullDataUrl) {
+      const chunkSize = 480 * 1024;
+      const total = Math.ceil(fullDataUrl.length / chunkSize);
+      for (let i = 0; i < total; i++) {
+        const slice = fullDataUrl.slice(i * chunkSize, Math.min(fullDataUrl.length, (i + 1) * chunkSize));
+        await fb.fsMod.setDoc(
+          fb.fsMod.doc(fb.db, "statuses", usernameClean, "status_media", statusId, "chunks", String(i)),
+          { idx: i, data: slice, total }
+        );
+      }
+    }
+
+    function renderHomeStatusStrip(me) {
+      const strip = document.createElement("div");
+      strip.className = "home-status-strip";
+
+      const myGroup = allStatuses.find((g) => cleanUser(g.username || g.id) === me);
+      const myItems = getActiveStatusItems(myGroup, me);
+
+      // 1. Self ("My Status") chip with '+' add badge
+      const myChip = document.createElement("button");
+      myChip.type = "button";
+      myChip.className = "home-status-chip";
+      const myRing = document.createElement("div");
+      myRing.className = "home-status-ring" + (myItems.length ? "" : " empty");
+      const myInner = document.createElement("div");
+      myInner.className = "home-status-ring-inner";
+      myInner.appendChild(createAvatarNode(currentUser.displayName || currentUser.username, getUserPhoto(currentUser), false, 44));
+      myRing.appendChild(myInner);
+      const plusBadge = document.createElement("span");
+      plusBadge.className = "home-status-plus";
+      plusBadge.textContent = "+";
+      plusBadge.title = "Add status";
+      plusBadge.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openStatusPostModal();
+      });
+      myRing.appendChild(plusBadge);
+      const myLbl = document.createElement("span");
+      myLbl.className = "home-status-label";
+      myLbl.textContent = "My Status";
+      myChip.appendChild(myRing);
+      myChip.appendChild(myLbl);
+      myChip.addEventListener("click", () => {
+        if (myItems.length) openStoryViewer(myGroup, myItems);
+        else openStatusPostModal();
+      });
+      strip.appendChild(myChip);
+
+      // 2. Active contacts' status chips
+      const others = allStatuses
+        .filter((g) => cleanUser(g.username || g.id) !== me)
+        .map((g) => ({ group: g, items: getActiveStatusItems(g, me) }))
+        .filter((entry) => entry.items.length > 0)
+        .sort((a, b) => Number(b.group.lastUpdated || 0) - Number(a.group.lastUpdated || 0));
+
+      others.forEach(({ group, items }) => {
+        const uObj = findUserByUsername(group.username);
+        const allSeen = items.every((it) => Array.isArray(it.viewedBy) && it.viewedBy.map(cleanUser).includes(me));
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "home-status-chip";
+        const ring = document.createElement("div");
+        ring.className = "home-status-ring" + (allSeen ? " seen" : "");
+        const inner = document.createElement("div");
+        inner.className = "home-status-ring-inner";
+        inner.appendChild(createAvatarNode(uObj?.displayName || group.username, getVisibleUserPhoto(uObj) || normalizeImageUrl(group.userProfilePhotoUrl), false, 44));
+        ring.appendChild(inner);
+        const lbl = document.createElement("span");
+        lbl.className = "home-status-label";
+        lbl.textContent = (uObj?.displayName || group.username).split(" ")[0];
+        chip.appendChild(ring);
+        chip.appendChild(lbl);
+        chip.addEventListener("click", () => openStoryViewer(group, items));
+        strip.appendChild(chip);
+      });
+
+      sidebarList.appendChild(strip);
     }
 
     function renderStatusSidebar(me, q) {
@@ -5466,7 +6231,7 @@
       sidebarList.appendChild(addBtn);
 
       const myGroup = allStatuses.find((g) => cleanUser(g.username || g.id) === me);
-      const myItems = getActiveStatusItems(myGroup);
+      const myItems = getActiveStatusItems(myGroup, me);
 
       const myLabel = document.createElement("div");
       myLabel.className = "status-section-label";
@@ -5486,7 +6251,10 @@
       myTitle.textContent = "My Status";
       const mySub = document.createElement("div");
       mySub.className = "chat-preview";
-      mySub.textContent = myItems.length ? (myItems.length + " active • Tap to view") : "Tap to share a 24h status";
+      const vidCount = myItems.filter((it) => isVideoStatusItem(it)).length;
+      mySub.textContent = myItems.length
+        ? (myItems.length + " active" + (vidCount ? (" • " + vidCount + " video") : "") + " • Tap to view")
+        : "Tap to share a 24h status";
       myMeta.appendChild(myTitle); myMeta.appendChild(mySub);
       myRow.appendChild(myMeta);
       myRow.addEventListener("click", () => {
@@ -5497,7 +6265,7 @@
 
       const others = allStatuses
         .filter((g) => cleanUser(g.username || g.id) !== me)
-        .map((g) => ({ group: g, items: getActiveStatusItems(g) }))
+        .map((g) => ({ group: g, items: getActiveStatusItems(g, me) }))
         .filter((entry) => entry.items.length > 0)
         .filter((entry) => !q || String(entry.group.username || "").toLowerCase().includes(q))
         .sort((a, b) => Number(b.group.lastUpdated || 0) - Number(a.group.lastUpdated || 0));
@@ -5523,7 +6291,7 @@
         row.className = "chat-item";
         const ring = document.createElement("div");
         ring.className = "status-ring" + (allSeen ? " seen" : "");
-        ring.appendChild(createAvatarNode(uObj?.displayName || group.username, getUserPhoto(uObj) || normalizeImageUrl(group.userProfilePhotoUrl), false, 44));
+        ring.appendChild(createAvatarNode(uObj?.displayName || group.username, getVisibleUserPhoto(uObj) || normalizeImageUrl(group.userProfilePhotoUrl), false, 44));
         row.appendChild(ring);
         const meta = document.createElement("div");
         meta.className = "chat-meta";
@@ -5532,7 +6300,8 @@
         nm.textContent = uObj?.displayName || ("@" + group.username);
         const sub = document.createElement("div");
         sub.className = "chat-preview";
-        sub.textContent = items.length + " update" + (items.length > 1 ? "s" : "") + " • " + formatTime(items[items.length - 1].timestamp);
+        const vCnt = items.filter((it) => isVideoStatusItem(it)).length;
+        sub.textContent = items.length + " update" + (items.length > 1 ? "s" : "") + (vCnt ? " 🎬" : "") + " • " + formatTime(items[items.length - 1].timestamp);
         meta.appendChild(nm); meta.appendChild(sub);
         row.appendChild(meta);
         row.addEventListener("click", () => openStoryViewer(group, items));
@@ -5543,14 +6312,25 @@
     function openStatusPostModal() {
       if (!currentUser) { showToast("Please sign in first"); return; }
       statusPendingImgDataUrl = "";
+      statusPendingVideoFile = null;
+      if (statusPendingVideoPreviewUrl) { URL.revokeObjectURL(statusPendingVideoPreviewUrl); statusPendingVideoPreviewUrl = ""; }
       $("statusTextInput").value = "";
       $("statusCaptionInput").value = "";
       $("statusImgPreview").src = "";
       $("statusImgPreview").classList.add("hidden");
+      $("statusVideoPreview").src = "";
+      $("statusVideoPreview").classList.add("hidden");
+      const defPriv = currentUser.defaultStatusPrivacy === "ONLY_SHARE_WITH" ? "ONLY_SHARE_WITH" : "ALL";
+      $("statusPrivacySelect").value = defPriv;
+      $("statusAllowedWrap").classList.toggle("hidden", defPriv !== "ONLY_SHARE_WITH");
+      $("statusAllowedInput").value = "";
       $("statusErr").classList.add("hidden");
       setStatusMode("text");
       $("statusPostModal").classList.remove("hidden");
     }
+    $("statusPrivacySelect").addEventListener("change", () => {
+      $("statusAllowedWrap").classList.toggle("hidden", $("statusPrivacySelect").value !== "ONLY_SHARE_WITH");
+    });
     function setStatusMode(mode) {
       statusPostMode = mode;
       $("statusModeTextBtn").classList.toggle("active", mode === "text");
@@ -5560,12 +6340,34 @@
     }
     $("statusModeTextBtn").addEventListener("click", () => setStatusMode("text"));
     $("statusModeImgBtn").addEventListener("click", () => setStatusMode("image"));
-    $("closeStatusPostBtn").addEventListener("click", () => $("statusPostModal").classList.add("hidden"));
+    $("closeStatusPostBtn").addEventListener("click", () => {
+      if (statusPendingVideoPreviewUrl) { URL.revokeObjectURL(statusPendingVideoPreviewUrl); statusPendingVideoPreviewUrl = ""; }
+      $("statusPostModal").classList.add("hidden");
+    });
     $("pickStatusImgBtn").addEventListener("click", () => $("statusFileInput").click());
     $("statusFileInput").addEventListener("change", () => {
       const file = $("statusFileInput").files?.[0];
       $("statusFileInput").value = "";
       if (!file) return;
+      statusPendingImgDataUrl = "";
+      statusPendingVideoFile = null;
+      if (statusPendingVideoPreviewUrl) { URL.revokeObjectURL(statusPendingVideoPreviewUrl); statusPendingVideoPreviewUrl = ""; }
+      $("statusImgPreview").classList.add("hidden");
+      $("statusVideoPreview").classList.add("hidden");
+
+      if (file.type && file.type.startsWith("video/")) {
+        if (file.size > 8 * 1024 * 1024) {
+          showToast("Keep status videos under 8 MB for smooth playback.");
+          return;
+        }
+        statusPendingVideoFile = file;
+        statusPendingVideoPreviewUrl = URL.createObjectURL(file);
+        const vp = $("statusVideoPreview");
+        vp.src = statusPendingVideoPreviewUrl;
+        vp.classList.remove("hidden");
+        return;
+      }
+
       const img = new Image();
       const objUrl = URL.createObjectURL(file);
       img.onload = () => {
@@ -5619,45 +6421,75 @@
       return c.toDataURL("image/jpeg", 0.78);
     }
 
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ""));
+        r.onerror = () => reject(r.error || new Error("Read failed"));
+        r.readAsDataURL(file);
+      });
+    }
+
     $("publishStatusBtn").addEventListener("click", async () => {
       if (!fb || !currentUser) return;
       const errEl = $("statusErr");
       errEl.classList.add("hidden");
-      let mediaUrl = "";
-      let caption = "";
-      if (statusPostMode === "text") {
-        const txt = $("statusTextInput").value.trim();
-        if (!txt) { errEl.textContent = "Please type a status message."; errEl.classList.remove("hidden"); return; }
-        mediaUrl = renderTextStatusDataUrl(txt, STATUS_SWATCHES[statusSelectedSwatchIdx]);
-        caption = txt;
-      } else {
-        if (!statusPendingImgDataUrl) { errEl.textContent = "Please choose a photo first."; errEl.classList.remove("hidden"); return; }
-        mediaUrl = statusPendingImgDataUrl;
-        caption = $("statusCaptionInput").value.trim();
-      }
+      const btn = $("publishStatusBtn");
       const me = cleanUser(currentUser.username);
       const now = Date.now();
-      const newItem = {
-        id: "st_" + now + "_" + Math.random().toString(16).slice(2, 6),
-        mediaUrl, mediaType: "image", caption, timestamp: now,
-        expiryDurationHours: 24, expiresAt: now + 86_400_000,
-        viewedBy: [], privacyMode: "ALL", allowedUsernames: [], thumbnailUrl: ""
-      };
-      const existing = allStatuses.find((g) => cleanUser(g.username || g.id) === me);
-      const keepItems = getActiveStatusItems(existing);
-      keepItems.push(newItem);
+      const statusId = "st_" + now + "_" + Math.random().toString(16).slice(2, 6);
+      const privacyMode = $("statusPrivacySelect").value === "ONLY_SHARE_WITH" ? "ONLY_SHARE_WITH" : "ALL";
+      const allowedUsernames = privacyMode === "ONLY_SHARE_WITH"
+        ? $("statusAllowedInput").value.split(",").map(cleanUser).filter(Boolean)
+        : [];
+      let mediaUrl = "";
+      let mediaType = "image";
+      let caption = "";
       try {
+        btn.disabled = true;
+        btn.textContent = "Uploading...";
+        if (statusPostMode === "text") {
+          const txt = $("statusTextInput").value.trim();
+          if (!txt) { errEl.textContent = "Please type a status message."; errEl.classList.remove("hidden"); return; }
+          mediaUrl = renderTextStatusDataUrl(txt, STATUS_SWATCHES[statusSelectedSwatchIdx]);
+          caption = txt;
+        } else if (statusPendingVideoFile) {
+          mediaType = "video";
+          const dataUrl = await readFileAsDataUrl(statusPendingVideoFile);
+          await uploadStatusChunksToFirestore(me, statusId, dataUrl);
+          statusMediaCache.set("status_chunked:" + me + ":" + statusId, dataUrl);
+          mediaUrl = "status_chunked:" + me + ":" + statusId;
+          caption = $("statusCaptionInput").value.trim();
+        } else {
+          if (!statusPendingImgDataUrl) { errEl.textContent = "Please choose a photo or video first."; errEl.classList.remove("hidden"); return; }
+          mediaUrl = statusPendingImgDataUrl;
+          caption = $("statusCaptionInput").value.trim();
+        }
+        const newItem = {
+          id: statusId,
+          mediaUrl, mediaType, caption, timestamp: now,
+          expiryDurationHours: 24, expiresAt: now + 86_400_000,
+          viewedBy: [], privacyMode, allowedUsernames, thumbnailUrl: ""
+        };
+        const existing = allStatuses.find((g) => cleanUser(g.username || g.id) === me);
+        const keepItems = (Array.isArray(existing?.items) ? existing.items : []).filter((it) => it && (!it.expiresAt || Number(it.expiresAt) > now));
+        keepItems.push(newItem);
         await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "statuses", me), {
           username: currentUser.username,
           userProfilePhotoUrl: currentUser.profilePhotoUrl || "",
           lastUpdated: now,
           items: keepItems
         });
+        if (statusPendingVideoPreviewUrl) { URL.revokeObjectURL(statusPendingVideoPreviewUrl); statusPendingVideoPreviewUrl = ""; }
+        statusPendingVideoFile = null;
         $("statusPostModal").classList.add("hidden");
         showToast("Status posted!");
       } catch (err) {
         errEl.textContent = "Could not post status: " + friendlyAuthError(err);
         errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Post Status";
       }
     });
 
@@ -5669,13 +6501,37 @@
       renderCurrentStorySlide();
     }
     function closeStoryViewer() {
+      statusSlideToken++;
       if (viewerTimer) { clearInterval(viewerTimer); viewerTimer = null; }
+      try { statusViewerVideoEl.pause(); statusViewerVideoEl.removeAttribute("src"); statusViewerVideoEl.load(); } catch {}
       $("storyViewerModal").classList.add("hidden");
+      $("storyLoadingOverlay").classList.add("hidden");
       viewerGroup = null;
       viewerItems = [];
     }
-    function renderCurrentStorySlide() {
+    $("storyMuteBtn").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      statusViewerVideoEl.muted = !statusViewerVideoEl.muted;
+      $("storyMuteBtn").textContent = statusViewerVideoEl.muted ? "🔇" : "🔊";
+    });
+    $("storyHeaderProfileTrigger").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (!viewerGroup) return;
+      const uname = cleanUser(viewerGroup.username);
+      closeStoryViewer();
+      const uObj = findUserByUsername(uname);
+      openPeerProfileModal({
+        type: "direct", id: uname, chatId: getChatId(cleanUser(currentUser?.username), uname),
+        otherUsername: uObj?.username || uname,
+        title: uObj?.displayName || ("@" + uname),
+        photoUrl: getVisibleUserPhoto(uObj)
+      });
+    });
+
+    async function renderCurrentStorySlide() {
+      const token = ++statusSlideToken;
       if (viewerTimer) { clearInterval(viewerTimer); viewerTimer = null; }
+      try { statusViewerVideoEl.pause(); } catch {}
       if (!viewerGroup || !viewerItems.length || viewerIdx >= viewerItems.length) {
         closeStoryViewer();
         return;
@@ -5695,17 +6551,53 @@
       });
 
       $("storyHeaderAvatar").replaceChildren();
-      $("storyHeaderAvatar").appendChild(createAvatarNode(uObj?.displayName || viewerGroup.username, getUserPhoto(uObj) || normalizeImageUrl(viewerGroup.userProfilePhotoUrl), false, 36));
+      $("storyHeaderAvatar").appendChild(createAvatarNode(uObj?.displayName || viewerGroup.username, getVisibleUserPhoto(uObj) || normalizeImageUrl(viewerGroup.userProfilePhotoUrl), false, 36));
       $("storyHeaderName").textContent = uObj?.displayName || ("@" + viewerGroup.username);
       $("storyHeaderTime").textContent = formatTime(item.timestamp);
 
-      const safeUrl = normalizeImageUrl(item.mediaUrl) || (String(item.mediaUrl || "").startsWith("data:image/") ? item.mediaUrl : "");
-      $("storyViewerImg").src = safeUrl;
+      const pBadge = $("storyPrivacyBadge");
+      if (item.privacyMode === "ONLY_SHARE_WITH") {
+        pBadge.textContent = "Custom (" + (Array.isArray(item.allowedUsernames) ? item.allowedUsernames.length : 0) + ")";
+        pBadge.classList.remove("hidden");
+      } else {
+        pBadge.classList.add("hidden");
+      }
+
       $("storyCaptionText").textContent = item.caption || "";
       const me = cleanUser(currentUser?.username);
       const isMine = cleanUser(viewerGroup.username) === me;
       $("storyViewCount").textContent = isMine ? ("👁 " + (Array.isArray(item.viewedBy) ? item.viewedBy.length : 0) + " views") : "";
       $("deleteStoryItemBtn").classList.toggle("hidden", !isMine);
+
+      const imgEl = $("storyViewerImg");
+      const vidEl = statusViewerVideoEl;
+      const muteBtn = $("storyMuteBtn");
+      const loadingEl = $("storyLoadingOverlay");
+      const loadingTxt = $("storyLoadingText");
+
+      imgEl.classList.add("hidden");
+      vidEl.classList.add("hidden");
+      muteBtn.classList.add("hidden");
+      loadingEl.classList.remove("hidden");
+      loadingTxt.textContent = isVideoStatusItem(item) ? "Loading video status..." : "Loading status...";
+
+      // Show thumbnail instantly while chunked media loads
+      const thumb = item.thumbnailUrl ? (item.thumbnailUrl.startsWith("data:") ? item.thumbnailUrl : normalizeImageUrl(item.thumbnailUrl)) : "";
+      if (thumb) {
+        imgEl.src = thumb;
+        imgEl.classList.remove("hidden");
+      }
+
+      const resolvedUrl = await resolveStatusMediaUrl(item);
+      if (token !== statusSlideToken) return;
+
+      if (!resolvedUrl) {
+        loadingTxt.textContent = isVideoStatusItem(item) ? "Could not load video chunks." : "Status media unavailable.";
+        viewerTimer = setTimeout(() => { if (token === statusSlideToken) { viewerIdx++; renderCurrentStorySlide(); } }, 3500);
+        return;
+      }
+
+      loadingEl.classList.add("hidden");
 
       // Mark viewed on Firestore
       if (!isMine && fb && currentUser) {
@@ -5713,22 +6605,64 @@
         if (!viewed.map(cleanUser).includes(me)) {
           viewed.push(currentUser.username);
           item.viewedBy = viewed;
+          const groupDoc = allStatuses.find((g) => cleanUser(g.username || g.id) === cleanUser(viewerGroup.username));
+          const fullItems = Array.isArray(groupDoc?.items)
+            ? groupDoc.items.map((x) => x.id === item.id ? { ...x, viewedBy: viewed } : x)
+            : viewerItems;
           fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "statuses", cleanUser(viewerGroup.username)), {
-            items: viewerItems
+            items: fullItems
           }).catch(() => {});
         }
       }
 
-      viewerProgress = 0;
-      viewerTimer = setInterval(() => {
-        viewerProgress += 2;
-        const fills = progRow.querySelectorAll(".story-progress-fill");
-        if (fills[viewerIdx]) fills[viewerIdx].style.width = Math.min(100, viewerProgress) + "%";
-        if (viewerProgress >= 100) {
-          viewerIdx++;
-          renderCurrentStorySlide();
-        }
-      }, 100);
+      if (isVideoStatusItem(item, resolvedUrl)) {
+        imgEl.classList.add("hidden");
+        vidEl.classList.remove("hidden");
+        muteBtn.classList.remove("hidden");
+        vidEl.src = resolvedUrl;
+        vidEl.currentTime = 0;
+        vidEl.muted = false;
+        muteBtn.textContent = "🔊";
+        vidEl.onended = () => {
+          if (token === statusSlideToken) { viewerIdx++; renderCurrentStorySlide(); }
+        };
+        vidEl.onerror = () => {
+          if (token === statusSlideToken) {
+            loadingEl.classList.remove("hidden");
+            loadingTxt.textContent = "Video format could not play in this browser.";
+          }
+        };
+        vidEl.ontimeupdate = () => {
+          if (token !== statusSlideToken) return;
+          const dur = Number(vidEl.duration);
+          if (dur > 0) {
+            const pct = Math.min(100, (vidEl.currentTime / dur) * 100);
+            const fills = progRow.querySelectorAll(".story-progress-fill");
+            if (fills[viewerIdx]) fills[viewerIdx].style.width = pct + "%";
+          }
+        };
+        vidEl.play().catch(() => {
+          vidEl.muted = true;
+          muteBtn.textContent = "🔇";
+          vidEl.play().catch(() => {});
+        });
+      } else {
+        vidEl.classList.add("hidden");
+        muteBtn.classList.add("hidden");
+        imgEl.src = resolvedUrl;
+        imgEl.classList.remove("hidden");
+        viewerProgress = 0;
+        viewerTimer = setInterval(() => {
+          if (token !== statusSlideToken) return;
+          viewerProgress += 2;
+          const fills = progRow.querySelectorAll(".story-progress-fill");
+          if (fills[viewerIdx]) fills[viewerIdx].style.width = Math.min(100, viewerProgress) + "%";
+          if (viewerProgress >= 100) {
+            viewerIdx++;
+            renderCurrentStorySlide();
+          }
+        }, 100);
+      }
     }
     $("closeStoryViewerBtn").addEventListener("click", closeStoryViewer);
     $("storyPrevZone").addEventListener("click", () => {
@@ -5754,12 +6688,680 @@
       }
     });
 
+    // --- Privacy Controls, Blocked Users, Full Profile Viewer, QR/Pairing-Code Login & Web Session Lifecycle ---
+    const LINKED_SESSION_KEY = "mt_web_linked_session_v1";
+    const WEB_SESSION_ID_KEY = "mt_web_session_id_v1";
+    let isLinkedWebSession = false;
+    let activeWebSessionId = "";
+    let qrLinkUnsub = null;
+    let qrExpiryTimer = null;
+    let qrKeyPair = null;
+    let activeLinkId = "";
+    let activePairingCode = "";
+
+    function getActiveWebSessionId() {
+      if (activeWebSessionId) return activeWebSessionId;
+      try {
+        const stored = localStorage.getItem(WEB_SESSION_ID_KEY);
+        if (stored) { activeWebSessionId = stored; return stored; }
+      } catch {}
+      const rand = new Uint8Array(10);
+      crypto.getRandomValues(rand);
+      const hex = Array.from(rand).map((b) => b.toString(16).padStart(2, "0")).join("");
+      activeWebSessionId = "web_" + hex;
+      try { localStorage.setItem(WEB_SESSION_ID_KEY, activeWebSessionId); } catch {}
+      return activeWebSessionId;
+    }
+
+    function detectBrowserAndOs() {
+      const ua = navigator.userAgent || "";
+      let browser = "Web Browser";
+      if (/Edg\//i.test(ua)) browser = "Edge";
+      else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = "Opera";
+      else if (/Firefox\//i.test(ua)) browser = "Firefox";
+      else if (/Chrome\//i.test(ua)) browser = "Chrome";
+      else if (/Safari\//i.test(ua)) browser = "Safari";
+
+      let os = "Desktop";
+      if (/Android/i.test(ua)) os = "Android Browser";
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+      else if (/Windows/i.test(ua)) os = "Windows";
+      else if (/Mac OS X|Macintosh/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(ua)) os = "Linux";
+      return { deviceName: browser + " on " + os, browserOrOs: browser + " / " + os };
+    }
+
+    async function registerWebSession(userObj, linkedViaQr, explicitSessionId) {
+      if (!fb || !userObj || !userObj.uid) return;
+      const sid = explicitSessionId || getActiveWebSessionId();
+      activeWebSessionId = sid;
+      try { localStorage.setItem(WEB_SESSION_ID_KEY, sid); } catch {}
+      const info = detectBrowserAndOs();
+      const now = Date.now();
+      try {
+        await fb.fsMod.setDoc(
+          fb.fsMod.doc(fb.db, "users", userObj.uid, "sessions", sid),
+          {
+            sessionId: sid,
+            uid: userObj.uid,
+            username: cleanUser(userObj.username),
+            deviceName: info.deviceName,
+            deviceType: "web",
+            browserOrOs: info.browserOrOs,
+            createdAt: now,
+            lastActiveAt: now,
+            status: "active",
+            isLinkedViaQr: Boolean(linkedViaQr)
+          },
+          { merge: true }
+        );
+      } catch {}
+    }
+
+    function watchOwnWebSession(uid) {
+      if (!fb || !uid) return;
+      const sid = getActiveWebSessionId();
+      if (!sid) return;
+      const sessionRef = fb.fsMod.doc(fb.db, "users", uid, "sessions", sid);
+      unsubs.push(fb.fsMod.onSnapshot(sessionRef, async (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data() || {};
+        if (String(data.status || "").toLowerCase() === "revoked") {
+          showToast("This Web session was terminated from your Android app.", 5500);
+          isLinkedWebSession = false;
+          try { localStorage.removeItem(LINKED_SESSION_KEY); } catch {}
+          cleanupCallSession(false);
+          cleanupSubscriptions();
+          currentUser = null;
+          try { if (fb.auth.currentUser) await fb.authMod.signOut(fb.auth); } catch {}
+          logoutBtn.classList.add("hidden");
+          profileBtn.classList.add("hidden");
+          setConnectionStatus("Session ended", "online");
+          renderSidebar();
+          switchMode("chat");
+        }
+      }, () => {}));
+    }
+
+    async function revokeOwnWebSession() {
+      if (!fb || !currentUser || !currentUser.uid) return;
+      const sid = getActiveWebSessionId();
+      if (!sid) return;
+      try {
+        await fb.fsMod.setDoc(
+          fb.fsMod.doc(fb.db, "users", currentUser.uid, "sessions", sid),
+          { status: "revoked", lastActiveAt: Date.now() },
+          { merge: true }
+        );
+      } catch {}
+    }
+
+    async function tryRestoreLinkedWebSession() {
+      if (!fb) return false;
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(LINKED_SESSION_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch {}
+      if (!saved || !saved.uid || !saved.sessionId || !saved.sessionToken) return false;
+      try {
+        const sSnap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "users", saved.uid, "sessions", saved.sessionId));
+        if (!sSnap.exists() || String(sSnap.data()?.status || "") !== "active") {
+          localStorage.removeItem(LINKED_SESSION_KEY);
+          return false;
+        }
+        activeWebSessionId = saved.sessionId;
+        localStorage.setItem(WEB_SESSION_ID_KEY, saved.sessionId);
+        const uSnap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "users", saved.uid));
+        const uData = uSnap.exists() ? uSnap.data() : {};
+        currentUser = {
+          ...uData,
+          uid: saved.uid,
+          username: uData.username || saved.username,
+          displayName: uData.displayName || saved.displayName || saved.username,
+          email: uData.email || saved.email || "",
+          bio: uData.bio !== undefined ? uData.bio : (saved.bio || ""),
+          isVerified: Boolean(uData.isVerified || saved.isVerified)
+        };
+        isLinkedWebSession = true;
+        fb.fsMod.setDoc(
+          fb.fsMod.doc(fb.db, "users", saved.uid, "sessions", saved.sessionId),
+          { lastActiveAt: Date.now() },
+          { merge: true }
+        ).catch(() => {});
+        logoutBtn.classList.remove("hidden");
+        profileBtn.classList.remove("hidden");
+        refreshMyProfileButtonAvatar();
+        setConnectionStatus("@" + currentUser.username, "online");
+        startSyncListeners();
+        switchMode(activeMode);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function arrayBufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToUint8(b64) {
+      const bin = atob(String(b64 || "").replace(/\s+/g, ""));
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function generatePairingCode() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // excludes ambiguous 0/O/1/I
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      let out = "";
+      for (let i = 0; i < 8; i++) out += alphabet[bytes[i] % alphabet.length];
+      return out.slice(0, 4) + "-" + out.slice(4, 8);
+    }
+
+    function stopQrLinkFlow() {
+      if (qrLinkUnsub) { try { qrLinkUnsub(); } catch {} qrLinkUnsub = null; }
+      if (qrExpiryTimer) { clearInterval(qrExpiryTimer); qrExpiryTimer = null; }
+      qrKeyPair = null;
+      activeLinkId = "";
+      activePairingCode = "";
+    }
+
+    async function decryptAndroidLinkPayload(encryptedStr, privateKey) {
+      const raw = String(encryptedStr || "").trim();
+      if (!raw) throw new Error("Empty encrypted payload");
+      if (raw.startsWith("{")) {
+        const env = JSON.parse(raw);
+        if (env.v === 2 && env.k && env.iv && env.ct) {
+          const aesKeyRaw = await crypto.subtle.decrypt(
+            { name: "RSA-OAEP" },
+            privateKey,
+            b64ToUint8(env.k)
+          );
+          const aesKey = await crypto.subtle.importKey(
+            "raw",
+            aesKeyRaw,
+            { name: "AES-GCM" },
+            false,
+            ["decrypt"]
+          );
+          const plainBuf = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: b64ToUint8(env.iv) },
+            aesKey,
+            b64ToUint8(env.ct)
+          );
+          return JSON.parse(new TextDecoder().decode(plainBuf));
+        }
+      }
+      // Fallback for direct RSA-OAEP ciphertext
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "RSA-OAEP" },
+        privateKey,
+        b64ToUint8(raw)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    async function renderQrToCanvas(text) {
+      const canvas = $("linkQrCanvas");
+      const fallback = $("linkQrFallbackText");
+      try {
+        const mod = await import("https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm");
+        const qrApi = mod.default || mod;
+        await qrApi.toCanvas(canvas, text, {
+          width: 190,
+          margin: 1,
+          errorCorrectionLevel: "M",
+          color: { dark: "#1e1b4b", light: "#ffffff" }
+        });
+        canvas.classList.remove("hidden");
+        fallback.classList.add("hidden");
+      } catch {
+        canvas.classList.add("hidden");
+        fallback.classList.remove("hidden");
+      }
+    }
+
+    async function enterLinkedWebSession(payload) {
+      if (!payload || !payload.uid || !payload.username || !payload.sessionId || !payload.sessionToken) {
+        throw new Error("Invalid linked session response from Android.");
+      }
+      const linkedMeta = {
+        uid: payload.uid,
+        username: cleanUser(payload.username),
+        displayName: payload.displayName || payload.username,
+        email: payload.email || "",
+        bio: payload.bio || "",
+        isVerified: Boolean(payload.isVerified),
+        sessionId: payload.sessionId,
+        sessionToken: payload.sessionToken,
+        approvedAt: payload.approvedAt || Date.now()
+      };
+      try { localStorage.setItem(LINKED_SESSION_KEY, JSON.stringify(linkedMeta)); } catch {}
+      activeWebSessionId = linkedMeta.sessionId;
+      try { localStorage.setItem(WEB_SESSION_ID_KEY, linkedMeta.sessionId); } catch {}
+      isLinkedWebSession = true;
+
+      let uData = {};
+      try {
+        const uSnap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "users", linkedMeta.uid));
+        if (uSnap.exists()) uData = uSnap.data() || {};
+      } catch {}
+      currentUser = {
+        ...uData,
+        uid: linkedMeta.uid,
+        username: uData.username || linkedMeta.username,
+        displayName: uData.displayName || linkedMeta.displayName,
+        email: uData.email || linkedMeta.email,
+        bio: uData.bio !== undefined ? uData.bio : linkedMeta.bio,
+        isVerified: Boolean(uData.isVerified || linkedMeta.isVerified)
+      };
+      await registerWebSession(currentUser, true, linkedMeta.sessionId);
+      logoutBtn.classList.remove("hidden");
+      profileBtn.classList.remove("hidden");
+      refreshMyProfileButtonAvatar();
+      setConnectionStatus("@" + currentUser.username, "online");
+      startSyncListeners();
+      switchMode("chat");
+      showToast("Linked successfully as @" + currentUser.username + "!");
+    }
+
+    async function startQrLinkFlow() {
+      stopQrLinkFlow();
+      const statusEl = $("linkQrStatus");
+      const codeEl = $("linkPairingCodeDisplay");
+      if (!fb) {
+        statusEl.className = "msg-banner info";
+        statusEl.textContent = "Connecting to Firebase… please try again in a second.";
+        return;
+      }
+      if (!window.crypto?.subtle) {
+        statusEl.className = "msg-banner err";
+        statusEl.textContent = "Secure Web Crypto requires HTTPS or localhost.";
+        return;
+      }
+      statusEl.className = "msg-banner info";
+      statusEl.textContent = "Generating secure one-time link…";
+      codeEl.textContent = "---- ----";
+
+      try {
+        qrKeyPair = await crypto.subtle.generateKey(
+          {
+            name: "RSA-OAEP",
+            modulusLength: 2048,
+            publicExponent: new Uint8Array([1, 0, 1]),
+            hash: "SHA-256"
+          },
+          true,
+          ["encrypt", "decrypt"]
+        );
+        const spkiBuf = await crypto.subtle.exportKey("spki", qrKeyPair.publicKey);
+        const spkiB64 = arrayBufToB64(spkiBuf);
+        const idBytes = new Uint8Array(12);
+        crypto.getRandomValues(idBytes);
+        activeLinkId = "lnk_" + Array.from(idBytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+        activePairingCode = generatePairingCode();
+        const codeNorm = activePairingCode.replace(/[^A-Z0-9]/g, "");
+        const now = Date.now();
+        const expiresAt = now + 300_000;
+        const info = detectBrowserAndOs();
+
+        codeEl.textContent = activePairingCode.replace("-", " ");
+        const qrUri = "mtlink://pair?id=" + encodeURIComponent(activeLinkId) + "&code=" + encodeURIComponent(codeNorm);
+        renderQrToCanvas(qrUri);
+
+        const reqRef = fb.fsMod.doc(fb.db, "link_requests", activeLinkId);
+        await fb.fsMod.setDoc(reqRef, {
+          linkId: activeLinkId,
+          publicKeySpki: spkiB64,
+          pairingCode: activePairingCode,
+          pairingCodeNormalized: codeNorm,
+          status: "pending",
+          deviceName: info.deviceName,
+          browserOrOs: info.browserOrOs,
+          createdAt: now,
+          expiresAt
+        });
+
+        const updateCountdown = () => {
+          const left = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+          if (left <= 0) {
+            stopQrLinkFlow();
+            statusEl.className = "msg-banner err";
+            statusEl.textContent = "Code expired. Click Refresh Code to generate a new one.";
+            return;
+          }
+          const mm = String(Math.floor(left / 60)).padStart(1, "0");
+          const ss = String(left % 60).padStart(2, "0");
+          statusEl.className = "msg-banner info";
+          statusEl.textContent = "Waiting for Android approval… expires in " + mm + ":" + ss;
+        };
+        updateCountdown();
+        qrExpiryTimer = setInterval(updateCountdown, 1000);
+
+        qrLinkUnsub = fb.fsMod.onSnapshot(reqRef, async (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data() || {};
+          if (data.status === "approved" && data.encryptedPayload && qrKeyPair) {
+            const myPriv = qrKeyPair.privateKey;
+            if (qrExpiryTimer) { clearInterval(qrExpiryTimer); qrExpiryTimer = null; }
+            statusEl.className = "msg-banner ok";
+            statusEl.textContent = "Approved! Decrypting secure session…";
+            try {
+              const payload = await decryptAndroidLinkPayload(data.encryptedPayload, myPriv);
+              // One-time consumption: clear ciphertext immediately
+              await fb.fsMod.setDoc(reqRef, {
+                status: "claimed",
+                encryptedPayload: fb.fsMod.deleteField(),
+                claimedAt: Date.now()
+              }, { merge: true }).catch(() => {});
+              stopQrLinkFlow();
+              await enterLinkedWebSession(payload);
+            } catch (decErr) {
+              statusEl.className = "msg-banner err";
+              statusEl.textContent = "Could not complete link: " + (decErr.message || decErr);
+            }
+          }
+        }, (err) => {
+          statusEl.className = "msg-banner err";
+          statusEl.textContent = "Link listener error: " + friendlyAuthError(err) + " (check Firestore rules for link_requests).";
+        });
+      } catch (err) {
+        statusEl.className = "msg-banner err";
+        statusEl.textContent = "Could not start QR link: " + friendlyAuthError(err) + " — Email login still works!";
+      }
+    }
+
+    function switchAuthTab(mode) {
+      const isQr = mode === "qr";
+      $("authTabEmailBtn").classList.toggle("active", !isQr);
+      $("authTabQrBtn").classList.toggle("active", isQr);
+      $("authEmailPane").classList.toggle("hidden", isQr);
+      $("authQrPane").classList.toggle("hidden", !isQr);
+      if (isQr) startQrLinkFlow();
+      else stopQrLinkFlow();
+    }
+    $("authTabEmailBtn").addEventListener("click", () => switchAuthTab("email"));
+    $("authTabQrBtn").addEventListener("click", () => switchAuthTab("qr"));
+    $("refreshLinkQrBtn").addEventListener("click", () => startQrLinkFlow());
+    $("copyPairingCodeBtn").addEventListener("click", async () => {
+      if (!activePairingCode) return;
+      try {
+        await navigator.clipboard.writeText(activePairingCode);
+        showToast("Pairing code copied: " + activePairingCode);
+      } catch {
+        showToast("Code: " + activePairingCode);
+      }
+    });
+
+    // --- Block / Unblock & Privacy Settings ---
+    async function toggleBlockUser(targetUsername) {
+      if (!fb || !currentUser) return;
+      const target = cleanUser(targetUsername);
+      if (!target || target === cleanUser(currentUser.username)) return;
+      const list = Array.isArray(currentUser.blockedUsers) ? currentUser.blockedUsers.map(cleanUser) : [];
+      const blocked = list.includes(target);
+      const next = blocked ? list.filter((u) => u !== target) : [...new Set([...list, target])];
+      currentUser = { ...currentUser, blockedUsers: next };
+      try {
+        await fb.fsMod.setDoc(
+          fb.fsMod.doc(fb.db, "users", currentUser.uid),
+          { blockedUsers: next },
+          { merge: true }
+        );
+        showToast(blocked ? ("Unblocked @" + target) : ("Blocked @" + target));
+      } catch (err) {
+        showToast("Could not update block list: " + friendlyAuthError(err));
+      }
+      renderBlockedUsersInSettings();
+      renderSidebar();
+    }
+
+    function renderBlockedUsersInSettings() {
+      const heading = $("blockedUsersHeading");
+      const wrap = $("blockedUsersList");
+      wrap.replaceChildren();
+      const blocked = Array.isArray(currentUser?.blockedUsers) ? currentUser.blockedUsers.map(cleanUser).filter(Boolean) : [];
+      heading.textContent = "Blocked Users (" + blocked.length + ")";
+      if (!blocked.length) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size:11.5px;color:var(--muted)";
+        empty.textContent = "No blocked users.";
+        wrap.appendChild(empty);
+        return;
+      }
+      blocked.forEach((uname) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)";
+        const lbl = document.createElement("span");
+        lbl.style.cssText = "font-size:12.5px;font-weight:700";
+        lbl.textContent = "@" + uname;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "secondary-btn";
+        btn.style.cssText = "height:28px;padding:0 10px;font-size:11.5px";
+        btn.textContent = "Unblock";
+        btn.addEventListener("click", () => toggleBlockUser(uname));
+        row.appendChild(lbl);
+        row.appendChild(btn);
+        wrap.appendChild(row);
+      });
+    }
+
+    async function savePrivacyPatch(patch, label) {
+      if (!fb || !currentUser) {
+        showToast("Sign in to sync privacy settings");
+        return;
+      }
+      currentUser = { ...currentUser, ...patch };
+      try {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), patch, { merge: true });
+        showToast(label + " updated");
+      } catch (err) {
+        showToast("Could not save privacy setting: " + friendlyAuthError(err));
+      }
+    }
+
+    // --- Full Peer / Group / Channel Profile Details Viewer ---
+    let activeProfileTarget = null;
+    function openPeerProfileModal(target) {
+      if (!target) return;
+      activeProfileTarget = target;
+      const modal = $("peerProfileModal");
+      const avSlot = $("peerProfileAvatar");
+      const nameEl = $("peerProfileName");
+      const verEl = $("peerProfileVerified");
+      const handleEl = $("peerProfileHandle");
+      const statusEl = $("peerProfileStatus");
+      const bioEl = $("peerProfileBio");
+      const aboutLbl = $("peerAboutLabel");
+      const extraRow = $("peerExtraRow");
+      const extraLbl = $("peerExtraLabel");
+      const extraVal = $("peerExtraVal");
+      const actGrid = $("peerProfileActions");
+      const voiceBtn = $("peerActVoiceBtn");
+      const videoBtn = $("peerActVideoBtn");
+      const blockBtn = $("peerBlockBtn");
+      const membersWrap = $("peerMembersWrap");
+      const membersLbl = $("peerMembersLabel");
+      const membersList = $("peerMembersList");
+
+      avSlot.replaceChildren();
+      membersList.replaceChildren();
+
+      const me = cleanUser(currentUser?.username);
+      let displayName = target.title || "Profile";
+      let photoUrl = target.photoUrl || "";
+      let isOnline = false;
+      let isVerified = Boolean(target.isVerified);
+
+      if (target.type === "direct") {
+        const uname = cleanUser(target.otherUsername || target.id);
+        const uObj = findUserByUsername(uname);
+        const isSelf = me && uname === me;
+        displayName = uObj?.displayName || target.title || ("@" + uname);
+        photoUrl = uObj ? getVisibleUserPhoto(uObj) : normalizeImageUrl(target.photoUrl);
+        isOnline = isUserOnlineVisible(uObj);
+        isVerified = Boolean(uObj?.isVerified);
+        handleEl.textContent = "@" + uname;
+        statusEl.textContent = isSelf ? "This is you" : getVisibleUserStatusSubtitle(uObj, uname);
+        aboutLbl.textContent = "About / Bio";
+        if (uObj && canViewerSeeUserField(uObj, "about")) {
+          bioEl.textContent = uObj.bio || "Hey there! I am using Messenger Tour.";
+        } else if (uObj) {
+          bioEl.textContent = "Hidden by user's privacy settings";
+        } else {
+          bioEl.textContent = "—";
+        }
+        extraRow.classList.remove("hidden");
+        extraLbl.textContent = "Account Status";
+        extraVal.textContent = isVerified ? "Verified Messenger Tour account" : "Messenger Tour user";
+        actGrid.classList.toggle("hidden", isSelf);
+        voiceBtn.classList.remove("hidden");
+        videoBtn.classList.remove("hidden");
+        membersWrap.classList.add("hidden");
+        blockBtn.classList.toggle("hidden", isSelf);
+        const blocked = isUserBlockedByMe(uname);
+        blockBtn.textContent = blocked ? "✓ Unblock User" : "🚫 Block User";
+        blockBtn.style.color = blocked ? "#16a34a" : "#dc2626";
+        blockBtn.style.borderColor = blocked ? "rgba(22,163,74,0.35)" : "rgba(220,38,38,0.35)";
+        blockBtn.onclick = async () => {
+          await toggleBlockUser(uname);
+          openPeerProfileModal(target);
+        };
+      } else if (target.type === "group") {
+        const gObj = allGroups.find((g) => g.id === target.id) || {};
+        displayName = gObj.name || target.title || "Group";
+        photoUrl = getUserPhoto(gObj) || normalizeImageUrl(target.photoUrl);
+        const members = Array.isArray(gObj.memberUsernames) ? gObj.memberUsernames.map(cleanUser).filter(Boolean) : [];
+        handleEl.textContent = "Group • " + members.length + " member" + (members.length === 1 ? "" : "s");
+        statusEl.textContent = gObj.creatorUsername ? ("Created by @" + cleanUser(gObj.creatorUsername)) : "Group chat";
+        aboutLbl.textContent = "Description";
+        bioEl.textContent = gObj.description || "No group description set.";
+        extraRow.classList.add("hidden");
+        actGrid.classList.remove("hidden");
+        voiceBtn.classList.add("hidden");
+        videoBtn.classList.add("hidden");
+        blockBtn.classList.add("hidden");
+        membersWrap.classList.toggle("hidden", !members.length);
+        membersLbl.textContent = "Members (" + members.length + ")";
+        members.slice(0, 40).forEach((mName) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "secondary-btn";
+          chip.style.cssText = "height:30px;padding:0 10px;font-size:12px;border-radius:999px";
+          chip.textContent = "@" + mName;
+          chip.addEventListener("click", () => {
+            const u = findUserByUsername(mName);
+            openPeerProfileModal({
+              type: "direct", id: mName, chatId: getChatId(me, mName),
+              otherUsername: mName, title: u?.displayName || ("@" + mName),
+              photoUrl: getVisibleUserPhoto(u)
+            });
+          });
+          membersList.appendChild(chip);
+        });
+      } else if (target.type === "channel") {
+        const chObj = allChannels.find((c) => c.id === target.id) || {};
+        displayName = chObj.name || target.title || "Channel";
+        photoUrl = getUserPhoto(chObj) || normalizeImageUrl(target.photoUrl);
+        isVerified = Boolean(chObj.isVerified);
+        const subs = Array.isArray(chObj.subscriberUsernames) ? chObj.subscriberUsernames.length : 0;
+        handleEl.textContent = "Channel • " + subs + " subscriber" + (subs === 1 ? "" : "s");
+        statusEl.textContent = chObj.creatorUsername ? ("Owner: @" + cleanUser(chObj.creatorUsername)) : "Broadcast channel";
+        aboutLbl.textContent = "Description";
+        bioEl.textContent = chObj.description || "Broadcast channel on Messenger Tour.";
+        extraRow.classList.add("hidden");
+        actGrid.classList.remove("hidden");
+        voiceBtn.classList.add("hidden");
+        videoBtn.classList.add("hidden");
+        blockBtn.classList.add("hidden");
+        membersWrap.classList.add("hidden");
+      }
+
+      nameEl.textContent = displayName;
+      verEl.classList.toggle("hidden", !isVerified);
+      avSlot.appendChild(createAvatarNode(displayName, photoUrl, isOnline, 86));
+      avSlot.onclick = () => {
+        if (photoUrl) openLightboxGallery([photoUrl], 0);
+      };
+
+      // Shared media & links stats when this target is the currently opened chat
+      const sameChat = selectedTarget && selectedTarget.chatId === target.chatId;
+      const msgsForStats = sameChat ? currentMessages : [];
+      const mediaUrls = [];
+      let linkCount = 0;
+      msgsForStats.forEach((m) => {
+        const u = String(m.mediaUrl || "");
+        if (u && (m.mediaType === "image" || m.mediaType === "gif" || u.startsWith("data:image/"))) {
+          const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
+          if (safe) mediaUrls.push(safe);
+        } else if (u && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll" && m.mediaType !== "call") {
+          linkCount++;
+        }
+        if (m.text && /https?:\/\/\S+/i.test(String(m.text))) linkCount++;
+      });
+      $("peerStatMedia").textContent = String(mediaUrls.length);
+      $("peerStatLinks").textContent = String(linkCount);
+
+      const mediaWrap = $("peerMediaPreviewWrap");
+      const mediaStrip = $("peerMediaStrip");
+      mediaStrip.replaceChildren();
+      mediaWrap.classList.toggle("hidden", !mediaUrls.length);
+      mediaUrls.slice(-12).reverse().forEach((url, idx, arr) => {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Shared media";
+        img.loading = "lazy";
+        img.addEventListener("click", () => openLightboxGallery(arr, idx));
+        mediaStrip.appendChild(img);
+      });
+
+      $("peerActMsgBtn").onclick = () => {
+        modal.classList.add("hidden");
+        selectConversation(target);
+      };
+      $("peerActVoiceBtn").onclick = () => {
+        modal.classList.add("hidden");
+        selectConversation(target);
+        setTimeout(() => startOutgoingCall("audio"), 180);
+      };
+      $("peerActVideoBtn").onclick = () => {
+        modal.classList.add("hidden");
+        selectConversation(target);
+        setTimeout(() => startOutgoingCall("video"), 180);
+      };
+
+      modal.classList.remove("hidden");
+    }
+
+    $("closePeerProfileBtn").addEventListener("click", () => $("peerProfileModal").classList.add("hidden"));
+    $("peerProfileModal").addEventListener("click", (ev) => {
+      if (ev.target === $("peerProfileModal")) $("peerProfileModal").classList.add("hidden");
+    });
+    $("headerProfileClickWrap").addEventListener("click", (ev) => {
+      if (ev.target === $("mobileMenuBtn")) return;
+      if (activeMode === "chat" && selectedTarget) openPeerProfileModal(selectedTarget);
+    });
+
     // --- Settings Modal ---
     function syncSettingsUI() {
       $("settingDarkToggle").classList.toggle("on", document.body.classList.contains("dark"));
       $("settingNotifToggle").classList.toggle("on", desktopNotifsEnabled);
       $("settingAutoTransToggle").classList.toggle("on", Boolean(mtSettings.autoTranslate));
       $("settingDefaultLangSelect").value = mtSettings.targetLang || "en";
+      $("privLastSeenSelect").value = currentUser?.lastSeenPrivacy || "EVERYONE";
+      $("privOnlineSelect").value = currentUser?.onlinePrivacy || "EVERYONE";
+      $("privPhotoSelect").value = currentUser?.profilePhotoPrivacy || "EVERYONE";
+      $("privAboutSelect").value = currentUser?.aboutPrivacy || "EVERYONE";
+      $("settingReadReceiptsToggle").classList.toggle("on", currentUser?.readReceiptsEnabled !== false);
+      $("privStatusDefaultSelect").value = currentUser?.defaultStatusPrivacy || "MY_CONTACTS";
+      renderBlockedUsersInSettings();
       const httpsOk = window.isSecureContext || location.hostname === "localhost" || location.hostname === "127.0.0.1";
       $("settingsDiagStatus").textContent = httpsOk
         ? "Secure context OK — mic, camera, and GPS are available."
@@ -5797,6 +7399,20 @@
       mtSettings.targetLang = $("settingDefaultLangSelect").value || "en";
       saveMtSettings();
       showToast("Default language: " + getLangName(mtSettings.targetLang));
+    });
+    $("privLastSeenSelect").addEventListener("change", () => savePrivacyPatch({ lastSeenPrivacy: $("privLastSeenSelect").value }, "Last seen privacy"));
+    $("privOnlineSelect").addEventListener("change", () => savePrivacyPatch({ onlinePrivacy: $("privOnlineSelect").value }, "Online status privacy"));
+    $("privPhotoSelect").addEventListener("change", () => savePrivacyPatch({ profilePhotoPrivacy: $("privPhotoSelect").value }, "Profile photo privacy"));
+    $("privAboutSelect").addEventListener("change", () => savePrivacyPatch({ aboutPrivacy: $("privAboutSelect").value }, "About privacy"));
+    $("settingReadReceiptsToggle").addEventListener("click", async () => {
+      const next = currentUser?.readReceiptsEnabled === false;
+      await savePrivacyPatch({ readReceiptsEnabled: next }, "Read receipts");
+      syncSettingsUI();
+    });
+    $("privStatusDefaultSelect").addEventListener("change", () => {
+      const val = $("privStatusDefaultSelect").value;
+      if ($("statusPrivacySelect")) $("statusPrivacySelect").value = val === "ONLY_SHARE_WITH" ? "ONLY_SHARE_WITH" : "ALL";
+      savePrivacyPatch({ defaultStatusPrivacy: val }, "Default status privacy");
     });
     $("settingsTestRingBtn").addEventListener("click", () => {
       unlockAudioContext();
