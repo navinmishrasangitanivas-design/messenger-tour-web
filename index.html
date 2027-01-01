@@ -1681,6 +1681,33 @@
     .qr-canvas-box{width:214px;height:214px;padding:12px;border-radius:18px;background:#ffffff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(79,70,229,0.1)}
     .pairing-code-box{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;font-weight:900;letter-spacing:3px;color:var(--accent);background:var(--input-bg);border:1.5px dashed var(--accent);border-radius:12px;padding:8px 18px;user-select:all}
     .qr-steps{font-size:12px;color:var(--muted);line-height:1.55;text-align:left;background:var(--input-bg);padding:10px 12px;border-radius:12px;width:100%}
+
+    /* === Public Share Landing Page & Share QR Modal === */
+    .share-landing-backdrop{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 20% 10%,rgba(99,102,241,0.28),transparent 42%),radial-gradient(circle at 85% 90%,rgba(124,58,237,0.26),transparent 44%),rgba(15,23,42,0.84);backdrop-filter:blur(10px);overflow-y:auto}
+    .share-landing-card,.share-qr-card{width:100%;max-width:430px;background:var(--card);color:var(--text);border-radius:26px;overflow:hidden;box-shadow:0 24px 64px rgba(15,23,42,0.42);border:1px solid rgba(255,255,255,0.14);margin:auto}
+    .share-card-hero{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#ffffff;padding:18px 20px 22px;text-align:center;position:relative}
+    .share-brand-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+    .share-brand-row img{width:28px;height:28px;border-radius:8px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
+    .share-brand-row span{font-size:13.5px;font-weight:800;letter-spacing:0.2px}
+    .share-close-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .share-close-btn:hover{background:rgba(255,255,255,0.32)}
+    .share-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:800;letter-spacing:0.7px;text-transform:uppercase;margin-bottom:10px}
+    .share-avatar-wrap{display:flex;justify-content:center;margin:4px auto 10px}
+    .share-avatar-wrap>*{border:3px solid rgba(255,255,255,0.92);box-shadow:0 8px 24px rgba(15,23,42,0.28)}
+    .share-title-row{display:flex;align-items:center;justify-content:center;gap:6px}
+    .share-title{margin:0;font-size:21px;font-weight:900;line-height:1.2;word-break:break-word}
+    .share-sub{font-size:13px;opacity:0.92;font-weight:600;margin-top:3px}
+    .share-bio{font-size:12.5px;opacity:0.88;line-height:1.45;margin:8px auto 0;max-width:340px;word-break:break-word}
+    .share-card-body{padding:18px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .share-qr-frame{width:196px;height:196px;padding:10px;border-radius:18px;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(79,70,229,0.1)}
+    .share-link-pill{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--accent);text-align:center;word-break:break-all;user-select:all}
+    .share-btn-stack{width:100%;display:flex;flex-direction:column;gap:8px}
+    .share-btn-row{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .share-action-primary{width:100%;min-height:46px;border:none;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+    .share-action-primary:hover{filter:brightness(1.06)}
+    .share-action-apk{width:100%;min-height:44px;border:1px solid rgba(16,185,129,0.35);border-radius:14px;background:rgba(16,185,129,0.12);color:#047857;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none}
+    body.dark .share-action-apk{color:#34d399;background:rgba(16,185,129,0.16)}
+    .share-hint{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.45;margin:0}
   </style>
 </head>
 <body>
@@ -2362,9 +2389,12 @@
         <textarea id="profBio" placeholder="Hey there! I am using Messenger Tour."></textarea>
       </div>
       <div id="profileErr" class="msg-banner err hidden"></div>
-      <div class="row-actions" style="justify-content:flex-end">
-        <button class="secondary-btn" id="closeProfileBtn">Close</button>
-        <button class="primary-btn" id="saveProfileBtn">Save Profile</button>
+      <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <button type="button" class="secondary-btn" id="openMyQrBtn">📱 My QR &amp; Link</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button class="secondary-btn" id="closeProfileBtn">Close</button>
+          <button class="primary-btn" id="saveProfileBtn">Save Profile</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2444,9 +2474,77 @@
         <div id="peerMembersList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
       </div>
 
-      <div class="row-actions" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap">
+      <div class="row-actions" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <button type="button" class="secondary-btn hidden" id="peerShareQrBtn">📱 Share QR &amp; Link</button>
         <button type="button" class="secondary-btn hidden" id="peerBlockBtn" style="color:#dc2626;border-color:rgba(220,38,38,0.35)">🚫 Block User</button>
         <button type="button" class="primary-btn" id="closePeerProfileBtn" style="margin-left:auto">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Local QR Share Modal (Profile / Channel / Group) -->
+  <div class="share-landing-backdrop hidden" id="shareQrModal" style="z-index:150">
+    <div class="share-qr-card" role="dialog" aria-modal="true" aria-labelledby="shareQrTitle">
+      <div class="share-card-hero">
+        <button type="button" class="share-close-btn" id="closeShareQrBtn" aria-label="Close QR share dialog">&times;</button>
+        <div class="share-brand-row">
+          <img id="shareQrLogo" alt="Messenger Tour" />
+          <span>Messenger Tour</span>
+        </div>
+        <div class="share-badge" id="shareQrBadge">PROFILE</div>
+        <div class="share-avatar-wrap" id="shareQrAvatar"></div>
+        <h2 class="share-title" id="shareQrTitle">Share Link</h2>
+        <div class="share-sub" id="shareQrSubtitle"></div>
+      </div>
+      <div class="share-card-body">
+        <div class="share-qr-frame">
+          <canvas id="shareQrCanvas" width="176" height="176"></canvas>
+          <span id="shareQrFallback" class="hidden" style="font-size:11.5px;color:#475569;text-align:center;padding:8px">QR preview unavailable offline. Use Copy Link below.</span>
+        </div>
+        <div class="share-link-pill" id="shareQrLinkText"></div>
+        <div class="share-btn-row">
+          <button type="button" class="secondary-btn" id="shareQrCopyBtn" style="min-height:44px">Copy Link</button>
+          <button type="button" class="primary-btn" id="shareQrShareBtn" style="min-height:44px">Share Link</button>
+        </div>
+        <p class="share-hint">Scan with the Messenger Tour app or any browser camera to open directly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branded Public Share Landing Page (?u= / ?channel= / #u/ / #c/) -->
+  <div class="share-landing-backdrop hidden" id="shareLandingModal">
+    <div class="share-landing-card" role="dialog" aria-modal="true" aria-labelledby="shareLandingName">
+      <div class="share-card-hero">
+        <button type="button" class="share-close-btn" id="closeShareLandingBtn" aria-label="Continue to web app">&times;</button>
+        <div class="share-brand-row">
+          <img id="shareLandingLogo" alt="Messenger Tour" />
+          <span>Messenger Tour</span>
+        </div>
+        <div class="share-badge" id="shareLandingBadge">MESSENGER TOUR PROFILE</div>
+        <div class="share-avatar-wrap" id="shareLandingAvatar"></div>
+        <div class="share-title-row">
+          <h1 class="share-title" id="shareLandingName">Loading...</h1>
+          <span id="shareLandingVerified" class="verified-dot hidden" title="Verified" style="background:#fff;color:#4f46e5">✓</span>
+        </div>
+        <div class="share-sub" id="shareLandingHandle"></div>
+        <p class="share-bio" id="shareLandingBio"></p>
+      </div>
+      <div class="share-card-body">
+        <div class="share-qr-frame">
+          <canvas id="shareLandingQrCanvas" width="176" height="176"></canvas>
+          <span id="shareLandingQrFallback" class="hidden" style="font-size:11.5px;color:#475569;text-align:center;padding:8px">Use the buttons below to open or share this link.</span>
+        </div>
+        <div class="share-link-pill" id="shareLandingUrlPill"></div>
+        <div class="share-btn-stack">
+          <a class="share-action-primary" id="shareLandingOpenAppBtn" href="#">🚀 Open in Messenger Tour App</a>
+          <button type="button" class="secondary-btn" id="shareLandingOpenWebBtn" style="width:100%;min-height:44px;font-weight:700">💬 Open on Messenger Tour Web</button>
+          <a class="share-action-apk" id="shareLandingApkBtn" href="https://drive.google.com/uc?export=download&id=12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB" target="_blank" rel="noopener noreferrer">⬇ Download Android APK</a>
+          <div class="share-btn-row">
+            <button type="button" class="secondary-btn" id="shareLandingCopyBtn" style="min-height:42px">Copy Link</button>
+            <button type="button" class="secondary-btn" id="shareLandingShareBtn" style="min-height:42px">Share</button>
+          </div>
+        </div>
+        <p class="share-hint" id="shareLandingHint">Already installed the app? Tap "Open in Messenger Tour App" to jump straight to this ID. Otherwise download the APK or continue on Web.</p>
       </div>
     </div>
   </div>
@@ -3035,6 +3133,7 @@
             await registerWebSession(currentUser, false);
             startSyncListeners();
             switchMode(activeMode);
+            consumePendingShareTarget();
           } catch (err) {
             showToast(friendlyAuthError(err), 4500);
           }
@@ -6977,6 +7076,7 @@
       startSyncListeners();
       switchMode("chat");
       showToast("Linked successfully as @" + currentUser.username + "!");
+      consumePendingShareTarget();
     }
 
     async function startQrLinkFlow() {
@@ -7346,6 +7446,38 @@
         setTimeout(() => startOutgoingCall("video"), 180);
       };
 
+      const peerShareBtn = $("peerShareQrBtn");
+      if (peerShareBtn) {
+        if (target.type === "direct") {
+          const uClean = cleanUser(target.otherUsername || target.id);
+          const url = buildProfileShareUrl(uClean);
+          peerShareBtn.classList.remove("hidden");
+          peerShareBtn.onclick = () => openShareQrModal({
+            title: displayName,
+            subtitle: "@" + uClean,
+            badge: "MESSENGER TOUR PROFILE",
+            photoUrl,
+            url,
+            shareText: "Connect with " + displayName + " (@" + uClean + ") on Messenger Tour: " + url
+          });
+        } else if (target.type === "channel") {
+          const url = buildChannelShareUrl(target.id);
+          const chObj = allChannels.find((c) => c.id === target.id) || {};
+          const subs = Array.isArray(chObj.subscriberUsernames) ? chObj.subscriberUsernames.length : 0;
+          peerShareBtn.classList.remove("hidden");
+          peerShareBtn.onclick = () => openShareQrModal({
+            title: displayName,
+            subtitle: subs + " subscriber" + (subs === 1 ? "" : "s") + " • Public Channel",
+            badge: "MESSENGER TOUR CHANNEL",
+            photoUrl,
+            url,
+            shareText: "Join channel '" + displayName + "' on Messenger Tour: " + url
+          });
+        } else {
+          peerShareBtn.classList.add("hidden");
+        }
+      }
+
       modal.classList.remove("hidden");
     }
 
@@ -7455,7 +7587,347 @@
       if (currentUser) logoutBtn.click();
     });
 
-    initFirebase();
+    // === Shareable Profile & Channel Links, Local QR Codes, and Branded Landing Pages ===
+    const SHARE_WEB_BASE_URL = "https://messenger.ujjwaltehc.linkpc.net/";
+    const SHARE_APP_SCHEME = "messengertour";
+    let pendingShareTarget = null;
+    let currentLandingTarget = null;
+    let activeShareQrState = { url: "", title: "", text: "" };
+
+    function getBrandLogoDataUrl() {
+      const icon = $("sidebarAppIcon");
+      return (icon && icon.src) ? icon.src : "";
+    }
+
+    function buildProfileShareUrl(username) {
+      const clean = cleanUser(username).replace(/^@+/, "");
+      return SHARE_WEB_BASE_URL + "?u=" + encodeURIComponent(clean);
+    }
+
+    function buildProfileAppUri(username) {
+      const clean = cleanUser(username).replace(/^@+/, "");
+      return SHARE_APP_SCHEME + "://u/" + encodeURIComponent(clean);
+    }
+
+    function buildChannelShareUrl(channelId) {
+      const clean = String(channelId || "").trim();
+      return SHARE_WEB_BASE_URL + "?channel=" + encodeURIComponent(clean);
+    }
+
+    function buildChannelAppUri(channelId) {
+      const clean = String(channelId || "").trim();
+      return SHARE_APP_SCHEME + "://c/" + encodeURIComponent(clean);
+    }
+
+    function parseShareTargetFromLocation() {
+      try {
+        const sp = new URLSearchParams(window.location.search || "");
+        const uParam = sp.get("u") || sp.get("profile") || sp.get("user") || "";
+        const cParam = sp.get("channel") || sp.get("channelId") || sp.get("c") || "";
+        if (cParam.trim()) {
+          return { type: "channel", id: cParam.trim() };
+        }
+        if (uParam.trim()) {
+          return { type: "profile", id: cleanUser(uParam).replace(/^@+/, "") };
+        }
+        const hash = String(window.location.hash || "").replace(/^#/, "").trim();
+        if (hash) {
+          const hm = hash.match(/^(?:u|user|profile)\/([^/?#]+)/i);
+          if (hm && hm[1]) return { type: "profile", id: cleanUser(decodeURIComponent(hm[1])).replace(/^@+/, "") };
+          const cm = hash.match(/^(?:c|channel)\/([^/?#]+)/i);
+          if (cm && cm[1]) return { type: "channel", id: decodeURIComponent(cm[1]).trim() };
+        }
+        const path = String(window.location.pathname || "");
+        const pu = path.match(/\/(?:u|user|profile)\/([^/?#]+)/i);
+        if (pu && pu[1]) return { type: "profile", id: cleanUser(decodeURIComponent(pu[1])).replace(/^@+/, "") };
+        const pc = path.match(/\/(?:c|channel)\/([^/?#]+)/i);
+        if (pc && pc[1]) return { type: "channel", id: decodeURIComponent(pc[1]).trim() };
+      } catch {}
+      return null;
+    }
+
+    async function renderQrToElement(canvas, fallbackEl, text, sizePx = 176) {
+      if (!canvas) return;
+      try {
+        const mod = await import("https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm");
+        const qrApi = mod.default || mod;
+        await qrApi.toCanvas(canvas, text, {
+          width: sizePx,
+          margin: 1,
+          errorCorrectionLevel: "M",
+          color: { dark: "#1e1b4b", light: "#ffffff" }
+        });
+        canvas.classList.remove("hidden");
+        if (fallbackEl) fallbackEl.classList.add("hidden");
+      } catch {
+        canvas.classList.add("hidden");
+        if (fallbackEl) fallbackEl.classList.remove("hidden");
+      }
+    }
+
+    async function copyOrShareLink(url, title, shareText, forceShare = false) {
+      if (forceShare && navigator.share) {
+        try {
+          await navigator.share({ title, text: shareText, url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          showToast("Link copied to clipboard!");
+          return;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Link copied!");
+      } catch {
+        showToast("Link: " + url, 4000);
+      }
+    }
+
+    function openShareQrModal({ title, subtitle, badge, photoUrl, url, shareText }) {
+      activeShareQrState = { url, title, text: shareText };
+      const logo = $("shareQrLogo");
+      if (logo) logo.src = getBrandLogoDataUrl();
+      $("shareQrBadge").textContent = badge || "MESSENGER TOUR";
+      $("shareQrTitle").textContent = title || "Messenger Tour";
+      $("shareQrSubtitle").textContent = subtitle || "";
+      $("shareQrLinkText").textContent = url || "";
+      const avSlot = $("shareQrAvatar");
+      avSlot.replaceChildren();
+      avSlot.appendChild(createAvatarNode(title || "M", normalizeImageUrl(photoUrl || ""), false, 72));
+      $("shareQrModal").classList.remove("hidden");
+      renderQrToElement($("shareQrCanvas"), $("shareQrFallback"), url, 176);
+    }
+
+    $("closeShareQrBtn").addEventListener("click", () => $("shareQrModal").classList.add("hidden"));
+    $("shareQrModal").addEventListener("click", (ev) => {
+      if (ev.target === $("shareQrModal")) $("shareQrModal").classList.add("hidden");
+    });
+    $("shareQrCopyBtn").addEventListener("click", () => {
+      copyOrShareLink(activeShareQrState.url, activeShareQrState.title, activeShareQrState.text, false);
+    });
+    $("shareQrShareBtn").addEventListener("click", () => {
+      copyOrShareLink(activeShareQrState.url, activeShareQrState.title, activeShareQrState.text, true);
+    });
+
+    const openMyQrBtn = $("openMyQrBtn");
+    if (openMyQrBtn) {
+      openMyQrBtn.addEventListener("click", () => {
+        if (!currentUser) return;
+        const uname = cleanUser(currentUser.username);
+        const url = buildProfileShareUrl(uname);
+        const title = currentUser.displayName || ("@" + uname);
+        openShareQrModal({
+          title,
+          subtitle: "@" + uname,
+          badge: "MY PROFILE",
+          photoUrl: getUserPhoto(currentUser),
+          url,
+          shareText: "Connect with " + title + " (@" + uname + ") on Messenger Tour: " + url
+        });
+      });
+    }
+
+    function updateLandingMeta(title, description, url) {
+      try {
+        document.title = title;
+        const setMeta = (selector, value) => {
+          const el = document.querySelector(selector);
+          if (el) el.setAttribute("content", value);
+        };
+        setMeta('meta[property="og:title"]', title);
+        setMeta('meta[property="og:description"]', description);
+        setMeta('meta[property="og:url"]', url);
+        setMeta('meta[name="twitter:title"]', title);
+        setMeta('meta[name="twitter:description"]', description);
+      } catch {}
+    }
+
+    function openShareTargetInChat(target) {
+      if (!target || !currentUser) return false;
+      const me = cleanUser(currentUser.username);
+      if (target.type === "profile") {
+        const uname = cleanUser(target.id);
+        if (!uname) return false;
+        const uObj = findUserByUsername(uname);
+        selectConversation({
+          type: "direct",
+          id: uname,
+          chatId: getChatId(me, uname),
+          otherUsername: uname,
+          title: uObj?.displayName || ("@" + uname),
+          photoUrl: uObj ? getVisibleUserPhoto(uObj) : ""
+        });
+        switchMode("chat");
+        return true;
+      }
+      if (target.type === "channel") {
+        const rawId = String(target.id || "").trim();
+        const ch = allChannels.find((c) =>
+          c.id === rawId ||
+          c.id === ("channel_" + rawId) ||
+          String(c.name || "").toLowerCase() === rawId.toLowerCase()
+        );
+        const chId = ch?.id || rawId;
+        selectConversation({
+          type: "channel",
+          id: chId,
+          chatId: chId,
+          title: ch?.name || rawId.replace(/^channel_/, "").replace(/[_-]+/g, " ") || "Channel",
+          photoUrl: ch ? getUserPhoto(ch) : ""
+        });
+        switchMode("chat");
+        return true;
+      }
+      return false;
+    }
+
+    function consumePendingShareTarget() {
+      if (!pendingShareTarget || !currentUser) return;
+      const t = pendingShareTarget;
+      pendingShareTarget = null;
+      setTimeout(() => openShareTargetInChat(t), 350);
+    }
+
+    async function enrichShareLandingFromFirestore(target) {
+      if (!fb || !fb.db || !fb.fsMod || !target) return;
+      try {
+        if (target.type === "profile") {
+          const uname = cleanUser(target.id);
+          let uData = findUserByUsername(uname);
+          if (!uData) {
+            const q = fb.fsMod.query(
+              fb.fsMod.collection(fb.db, "users"),
+              fb.fsMod.where("username", "==", uname)
+            );
+            const snap = await fb.fsMod.getDocs(q);
+            if (!snap.empty) uData = snap.docs[0].data() || null;
+          }
+          if (uData && currentLandingTarget && currentLandingTarget.type === "profile" && currentLandingTarget.id === target.id) {
+            const dName = uData.displayName || ("@" + uname);
+            $("shareLandingName").textContent = dName;
+            $("shareLandingHandle").textContent = "@" + uname + (uData.isOnline ? " • Online" : "");
+            $("shareLandingBio").textContent = uData.bio || "Connect on Messenger Tour for fast messaging, calls, and stories.";
+            $("shareLandingVerified").classList.toggle("hidden", !uData.isVerified);
+            const avSlot = $("shareLandingAvatar");
+            avSlot.replaceChildren();
+            avSlot.appendChild(createAvatarNode(dName, getUserPhoto(uData), Boolean(uData.isOnline), 82));
+          }
+        } else if (target.type === "channel") {
+          const rawId = String(target.id || "").trim();
+          let cData = allChannels.find((c) => c.id === rawId || c.id === ("channel_" + rawId)) || null;
+          if (!cData) {
+            const d1 = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "channels", rawId));
+            if (d1.exists()) cData = { id: d1.id, ...(d1.data() || {}) };
+            else if (!rawId.startsWith("channel_")) {
+              const d2 = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "channels", "channel_" + rawId));
+              if (d2.exists()) cData = { id: d2.id, ...(d2.data() || {}) };
+            }
+          }
+          if (cData && currentLandingTarget && currentLandingTarget.type === "channel" && currentLandingTarget.id === target.id) {
+            const cName = cData.name || "Channel";
+            const subs = Array.isArray(cData.subscriberUsernames) ? cData.subscriberUsernames.length : 0;
+            $("shareLandingName").textContent = cName;
+            $("shareLandingHandle").textContent = subs + " subscriber" + (subs === 1 ? "" : "s") + " • Public Channel";
+            $("shareLandingBio").textContent = cData.description || "Follow this broadcast channel on Messenger Tour.";
+            $("shareLandingVerified").classList.toggle("hidden", !cData.isVerified);
+            const avSlot = $("shareLandingAvatar");
+            avSlot.replaceChildren();
+            avSlot.appendChild(createAvatarNode(cName, getUserPhoto(cData), false, 82));
+          }
+        }
+      } catch {
+        // Gracefully keep branded fallback card if unauthenticated Firestore rules block public read
+      }
+    }
+
+    function showShareLanding(target) {
+      if (!target || !target.id) return;
+      currentLandingTarget = target;
+      const isChannel = target.type === "channel";
+      const shareUrl = isChannel ? buildChannelShareUrl(target.id) : buildProfileShareUrl(target.id);
+      const appUri = isChannel ? buildChannelAppUri(target.id) : buildProfileAppUri(target.id);
+      const friendlyName = isChannel
+        ? (target.id.replace(/^channel_/, "").replace(/[_-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()) || "Channel")
+        : ("@" + cleanUser(target.id));
+
+      const logo = $("shareLandingLogo");
+      if (logo) logo.src = getBrandLogoDataUrl();
+      $("shareLandingBadge").textContent = isChannel ? "MESSENGER TOUR CHANNEL" : "MESSENGER TOUR PROFILE";
+      $("shareLandingName").textContent = friendlyName;
+      $("shareLandingHandle").textContent = isChannel ? "Public Broadcast Channel" : ("@" + cleanUser(target.id) + " on Messenger Tour");
+      $("shareLandingBio").textContent = isChannel
+        ? "Open this channel in the Messenger Tour app or web to view updates and subscribe."
+        : "Chat, call, and share updates directly with this Messenger Tour profile.";
+      $("shareLandingVerified").classList.add("hidden");
+      $("shareLandingUrlPill").textContent = shareUrl;
+      $("shareLandingOpenAppBtn").href = appUri;
+      $("shareLandingApkBtn").href = APK_DIRECT_URL;
+      $("shareLandingOpenWebBtn").textContent = isChannel ? "📢 Open Channel on Web" : "💬 Message on Messenger Tour Web";
+
+      const avSlot = $("shareLandingAvatar");
+      avSlot.replaceChildren();
+      avSlot.appendChild(createAvatarNode(friendlyName, "", false, 82));
+
+      $("shareLandingOpenWebBtn").onclick = () => {
+        $("shareLandingModal").classList.add("hidden");
+        if (currentUser) {
+          openShareTargetInChat(target);
+        } else {
+          pendingShareTarget = target;
+          showToast("Sign in to open " + friendlyName + " on Messenger Tour Web", 3500);
+        }
+      };
+      $("shareLandingCopyBtn").onclick = () => {
+        copyOrShareLink(shareUrl, friendlyName + " • Messenger Tour", "Open " + friendlyName + " on Messenger Tour: " + shareUrl, false);
+      };
+      $("shareLandingShareBtn").onclick = () => {
+        copyOrShareLink(shareUrl, friendlyName + " • Messenger Tour", "Open " + friendlyName + " on Messenger Tour: " + shareUrl, true);
+      };
+      $("shareLandingOpenAppBtn").onclick = () => {
+        const hint = $("shareLandingHint");
+        if (hint) {
+          hint.textContent = "Opening Messenger Tour app… If nothing happens, tap Download Android APK below or Open on Web.";
+        }
+      };
+
+      updateLandingMeta(
+        friendlyName + " • Messenger Tour",
+        isChannel ? ("Join " + friendlyName + " channel on Messenger Tour.") : ("Connect with " + friendlyName + " on Messenger Tour."),
+        shareUrl
+      );
+
+      $("shareLandingModal").classList.remove("hidden");
+      renderQrToElement($("shareLandingQrCanvas"), $("shareLandingQrFallback"), shareUrl, 176);
+      enrichShareLandingFromFirestore(target);
+    }
+
+    $("closeShareLandingBtn").addEventListener("click", () => $("shareLandingModal").classList.add("hidden"));
+    $("shareLandingModal").addEventListener("click", (ev) => {
+      if (ev.target === $("shareLandingModal")) $("shareLandingModal").classList.add("hidden");
+    });
+
+    const initialShareTarget = parseShareTargetFromLocation();
+    if (initialShareTarget) {
+      showShareLanding(initialShareTarget);
+    }
+
+    initFirebase().then(() => {
+      if (initialShareTarget) enrichShareLandingFromFirestore(initialShareTarget);
+    });
   </script>
 
   <noscript>
