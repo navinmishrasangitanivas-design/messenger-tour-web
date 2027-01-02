@@ -274,29 +274,45 @@
     .status-dot.online { background: var(--online); }
     .status-dot.err { background: var(--danger); }
 
-    /* Buttons */
+    /* Buttons & Crisp Inline Icons */
+    .ui-icon {
+      width: 19px;
+      height: 19px;
+      display: block;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ui-icon.sm { width: 16px; height: 16px; stroke-width: 2; }
+    .ui-icon.lg { width: 22px; height: 22px; stroke-width: 1.85; }
     .icon-btn {
       min-width: 38px;
       height: 38px;
       padding: 0 9px;
-      border-radius: 12px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      background: rgba(103, 80, 164, 0.08);
-      color: var(--text);
+      background: transparent;
+      color: var(--muted);
       font-size: 15px;
-      transition: background 0.14s ease, transform 0.1s ease;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
       flex-shrink: 0;
       text-decoration: none;
     }
-    .icon-btn:hover { background: rgba(103, 80, 164, 0.17); }
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .icon-btn:active { transform: scale(0.93); }
     .icon-btn.active { background: var(--accent-soft); color: var(--accent); }
-    .icon-btn.danger { background: var(--danger-soft); color: var(--danger); }
-    .icon-btn.danger:hover { filter: brightness(0.95); }
-    .icon-btn.avatar-btn { padding: 0; overflow: hidden; border-radius: 50%; width: 38px; height: 38px; border: 2px solid var(--accent-soft); }
+    .icon-btn.danger { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 0 12px; }
+    .icon-btn.danger:hover { filter: brightness(0.95); color: var(--danger); }
+    .icon-btn.tonal { background: rgba(103, 80, 164, 0.09); color: var(--accent); }
+    .icon-btn.tonal:hover { background: var(--accent-soft); }
+    .icon-btn.avatar-btn { padding: 0; overflow: hidden; border-radius: 50%; width: 38px; height: 38px; border: 2px solid var(--accent-soft); background: var(--panel-2); }
+    .header-divider { width: 1px; height: 22px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
 
     .primary-btn {
       height: 44px;
@@ -537,13 +553,18 @@
     }
     .mode-pill {
       height: 32px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
+    .mode-pill:hover { color: var(--text); }
     .mode-pill.active { background: var(--accent); color: var(--accent-on); }
 
     /* Auth Card */
@@ -1357,17 +1378,33 @@
     .attach-menu-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
+      gap: 11px;
+      padding: 9px 11px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
       background: transparent;
       text-align: left;
       cursor: pointer;
+      transition: background 0.14s ease;
     }
     .attach-menu-btn:hover { background: var(--input-bg); }
+    .attach-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .attach-ico.purple { background: rgba(103, 80, 164, 0.14); color: #6750a4; }
+    .attach-ico.emerald { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .attach-ico.blue { background: rgba(37, 99, 235, 0.14); color: #2563eb; }
+    body.dark .attach-ico.purple { background: rgba(208, 188, 255, 0.18); color: #d0bcff; }
+    body.dark .attach-ico.emerald { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+    body.dark .attach-ico.blue { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
 
     /* Status / Stories */
     .status-ring {
@@ -1654,24 +1691,257 @@
     .todo-del-btn:hover{opacity:1;background:rgba(220,38,38,0.1)}
     .todo-jump-btn{border:1px solid var(--border);background:transparent;color:var(--accent);border-radius:8px;font-size:11px;font-weight:700;padding:2px 8px;cursor:pointer}
 
-    /* === Peer Profile Modal === */
-    .profile-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
-    .profile-hero-avatar{cursor:zoom-in;border-radius:50%}
-    .profile-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-    .profile-act-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
-    .profile-act-btn:hover{border-color:var(--accent);color:var(--accent)}
-    .profile-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-    .profile-stat-box{background:var(--input-bg);border-radius:12px;padding:10px 12px;border:1px solid var(--border)}
-    .profile-stat-val{font-size:18px;font-weight:900;color:var(--accent)}
-    .profile-stat-lbl{font-size:11px;color:var(--muted);font-weight:600}
-    .profile-media-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;width:100%}
-    .profile-media-thumb{width:100%;height:78px;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:10px;cursor:pointer;background:var(--input-bg);border:1px solid var(--border);transition:transform .12s ease}
-    .profile-media-thumb:hover{transform:scale(1.03)}
-    .profile-info-row{padding:9px 0;border-bottom:1px solid var(--border)}
-    .profile-info-lbl{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.4px}
-    .profile-info-val{font-size:13.5px;font-weight:600;color:var(--text);margin-top:2px;word-break:break-word}
-    .header-clickable{cursor:pointer}
-    .header-clickable:hover .brand-title{color:var(--accent)}
+    /* === WhatsApp-Style Right Profile Info Drawer (non-shifting) === */
+    .profile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .profile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .profile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(404px, 100vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: -14px 0 44px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 91;
+      overflow: hidden;
+    }
+    body.dark .profile-drawer {
+      background: var(--panel);
+      box-shadow: -14px 0 48px rgba(0, 0, 0, 0.5);
+    }
+    .profile-drawer-backdrop.open .profile-drawer {
+      transform: translateX(0);
+    }
+    .profile-drawer-header {
+      height: 66px;
+      padding: 0 12px 0 8px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .profile-drawer-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .profile-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: thin;
+    }
+    .pd-section {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+    body.dark .pd-section {
+      background: var(--panel-2);
+    }
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      padding: 24px 18px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    body.dark .profile-hero { background: var(--panel-2); }
+    .profile-hero-avatar {
+      cursor: zoom-in;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(103,80,164,0.35), rgba(125,82,96,0.22));
+      transition: transform 0.16s ease;
+    }
+    .profile-hero-avatar:hover { transform: scale(1.03); }
+    .profile-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+    }
+    .profile-act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    body.dark .profile-act-btn { background: var(--panel); }
+    .profile-act-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+    .profile-act-btn span:last-child { color: var(--text); }
+    .profile-info-row { padding: 4px 0; }
+    .profile-info-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.45px; margin-bottom: 4px; }
+    .profile-info-val { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.45; word-break: break-word; }
+    .pd-meta-divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .pd-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--input-bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .pd-tab-btn {
+      height: 34px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .pd-tab-btn.active {
+      background: var(--panel);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .profile-media-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+    }
+    .pd-media-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .pd-media-tile img, .pd-media-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.16s ease;
+    }
+    .pd-media-tile:hover img, .pd-media-tile:hover video { transform: scale(1.05); }
+    .pd-video-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.3);
+      color: #fff;
+      pointer-events: none;
+    }
+    .pd-list-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      margin-bottom: 6px;
+      transition: background 0.13s ease, border-color 0.13s ease;
+    }
+    body.dark .pd-list-item { background: var(--panel); }
+    .pd-list-item:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .pd-list-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pd-list-text { min-width: 0; flex: 1; }
+    .pd-list-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pd-list-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .pd-empty {
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--input-bg);
+      border-radius: 12px;
+    }
+    .pd-member-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+    .pd-member-row:hover { background: var(--input-bg); }
+    .pd-danger-btn, .pd-safe-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.14s ease;
+    }
+    .pd-danger-btn { color: var(--danger); background: transparent; }
+    .pd-danger-btn:hover { background: var(--danger-soft); }
+    .pd-safe-btn { color: var(--text); background: transparent; }
+    .pd-safe-btn:hover { background: var(--input-bg); }
+    .header-clickable { cursor: pointer; padding: 4px 8px 4px 4px; border-radius: 12px; transition: background 0.14s ease; }
+    .header-clickable:hover { background: rgba(103, 80, 164, 0.07); }
+    .header-clickable:hover .brand-title { color: var(--accent); }
 
     /* === Auth QR Link Panel === */
     .auth-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--input-bg);padding:4px;border-radius:12px;margin-bottom:14px}
@@ -1722,18 +1992,18 @@
             <div class="brand-sub"><span class="status-dot" id="connDot"></span><span id="connLabel">Connecting...</span></div>
           </div>
         </div>
-        <div style="display:flex;gap:4px;align-items:center">
-          <button class="icon-btn" id="newGroupBtn" title="New Group">＋</button>
-          <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
-          <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Theme">◐</button>
-          <button class="icon-btn avatar-btn hidden" id="profileBtn" title="My Profile">👤</button>
-          <button class="icon-btn hidden" id="logoutBtn" title="Sign Out">↪</button>
+        <div style="display:flex;gap:3px;align-items:center">
+          <button class="icon-btn" id="newGroupBtn" title="New Group" aria-label="New Group"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></button>
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74-.02-1.25.4-1.51 1z"/></svg></button>
+          <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></button>
+          <button class="icon-btn avatar-btn hidden" id="profileBtn" title="My Profile" aria-label="My Profile"></button>
+          <button class="icon-btn hidden" id="logoutBtn" title="Sign Out" aria-label="Sign Out"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
         </div>
       </div>
 
       <div class="search-wrap">
         <input class="search-input" id="searchInput" type="text" placeholder="Search chats, people, groups..." />
-        <button class="icon-btn" id="notifToggleBtn" title="Desktop Notifications">🔔</button>
+        <button class="icon-btn tonal" id="notifToggleBtn" title="Desktop Notifications" aria-label="Desktop Notifications"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
       </div>
 
       <div class="tabs">
@@ -1764,7 +2034,7 @@
     <main class="main-stage">
       <div class="topbar">
         <div id="headerProfileClickWrap" class="header-clickable" style="display:flex;align-items:center;gap:10px;min-width:0" title="View profile details">
-          <button class="icon-btn" id="mobileMenuBtn" style="display:none" title="Chats Menu">☰</button>
+          <button class="icon-btn" id="mobileMenuBtn" style="display:none" title="Chats Menu" aria-label="Chats Menu"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
           <div id="headerAvatarSlot" class="hidden"></div>
           <div style="min-width:0">
             <div class="brand-title" id="headerTitle">Messenger Tour</div>
@@ -1772,17 +2042,19 @@
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
-          <div id="chatHeaderActions" class="hidden" style="display:flex;gap:5px">
-            <button class="icon-btn" id="chatSearchToggleBtn" title="Search in chat">🔍</button>
-            <button class="icon-btn" id="voiceCallBtn" title="Start voice call">📞</button>
-            <button class="icon-btn" id="videoCallBtn" title="Start video call">📹</button>
+          <div id="chatHeaderActions" class="hidden" style="display:flex;gap:3px;align-items:center">
+            <button class="icon-btn" id="chatSearchToggleBtn" title="Search in chat" aria-label="Search in chat"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            <button class="icon-btn" id="voiceCallBtn" title="Start voice call" aria-label="Start voice call"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+            <button class="icon-btn" id="videoCallBtn" title="Start video call" aria-label="Start video call"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></button>
+            <button class="icon-btn" id="chatInfoBtn" title="Profile &amp; Media info" aria-label="Profile and Media info"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+            <span class="header-divider"></span>
           </div>
           <a class="apk-pill" href="https://drive.google.com/uc?export=download&id=12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB" target="_blank" rel="noopener noreferrer" title="Download Android APK">
-            <span>⬇</span><span class="apk-pill-label">Android APK</span>
+            <svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="apk-pill-label">Android APK</span>
           </a>
           <div class="mode-switch">
-            <button class="mode-pill active" id="modeChatBtn">Chat</button>
-            <button class="mode-pill" id="modeStudioBtn">● Recorder</button>
+            <button class="mode-pill active" id="modeChatBtn"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Chat</span></button>
+            <button class="mode-pill" id="modeStudioBtn"><svg class="ui-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg><span>Recorder</span></button>
           </div>
         </div>
       </div>
@@ -1799,8 +2071,8 @@
           </div>
 
           <div class="auth-mode-tabs" role="tablist">
-            <button type="button" class="auth-mode-tab active" id="authTabEmailBtn">✉ Email Login</button>
-            <button type="button" class="auth-mode-tab" id="authTabQrBtn">▦ Link with Android</button>
+            <button type="button" class="auth-mode-tab active" id="authTabEmailBtn" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg><span>Email Login</span></button>
+            <button type="button" class="auth-mode-tab" id="authTabQrBtn" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg><span>Link with Android</span></button>
           </div>
 
           <div id="authEmailPane">
@@ -1851,8 +2123,8 @@
               <strong>3.</strong> Scan this QR code or type the pairing code above.
             </div>
             <div class="row-actions" style="width:100%">
-              <button type="button" class="secondary-btn" id="refreshLinkQrBtn" style="flex:1;height:38px;font-size:12.5px">↻ Refresh Code</button>
-              <button type="button" class="secondary-btn" id="copyPairingCodeBtn" style="flex:1;height:38px;font-size:12.5px">⧉ Copy Code</button>
+              <button type="button" class="secondary-btn" id="refreshLinkQrBtn" style="flex:1;height:38px;font-size:12.5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Refresh Code</span></button>
+              <button type="button" class="secondary-btn" id="copyPairingCodeBtn" style="flex:1;height:38px;font-size:12.5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Code</span></button>
             </div>
             <div style="font-size:11px;color:var(--muted)">No password is ever shared or stored. Manage linked devices anytime in Android Settings.</div>
           </div>
@@ -1863,7 +2135,7 @@
                 <div style="font-size:13.5px;font-weight:800">Download Messenger Tour for Android</div>
                 <div style="font-size:11.5px;color:var(--muted)">Install the APK for instant notifications &amp; HD calls</div>
               </div>
-              <a class="primary-btn" style="height:36px;font-size:12.5px;padding:0 14px" href="https://drive.google.com/uc?export=download&id=12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB" target="_blank" rel="noopener noreferrer">⬇ Download APK</a>
+              <a class="primary-btn" style="height:36px;font-size:12.5px;padding:0 14px" href="https://drive.google.com/uc?export=download&id=12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB" target="_blank" rel="noopener noreferrer"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download APK</span></a>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px">
               <a class="link-btn" href="https://drive.google.com/file/d/12u0IkJ_z_4N6FZjxJVGaZt6DZUA75geB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open on Google Drive ↗</a>
@@ -1884,7 +2156,7 @@
       <section class="chat-view hidden" id="chatSection">
         <div class="chat-search-bar hidden" id="chatSearchBar">
           <input class="search-input" id="chatSearchInput" type="text" placeholder="Search messages in this chat..." />
-          <button class="icon-btn" id="chatSearchCloseBtn">×</button>
+          <button class="icon-btn" id="chatSearchCloseBtn" aria-label="Close search"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="messages-scroll" id="messagesContainer">
@@ -1893,7 +2165,7 @@
           </div>
         </div>
 
-        <button class="jump-latest-btn hidden" id="jumpLatestBtn">↓ Latest messages</button>
+        <button class="jump-latest-btn hidden" id="jumpLatestBtn" style="display:inline-flex;align-items:center;gap:5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg><span>Latest messages</span></button>
         <div class="typing-bar" id="typingBar"></div>
         <div id="composerError" class="msg-banner err composer-err hidden"></div>
 
@@ -1902,23 +2174,23 @@
             <div class="reply-bar-title" id="replyBarTitle">Replying</div>
             <div class="reply-bar-text" id="replyBarText"></div>
           </div>
-          <button class="icon-btn" id="replyCancelBtn" style="height:30px;min-width:30px">×</button>
+          <button class="icon-btn" id="replyCancelBtn" style="height:30px;min-width:30px" aria-label="Cancel reply"><svg class="ui-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <form class="composer" id="messageForm">
           <div class="emoji-popover hidden" id="emojiPopover"></div>
           <div class="attach-menu hidden" id="attachMenu">
-            <button type="button" class="attach-menu-btn" id="attachMenuFileBtn">📎 Photo, Audio, Video or File</button>
-            <button type="button" class="attach-menu-btn" id="attachMenuTodoBtn">☑ Share To-Do List</button>
-            <button type="button" class="attach-menu-btn" id="attachMenuLocBtn">📍 Share Location</button>
+            <button type="button" class="attach-menu-btn" id="attachMenuFileBtn"><span class="attach-ico purple"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span>Photo, Video or File</span></button>
+            <button type="button" class="attach-menu-btn" id="attachMenuTodoBtn"><span class="attach-ico emerald"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Share To-Do List</span></button>
+            <button type="button" class="attach-menu-btn" id="attachMenuLocBtn"><span class="attach-ico blue"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Share Location</span></button>
           </div>
-          <button type="button" class="icon-btn" id="emojiBtn" title="Emoji">😊</button>
-          <button type="button" class="icon-btn" id="attachBtn" title="Attach file, To-Do list, or Location">＋</button>
+          <button type="button" class="icon-btn" id="emojiBtn" title="Emoji" aria-label="Emoji"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+          <button type="button" class="icon-btn" id="attachBtn" title="Attach file, To-Do list, or Location" aria-label="Attach"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
           <input type="file" id="attachFileInput" class="hidden" accept="image/*,audio/*,video/*,.pdf,.txt,.doc,.docx" />
-          <button type="button" class="icon-btn" id="composerRecordBtn" title="Open Live Recorder">🎙</button>
-          <button type="button" class="icon-btn" id="translateDraftBtn" title="Translate your draft">🌐</button>
+          <button type="button" class="icon-btn" id="composerRecordBtn" title="Open Live Recorder" aria-label="Live Recorder"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+          <button type="button" class="icon-btn" id="translateDraftBtn" title="Translate your draft" aria-label="Translate draft"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></button>
           <input id="messageInput" type="text" placeholder="Type a message..." autocomplete="off" />
-          <button type="submit" class="primary-btn" id="sendMsgBtn" style="height:42px;border-radius:21px;padding:0 20px">Send</button>
+          <button type="submit" class="primary-btn" id="sendMsgBtn" style="height:42px;border-radius:21px;padding:0 18px"><svg class="ui-icon sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Send</span></button>
         </form>
       </section>
 
@@ -1931,9 +2203,9 @@
               <div style="font-size:12.5px;color:var(--muted)">Record live voice, camera video, or screen + mic right in the browser</div>
             </div>
             <div class="rec-modes">
-              <button class="rec-mode-btn active" data-rec-mode="audio">🎙 Voice</button>
-              <button class="rec-mode-btn" data-rec-mode="video">📹 Video</button>
-              <button class="rec-mode-btn" data-rec-mode="screen">🖥 Screen + Mic</button>
+              <button class="rec-mode-btn active" data-rec-mode="audio" style="display:inline-flex;align-items:center;gap:5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg><span>Voice</span></button>
+              <button class="rec-mode-btn" data-rec-mode="video" style="display:inline-flex;align-items:center;gap:5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Video</span></button>
+              <button class="rec-mode-btn" data-rec-mode="screen" style="display:inline-flex;align-items:center;gap:5px"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Screen + Mic</span></button>
             </div>
           </div>
 
@@ -1955,12 +2227,12 @@
 
           <div class="studio-controls">
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="record-btn" id="startRecBtn">● Start Live Recording</button>
+              <button class="record-btn" id="startRecBtn"><svg class="ui-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg><span>Start Live Recording</span></button>
               <button class="secondary-btn hidden" id="pauseRecBtn">Pause</button>
-              <button class="record-btn stop hidden" id="stopRecBtn">■ Stop &amp; Save</button>
+              <button class="record-btn stop hidden" id="stopRecBtn"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span>Stop &amp; Save</span></button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="secondary-btn hidden" id="flipCamBtn">↺ Flip Camera</button>
+              <button class="secondary-btn hidden" id="flipCamBtn"><svg class="ui-icon sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Flip Camera</span></button>
               <button class="secondary-btn" id="enablePreviewBtn">Test Mic / Camera</button>
             </div>
           </div>
@@ -2018,7 +2290,7 @@
       <div class="call-peer-sub" id="callPeerSub">Messenger Tour</div>
       <div class="call-timer-text hidden" id="callTimerText">00:00</div>
       <div class="call-mic-panel" id="callMicPanel">
-        <span>🎙</span>
+        <svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
         <div class="mic-meter-track"><div class="mic-meter-fill" id="callMicMeterFill"></div></div>
         <span id="callTxLabel">TX ready</span>
       </div>
@@ -2029,19 +2301,19 @@
 
     <div class="call-controls">
       <button class="call-ctrl-btn" id="callMuteBtn" title="Mute / Unmute Mic">
-        <span class="call-ctrl-circle" id="callMuteIcon">🎙</span>
+        <span class="call-ctrl-circle" id="callMuteIcon"><svg class="ui-icon lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span>
         <span id="callMuteLabel">Mute</span>
       </button>
       <button class="call-ctrl-btn" id="callVideoBtn" title="Turn Camera On / Off">
-        <span class="call-ctrl-circle" id="callVideoIcon">📹</span>
+        <span class="call-ctrl-circle" id="callVideoIcon"><svg class="ui-icon lg" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
         <span id="callVideoLabel">Video</span>
       </button>
       <button class="call-ctrl-btn hidden" id="callFlipBtn" title="Flip Camera">
-        <span class="call-ctrl-circle">↺</span>
+        <span class="call-ctrl-circle"><svg class="ui-icon lg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
         <span>Flip</span>
       </button>
       <button class="call-ctrl-btn end" id="callEndBtn" title="End Call">
-        <span class="call-ctrl-circle">✕</span>
+        <span class="call-ctrl-circle"><svg class="ui-icon lg" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67"/><path d="M23 1L1 23"/><path d="M8.68 8.68A16 16 0 0 0 6.09 5.27L4.82 6.54a2 2 0 0 1-2.11.45"/></svg></span>
         <span>End</span>
       </button>
     </div>
@@ -2424,62 +2696,98 @@
     </div>
   </div>
 
-  <!-- Full Profile Details Modal (Peer / Group / Channel) -->
-  <div class="modal-backdrop hidden" id="peerProfileModal" style="z-index:90">
-    <div class="card" style="max-height:90vh;overflow-y:auto">
-      <div class="profile-hero">
-        <div class="profile-hero-avatar" id="peerProfileAvatar" title="Tap to zoom photo"></div>
-        <div style="display:flex;align-items:center;gap:6px;justify-content:center">
-          <h1 id="peerProfileName" style="margin:0;font-size:20px">Profile</h1>
-          <span id="peerProfileVerified" class="verified-dot hidden" title="Verified">✓</span>
+  <!-- WhatsApp-Style Right Profile Info Drawer (Peer / Group / Channel) -->
+  <div class="profile-drawer-backdrop hidden" id="peerProfileModal" aria-hidden="true">
+    <aside class="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="peerDrawerHeaderTitle">
+      <div class="profile-drawer-header">
+        <button type="button" class="icon-btn" id="closePeerProfileBtn" aria-label="Close profile info">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="profile-drawer-title" id="peerDrawerHeaderTitle">Contact info</div>
+        <button type="button" class="icon-btn hidden" id="peerHeaderQrBtn" title="Share QR &amp; Link" aria-label="Share QR and Link">
+          <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>
+        </button>
+      </div>
+
+      <div class="profile-drawer-body">
+        <div class="profile-hero">
+          <div class="profile-hero-avatar" id="peerProfileAvatar" title="Click to zoom photo"></div>
+          <div style="display:flex;align-items:center;gap:6px;justify-content:center;margin-top:4px">
+            <h1 id="peerProfileName" style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.015em">Profile</h1>
+            <span id="peerProfileVerified" class="verified-dot hidden" title="Verified">✓</span>
+          </div>
+          <div id="peerProfileHandle" style="font-size:13px;color:var(--accent);font-weight:700"></div>
+          <div id="peerProfileStatus" style="font-size:12px;color:var(--muted);font-weight:600"></div>
+
+          <div class="profile-actions-grid" id="peerProfileActions">
+            <button type="button" class="profile-act-btn" id="peerActMsgBtn">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Message</span>
+            </button>
+            <button type="button" class="profile-act-btn" id="peerActVoiceBtn">
+              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Audio</span>
+            </button>
+            <button type="button" class="profile-act-btn" id="peerActVideoBtn">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              <span>Video</span>
+            </button>
+            <button type="button" class="profile-act-btn" id="peerActSearchBtn">
+              <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search</span>
+            </button>
+          </div>
         </div>
-        <div id="peerProfileHandle" style="font-size:13px;color:var(--accent);font-weight:700"></div>
-        <div id="peerProfileStatus" style="font-size:12px;color:var(--muted);font-weight:600"></div>
-      </div>
 
-      <div class="profile-actions-grid" id="peerProfileActions">
-        <button type="button" class="profile-act-btn" id="peerActMsgBtn"><span>💬</span><span>Message</span></button>
-        <button type="button" class="profile-act-btn" id="peerActVoiceBtn"><span>📞</span><span>Voice Call</span></button>
-        <button type="button" class="profile-act-btn" id="peerActVideoBtn"><span>📹</span><span>Video Call</span></button>
-      </div>
-
-      <div class="profile-info-row">
-        <div class="profile-info-lbl" id="peerAboutLabel">About / Bio</div>
-        <div class="profile-info-val" id="peerProfileBio">—</div>
-      </div>
-
-      <div class="profile-info-row" id="peerExtraRow">
-        <div class="profile-info-lbl" id="peerExtraLabel">Account Info</div>
-        <div class="profile-info-val" id="peerExtraVal">—</div>
-      </div>
-
-      <div class="profile-stat-grid">
-        <div class="profile-stat-box">
-          <div class="profile-stat-val" id="peerStatMedia">0</div>
-          <div class="profile-stat-lbl">Shared Media</div>
+        <div class="pd-section">
+          <div class="profile-info-row">
+            <div class="profile-info-lbl" id="peerAboutLabel">About</div>
+            <div class="profile-info-val" id="peerProfileBio">—</div>
+          </div>
+          <div id="peerExtraWrap">
+            <div class="pd-meta-divider"></div>
+            <div class="profile-info-row" id="peerExtraRow">
+              <div class="profile-info-lbl" id="peerExtraLabel">Account Info</div>
+              <div class="profile-info-val" id="peerExtraVal">—</div>
+            </div>
+          </div>
         </div>
-        <div class="profile-stat-box">
-          <div class="profile-stat-val" id="peerStatLinks">0</div>
-          <div class="profile-stat-lbl">Links &amp; Files</div>
+
+        <div class="pd-section" id="peerSharedSection">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div class="profile-info-lbl" style="margin:0">Shared in this chat</div>
+            <span id="peerSharedTotal" style="font-size:11.5px;color:var(--muted);font-weight:700">0 items</span>
+          </div>
+          <div class="pd-tabs" role="tablist">
+            <button type="button" class="pd-tab-btn active" id="pdTabMedia" data-pd-tab="media">Media <span id="peerStatMedia">0</span></button>
+            <button type="button" class="pd-tab-btn" id="pdTabLinks" data-pd-tab="links">Links <span id="peerStatLinks">0</span></button>
+            <button type="button" class="pd-tab-btn" id="pdTabDocs" data-pd-tab="docs">Docs <span id="peerStatDocs">0</span></button>
+          </div>
+          <div id="pdPanelMedia">
+            <div class="profile-media-strip" id="peerMediaStrip"></div>
+          </div>
+          <div id="pdPanelLinks" class="hidden">
+            <div id="peerLinksList"></div>
+          </div>
+          <div id="pdPanelDocs" class="hidden">
+            <div id="peerDocsList"></div>
+          </div>
+        </div>
+
+        <div class="pd-section hidden" id="peerMembersWrap">
+          <div class="profile-info-lbl" id="peerMembersLabel">Members</div>
+          <div id="peerMembersList" style="display:flex;flex-direction:column;gap:2px;margin-top:6px"></div>
+        </div>
+
+        <div class="pd-section" style="padding:8px 10px">
+          <button type="button" class="pd-safe-btn hidden" id="peerShareQrBtn">
+            <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>
+            <span>Share QR code &amp; link</span>
+          </button>
+          <button type="button" class="pd-danger-btn hidden" id="peerBlockBtn"></button>
         </div>
       </div>
-
-      <div id="peerMediaPreviewWrap" class="hidden" style="margin-bottom:12px">
-        <div class="profile-info-lbl">Recent Media</div>
-        <div class="profile-media-strip" id="peerMediaStrip"></div>
-      </div>
-
-      <div id="peerMembersWrap" class="hidden" style="margin-bottom:12px">
-        <div class="profile-info-lbl" id="peerMembersLabel">Members</div>
-        <div id="peerMembersList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
-      </div>
-
-      <div class="row-actions" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <button type="button" class="secondary-btn hidden" id="peerShareQrBtn">📱 Share QR &amp; Link</button>
-        <button type="button" class="secondary-btn hidden" id="peerBlockBtn" style="color:#dc2626;border-color:rgba(220,38,38,0.35)">🚫 Block User</button>
-        <button type="button" class="primary-btn" id="closePeerProfileBtn" style="margin-left:auto">Close</button>
-      </div>
-    </div>
+    </aside>
   </div>
 
   <!-- Reusable Local QR Share Modal (Profile / Channel / Group) -->
@@ -2708,13 +3016,65 @@
     let translateDraftMode = false;
     let testMicStream = null;
 
+    // Safe inline SVG icon builder (Lucide-style, zero innerHTML)
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const SVG_ICON_PATHS = {
+      sun: [["circle",{cx:"12",cy:"12",r:"5"}],["line",{x1:"12",y1:"1",x2:"12",y2:"3"}],["line",{x1:"12",y1:"21",x2:"12",y2:"23"}],["line",{x1:"4.22",y1:"4.22",x2:"5.64",y2:"5.64"}],["line",{x1:"18.36",y1:"18.36",x2:"19.78",y2:"19.78"}],["line",{x1:"1",y1:"12",x2:"3",y2:"12"}],["line",{x1:"21",y1:"12",x2:"23",y2:"12"}],["line",{x1:"4.22",y1:"19.78",x2:"5.64",y2:"18.36"}],["line",{x1:"18.36",y1:"5.64",x2:"19.78",y2:"4.22"}]],
+      moon: [["path",{d:"M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"}]],
+      mic: [["path",{d:"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"}],["path",{d:"M19 10v2a7 7 0 0 1-14 0v-2"}]],
+      micOff: [["line",{x1:"1",y1:"1",x2:"23",y2:"23"}],["path",{d:"M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"}],["path",{d:"M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"}]],
+      video: [["polygon",{points:"23 7 16 12 23 17 23 7"}],["rect",{x:"1",y:"5",width:"15",height:"14",rx:"2"}]],
+      videoOff: [["path",{d:"M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"}],["line",{x1:"1",y1:"1",x2:"23",y2:"23"}]],
+      send: [["line",{x1:"22",y1:"2",x2:"11",y2:"13"}],["polygon",{points:"22 2 15 22 11 13 2 9 22 2"}]],
+      check: [["polyline",{points:"20 6 9 17 4 12"}]],
+      ban: [["circle",{cx:"12",cy:"12",r:"10"}],["line",{x1:"4.93",y1:"4.93",x2:"19.07",y2:"19.07"}]],
+      info: [["circle",{cx:"12",cy:"12",r:"10"}],["line",{x1:"12",y1:"16",x2:"12",y2:"12"}],["line",{x1:"12",y1:"8",x2:"12.01",y2:"8"}]],
+      play: [["polygon",{points:"5 3 19 12 5 21 5 3",fill:"currentColor",stroke:"none"}]],
+      link: [["path",{d:"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"}],["path",{d:"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"}]],
+      file: [["path",{d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}],["polyline",{points:"14 2 14 8 20 8"}]],
+      audio: [["path",{d:"M9 18V5l12-2v13"}],["circle",{cx:"6",cy:"18",r:"3"}],["circle",{cx:"18",cy:"16",r:"3"}]],
+      reply: [["polyline",{points:"9 17 4 12 9 7"}],["path",{d:"M20 18v-2a4 4 0 0 0-4-4H4"}]],
+      translate: [["path",{d:"M5 8l6 6"}],["path",{d:"M4 14l6-6 2-3"}],["path",{d:"M2 5h12"}],["path",{d:"M7 2h1"}],["path",{d:"M22 22l-5-10-5 10"}],["path",{d:"M14 18h6"}]],
+      copy: [["rect",{x:"9",y:"9",width:"13",height:"13",rx:"2"}],["path",{d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"}]],
+      edit: [["path",{d:"M12 20h9"}],["path",{d:"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"}]],
+      trash: [["polyline",{points:"3 6 5 6 21 6"}],["path",{d:"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"}],["path",{d:"M10 11v6"}],["path",{d:"M14 11v6"}]]
+    };
+    function createSvgIcon(name, sizeCls = "") {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("class", "ui-icon" + (sizeCls ? " " + sizeCls : ""));
+      (SVG_ICON_PATHS[name] || []).forEach(([tag, attrs]) => {
+        const node = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        svg.appendChild(node);
+      });
+      return svg;
+    }
+    function setSvgButtonContent(el, iconName, labelText, sizeCls = "sm") {
+      if (!el) return;
+      el.replaceChildren();
+      el.appendChild(createSvgIcon(iconName, sizeCls));
+      if (labelText) {
+        const sp = document.createElement("span");
+        sp.textContent = labelText;
+        el.appendChild(sp);
+      }
+    }
+    function syncThemeBtnIcon() {
+      const btn = $("themeBtn");
+      if (!btn) return;
+      btn.replaceChildren(createSvgIcon(document.body.classList.contains("dark") ? "sun" : "moon"));
+    }
+
     // Theme: Match Android M3 Light theme by default, toggle Dark on demand
     if (localStorage.getItem("mt_web_theme_v2") === "dark") {
       document.body.classList.add("dark");
     }
+    syncThemeBtnIcon();
     $("themeBtn").addEventListener("click", () => {
       document.body.classList.toggle("dark");
       localStorage.setItem("mt_web_theme_v2", document.body.classList.contains("dark") ? "dark" : "light");
+      syncThemeBtnIcon();
     });
 
     // Mobile Browser APK Download Prompt
@@ -2745,7 +3105,7 @@
     });
     $("emojiBtn").addEventListener("click", () => emojiPopover.classList.toggle("hidden"));
     document.addEventListener("click", (e) => {
-      if (!emojiPopover.contains(e.target) && e.target !== $("emojiBtn")) {
+      if (!emojiPopover.contains(e.target) && !$("emojiBtn").contains(e.target)) {
         emojiPopover.classList.add("hidden");
       }
     });
@@ -3648,11 +4008,11 @@
     function syncCallButtonsUI() {
       if (!activeCall) return;
       callMuteBtn.classList.toggle("active", activeCall.isMuted);
-      callMuteIcon.textContent = activeCall.isMuted ? "🔇" : "🎙";
+      callMuteIcon.replaceChildren(createSvgIcon(activeCall.isMuted ? "micOff" : "mic", "lg"));
       callMuteLabel.textContent = activeCall.isMuted ? "Unmute" : "Mute";
 
       callVideoBtn.classList.toggle("active", activeCall.isVideoOn);
-      callVideoIcon.textContent = activeCall.isVideoOn ? "📹" : "🚫";
+      callVideoIcon.replaceChildren(createSvgIcon(activeCall.isVideoOn ? "video" : "videoOff", "lg"));
       callVideoLabel.textContent = activeCall.isVideoOn ? "Cam On" : "Cam Off";
 
       callFlipBtn.classList.toggle("hidden", !activeCall.isVideoOn);
@@ -4624,7 +4984,7 @@
           infoBtn.style.fontSize = "14px";
           infoBtn.style.flexShrink = "0";
           infoBtn.title = "View full profile";
-          infoBtn.textContent = "ⓘ";
+          infoBtn.replaceChildren(createSvgIcon("info", "sm"));
           infoBtn.addEventListener("click", (ev) => {
             ev.stopPropagation();
             openPeerProfileModal(it);
@@ -4664,7 +5024,7 @@
       replyToMsg = null;
       editingMsg = null;
       replyBar.classList.add("hidden");
-      sendMsgBtn.textContent = "Send";
+      setSvgButtonContent(sendMsgBtn, "send", "Send", "sm");
     }
     $("replyCancelBtn").addEventListener("click", clearReplyAndEdit);
 
@@ -5003,39 +5363,44 @@
             acts.appendChild(rb);
           });
           const rep = document.createElement("button");
-          rep.type = "button"; rep.className = "mini-action"; rep.textContent = "↩"; rep.title = "Reply";
+          rep.type = "button"; rep.className = "mini-action"; rep.title = "Reply";
+          rep.replaceChildren(createSvgIcon("reply", "sm"));
           rep.addEventListener("click", () => {
             editingMsg = null; replyToMsg = m;
             replyBarTitle.textContent = "Replying to @" + (m.senderUsername || "user");
             replyBarText.textContent = m.text || m.pollQuestion || m.locationName || ("[" + (m.mediaType || "message") + "]");
-            replyBar.classList.remove("hidden"); sendMsgBtn.textContent = "Send"; messageInput.focus();
+            replyBar.classList.remove("hidden"); setSvgButtonContent(sendMsgBtn, "send", "Send", "sm"); messageInput.focus();
           });
           acts.appendChild(rep);
           if (m.text && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll") {
             const trBtn = document.createElement("button");
-            trBtn.type = "button"; trBtn.className = "mini-action"; trBtn.textContent = "🌐"; trBtn.title = "Translate message";
+            trBtn.type = "button"; trBtn.className = "mini-action"; trBtn.title = "Translate message";
+            trBtn.replaceChildren(createSvgIcon("translate", "sm"));
             trBtn.addEventListener("click", () => openTranslateModalForMessage(m));
             acts.appendChild(trBtn);
           }
           if (m.text) {
             const cp = document.createElement("button");
-            cp.type = "button"; cp.className = "mini-action"; cp.textContent = "⧉"; cp.title = "Copy";
+            cp.type = "button"; cp.className = "mini-action"; cp.title = "Copy";
+            cp.replaceChildren(createSvgIcon("copy", "sm"));
             cp.addEventListener("click", () => navigator.clipboard?.writeText(m.text).then(() => showToast("Copied")).catch(() => {}));
             acts.appendChild(cp);
           }
           if (isOut && m.text && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll") {
             const ed = document.createElement("button");
-            ed.type = "button"; ed.className = "mini-action"; ed.textContent = "✎"; ed.title = "Edit";
+            ed.type = "button"; ed.className = "mini-action"; ed.title = "Edit";
+            ed.replaceChildren(createSvgIcon("edit", "sm"));
             ed.addEventListener("click", () => {
               replyToMsg = null; editingMsg = m;
               replyBarTitle.textContent = "Editing message"; replyBarText.textContent = m.text;
-              replyBar.classList.remove("hidden"); messageInput.value = m.text; sendMsgBtn.textContent = "Save"; messageInput.focus();
+              replyBar.classList.remove("hidden"); messageInput.value = m.text; setSvgButtonContent(sendMsgBtn, "check", "Save", "sm"); messageInput.focus();
             });
             acts.appendChild(ed);
           }
           if (isOut) {
             const del = document.createElement("button");
-            del.type = "button"; del.className = "mini-action"; del.textContent = "🗑"; del.title = "Delete";
+            del.type = "button"; del.className = "mini-action"; del.title = "Delete";
+            del.replaceChildren(createSvgIcon("trash", "sm"));
             del.addEventListener("click", () => deleteMessage(m));
             acts.appendChild(del);
           }
@@ -5225,7 +5590,7 @@
       attachMenu.classList.toggle("hidden");
     });
     document.addEventListener("click", (e) => {
-      if (attachMenu && !attachMenu.contains(e.target) && e.target !== $("attachBtn")) {
+      if (attachMenu && !attachMenu.contains(e.target) && !$("attachBtn").contains(e.target)) {
         attachMenu.classList.add("hidden");
       }
     });
@@ -7275,25 +7640,62 @@
       }
     }
 
-    // --- Full Peer / Group / Channel Profile Details Viewer ---
+    // --- WhatsApp-Style Right Profile Info Drawer (Peer / Group / Channel) ---
     let activeProfileTarget = null;
+    let activePdTab = "media";
+    let pdCloseTimer = null;
+
+    function setPdTab(tab) {
+      activePdTab = tab;
+      ["media", "links", "docs"].forEach((k) => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        const btn = $("pdTab" + cap);
+        const panel = $("pdPanel" + cap);
+        if (btn) btn.classList.toggle("active", k === tab);
+        if (panel) panel.classList.toggle("hidden", k !== tab);
+      });
+    }
+    ["media", "links", "docs"].forEach((k) => {
+      const cap = k.charAt(0).toUpperCase() + k.slice(1);
+      const btn = $("pdTab" + cap);
+      if (btn) btn.addEventListener("click", () => setPdTab(k));
+    });
+
+    function closePeerProfileDrawer() {
+      const drawerBackdrop = $("peerProfileModal");
+      if (!drawerBackdrop) return;
+      drawerBackdrop.classList.remove("open");
+      drawerBackdrop.setAttribute("aria-hidden", "true");
+      clearTimeout(pdCloseTimer);
+      pdCloseTimer = setTimeout(() => {
+        if (!drawerBackdrop.classList.contains("open")) {
+          drawerBackdrop.classList.add("hidden");
+        }
+      }, 280);
+    }
+
     function openPeerProfileModal(target) {
       if (!target) return;
       activeProfileTarget = target;
+      clearTimeout(pdCloseTimer);
       const modal = $("peerProfileModal");
       const avSlot = $("peerProfileAvatar");
+      const headerTitleEl = $("peerDrawerHeaderTitle");
+      const headerQrBtn = $("peerHeaderQrBtn");
       const nameEl = $("peerProfileName");
       const verEl = $("peerProfileVerified");
       const handleEl = $("peerProfileHandle");
       const statusEl = $("peerProfileStatus");
       const bioEl = $("peerProfileBio");
       const aboutLbl = $("peerAboutLabel");
-      const extraRow = $("peerExtraRow");
+      const extraWrap = $("peerExtraWrap");
       const extraLbl = $("peerExtraLabel");
       const extraVal = $("peerExtraVal");
       const actGrid = $("peerProfileActions");
+      const msgBtn = $("peerActMsgBtn");
       const voiceBtn = $("peerActVoiceBtn");
       const videoBtn = $("peerActVideoBtn");
+      const searchBtn = $("peerActSearchBtn");
       const blockBtn = $("peerBlockBtn");
       const membersWrap = $("peerMembersWrap");
       const membersLbl = $("peerMembersLabel");
@@ -7303,6 +7705,7 @@
       membersList.replaceChildren();
 
       const me = cleanUser(currentUser?.username);
+      const sameChat = Boolean(selectedTarget && selectedTarget.chatId && selectedTarget.chatId === target.chatId);
       let displayName = target.title || "Profile";
       let photoUrl = target.photoUrl || "";
       let isOnline = false;
@@ -7312,13 +7715,14 @@
         const uname = cleanUser(target.otherUsername || target.id);
         const uObj = findUserByUsername(uname);
         const isSelf = me && uname === me;
+        headerTitleEl.textContent = isSelf ? "Your profile" : "Contact info";
         displayName = uObj?.displayName || target.title || ("@" + uname);
         photoUrl = uObj ? getVisibleUserPhoto(uObj) : normalizeImageUrl(target.photoUrl);
         isOnline = isUserOnlineVisible(uObj);
         isVerified = Boolean(uObj?.isVerified);
         handleEl.textContent = "@" + uname;
         statusEl.textContent = isSelf ? "This is you" : getVisibleUserStatusSubtitle(uObj, uname);
-        aboutLbl.textContent = "About / Bio";
+        aboutLbl.textContent = "About";
         if (uObj && canViewerSeeUserField(uObj, "about")) {
           bioEl.textContent = uObj.bio || "Hey there! I am using Messenger Tour.";
         } else if (uObj) {
@@ -7326,23 +7730,26 @@
         } else {
           bioEl.textContent = "—";
         }
-        extraRow.classList.remove("hidden");
-        extraLbl.textContent = "Account Status";
+        extraWrap.classList.remove("hidden");
+        extraLbl.textContent = "Account status";
         extraVal.textContent = isVerified ? "Verified Messenger Tour account" : "Messenger Tour user";
         actGrid.classList.toggle("hidden", isSelf);
+        msgBtn.classList.toggle("hidden", sameChat);
         voiceBtn.classList.remove("hidden");
         videoBtn.classList.remove("hidden");
+        searchBtn.classList.toggle("hidden", !sameChat);
         membersWrap.classList.add("hidden");
         blockBtn.classList.toggle("hidden", isSelf);
         const blocked = isUserBlockedByMe(uname);
-        blockBtn.textContent = blocked ? "✓ Unblock User" : "🚫 Block User";
-        blockBtn.style.color = blocked ? "#16a34a" : "#dc2626";
-        blockBtn.style.borderColor = blocked ? "rgba(22,163,74,0.35)" : "rgba(220,38,38,0.35)";
+        setSvgButtonContent(blockBtn, blocked ? "check" : "ban", blocked ? ("Unblock @" + uname) : ("Block @" + uname), "");
+        blockBtn.className = blocked ? "pd-safe-btn" : "pd-danger-btn";
+        blockBtn.style.color = blocked ? "#16a34a" : "";
         blockBtn.onclick = async () => {
           await toggleBlockUser(uname);
           openPeerProfileModal(target);
         };
       } else if (target.type === "group") {
+        headerTitleEl.textContent = "Group info";
         const gObj = allGroups.find((g) => g.id === target.id) || {};
         displayName = gObj.name || target.title || "Group";
         photoUrl = getUserPhoto(gObj) || normalizeImageUrl(target.photoUrl);
@@ -7351,30 +7758,44 @@
         statusEl.textContent = gObj.creatorUsername ? ("Created by @" + cleanUser(gObj.creatorUsername)) : "Group chat";
         aboutLbl.textContent = "Description";
         bioEl.textContent = gObj.description || "No group description set.";
-        extraRow.classList.add("hidden");
+        extraWrap.classList.add("hidden");
         actGrid.classList.remove("hidden");
+        msgBtn.classList.toggle("hidden", sameChat);
         voiceBtn.classList.add("hidden");
         videoBtn.classList.add("hidden");
+        searchBtn.classList.toggle("hidden", !sameChat);
         blockBtn.classList.add("hidden");
         membersWrap.classList.toggle("hidden", !members.length);
         membersLbl.textContent = "Members (" + members.length + ")";
-        members.slice(0, 40).forEach((mName) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "secondary-btn";
-          chip.style.cssText = "height:30px;padding:0 10px;font-size:12px;border-radius:999px";
-          chip.textContent = "@" + mName;
-          chip.addEventListener("click", () => {
-            const u = findUserByUsername(mName);
+        members.slice(0, 50).forEach((mName) => {
+          const u = findUserByUsername(mName);
+          const mDisplay = u?.displayName || ("@" + mName);
+          const mPhoto = getVisibleUserPhoto(u);
+          const mBtn = document.createElement("button");
+          mBtn.type = "button";
+          mBtn.className = "pd-member-row";
+          mBtn.appendChild(createAvatarNode(mDisplay, mPhoto, isUserOnlineVisible(u), 36));
+          const meta = document.createElement("div");
+          meta.style.cssText = "min-width:0;flex:1";
+          const t = document.createElement("div");
+          t.style.cssText = "font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+          t.textContent = mDisplay + (mName === me ? " (You)" : "");
+          const s = document.createElement("div");
+          s.style.cssText = "font-size:11.5px;color:var(--muted)";
+          s.textContent = "@" + mName;
+          meta.appendChild(t);
+          meta.appendChild(s);
+          mBtn.appendChild(meta);
+          mBtn.addEventListener("click", () => {
             openPeerProfileModal({
               type: "direct", id: mName, chatId: getChatId(me, mName),
-              otherUsername: mName, title: u?.displayName || ("@" + mName),
-              photoUrl: getVisibleUserPhoto(u)
+              otherUsername: mName, title: mDisplay, photoUrl: mPhoto
             });
           });
-          membersList.appendChild(chip);
+          membersList.appendChild(mBtn);
         });
       } else if (target.type === "channel") {
+        headerTitleEl.textContent = "Channel info";
         const chObj = allChannels.find((c) => c.id === target.id) || {};
         displayName = chObj.name || target.title || "Channel";
         photoUrl = getUserPhoto(chObj) || normalizeImageUrl(target.photoUrl);
@@ -7384,75 +7805,194 @@
         statusEl.textContent = chObj.creatorUsername ? ("Owner: @" + cleanUser(chObj.creatorUsername)) : "Broadcast channel";
         aboutLbl.textContent = "Description";
         bioEl.textContent = chObj.description || "Broadcast channel on Messenger Tour.";
-        extraRow.classList.add("hidden");
+        extraWrap.classList.add("hidden");
         actGrid.classList.remove("hidden");
+        msgBtn.classList.toggle("hidden", sameChat);
         voiceBtn.classList.add("hidden");
         videoBtn.classList.add("hidden");
+        searchBtn.classList.toggle("hidden", !sameChat);
         blockBtn.classList.add("hidden");
         membersWrap.classList.add("hidden");
       }
 
       nameEl.textContent = displayName;
       verEl.classList.toggle("hidden", !isVerified);
-      avSlot.appendChild(createAvatarNode(displayName, photoUrl, isOnline, 86));
+      avSlot.appendChild(createAvatarNode(displayName, photoUrl, isOnline, 96));
       avSlot.onclick = () => {
         if (photoUrl) openLightboxGallery([photoUrl], 0);
       };
 
-      // Shared media & links stats when this target is the currently opened chat
-      const sameChat = selectedTarget && selectedTarget.chatId === target.chatId;
+      // Shared Media / Links / Docs from opened conversation
       const msgsForStats = sameChat ? currentMessages : [];
-      const mediaUrls = [];
-      let linkCount = 0;
+      const mediaItems = [];
+      const linkItems = [];
+      const docItems = [];
+      const seenLinks = new Set();
+
       msgsForStats.forEach((m) => {
         const u = String(m.mediaUrl || "");
-        if (u && (m.mediaType === "image" || m.mediaType === "gif" || u.startsWith("data:image/"))) {
+        const mType = String(m.mediaType || "").toLowerCase();
+        if (u && (mType === "image" || mType === "gif" || u.startsWith("data:image/"))) {
           const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
-          if (safe) mediaUrls.push(safe);
-        } else if (u && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll" && m.mediaType !== "call") {
-          linkCount++;
+          if (safe) mediaItems.push({ kind: "image", url: safe, name: m.fileName || "Photo" });
+        } else if (u && (mType === "video" || u.startsWith("data:video/"))) {
+          const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
+          if (safe) mediaItems.push({ kind: "video", url: safe, name: m.fileName || "Video" });
+        } else if (u && mType !== "todo" && mType !== "location" && mType !== "poll" && mType !== "call") {
+          const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
+          if (safe) docItems.push({ url: safe, name: m.fileName || (mType === "audio" ? "Voice message" : "Document"), isAudio: mType === "audio" || u.startsWith("data:audio/") });
         }
-        if (m.text && /https?:\/\/\S+/i.test(String(m.text))) linkCount++;
+        const txt = String(m.text || "");
+        const matches = txt.match(/https?:\/\/[^\s<>"']+/gi);
+        if (matches) {
+          matches.forEach((rawUrl) => {
+            if (seenLinks.has(rawUrl)) return;
+            seenLinks.add(rawUrl);
+            linkItems.push(rawUrl);
+          });
+        }
       });
-      $("peerStatMedia").textContent = String(mediaUrls.length);
-      $("peerStatLinks").textContent = String(linkCount);
 
-      const mediaWrap = $("peerMediaPreviewWrap");
+      const sharedSec = $("peerSharedSection");
+      sharedSec.classList.toggle("hidden", !sameChat);
+      $("peerStatMedia").textContent = String(mediaItems.length);
+      $("peerStatLinks").textContent = String(linkItems.length);
+      $("peerStatDocs").textContent = String(docItems.length);
+      $("peerSharedTotal").textContent = (mediaItems.length + linkItems.length + docItems.length) + " items";
+
       const mediaStrip = $("peerMediaStrip");
       mediaStrip.replaceChildren();
-      mediaWrap.classList.toggle("hidden", !mediaUrls.length);
-      mediaUrls.slice(-12).reverse().forEach((url, idx, arr) => {
-        const img = document.createElement("img");
-        img.className = "profile-media-thumb";
-        img.src = url;
-        img.alt = "Shared media";
-        img.loading = "lazy";
-        img.addEventListener("click", () => openLightboxGallery(arr, idx));
-        mediaStrip.appendChild(img);
-      });
+      const imageGalleryUrls = mediaItems.filter((x) => x.kind === "image").map((x) => x.url).reverse();
+      if (!mediaItems.length) {
+        const empty = document.createElement("div");
+        empty.className = "pd-empty";
+        empty.style.gridColumn = "1 / -1";
+        empty.textContent = "No shared photos or videos yet.";
+        mediaStrip.appendChild(empty);
+      } else {
+        mediaItems.slice(-18).reverse().forEach((item) => {
+          const tile = document.createElement("div");
+          tile.className = "pd-media-tile";
+          if (item.kind === "video") {
+            const vid = document.createElement("video");
+            vid.src = item.url;
+            vid.preload = "metadata";
+            vid.muted = true;
+            tile.appendChild(vid);
+            const badge = document.createElement("div");
+            badge.className = "pd-video-badge";
+            badge.appendChild(createSvgIcon("play", "lg"));
+            tile.appendChild(badge);
+            tile.addEventListener("click", () => window.open(item.url, "_blank", "noopener,noreferrer"));
+          } else {
+            const img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.name || "Shared media";
+            img.loading = "lazy";
+            tile.appendChild(img);
+            const gIdx = imageGalleryUrls.indexOf(item.url);
+            tile.addEventListener("click", () => openLightboxGallery(imageGalleryUrls, gIdx >= 0 ? gIdx : 0));
+          }
+          mediaStrip.appendChild(tile);
+        });
+      }
 
-      $("peerActMsgBtn").onclick = () => {
-        modal.classList.add("hidden");
+      const linksList = $("peerLinksList");
+      linksList.replaceChildren();
+      if (!linkItems.length) {
+        const empty = document.createElement("div");
+        empty.className = "pd-empty";
+        empty.textContent = "No links shared yet.";
+        linksList.appendChild(empty);
+      } else {
+        linkItems.slice(-20).reverse().forEach((url) => {
+          const a = document.createElement("a");
+          a.className = "pd-list-item";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          const ico = document.createElement("div");
+          ico.className = "pd-list-icon";
+          ico.appendChild(createSvgIcon("link", "sm"));
+          const txt = document.createElement("div");
+          txt.className = "pd-list-text";
+          let host = url;
+          try { host = new URL(url).hostname; } catch {}
+          const title = document.createElement("div");
+          title.className = "pd-list-title";
+          title.textContent = host;
+          const sub = document.createElement("div");
+          sub.className = "pd-list-sub";
+          sub.textContent = url;
+          txt.appendChild(title);
+          txt.appendChild(sub);
+          a.appendChild(ico);
+          a.appendChild(txt);
+          linksList.appendChild(a);
+        });
+      }
+
+      const docsList = $("peerDocsList");
+      docsList.replaceChildren();
+      if (!docItems.length) {
+        const empty = document.createElement("div");
+        empty.className = "pd-empty";
+        empty.textContent = "No files or voice notes shared yet.";
+        docsList.appendChild(empty);
+      } else {
+        docItems.slice(-20).reverse().forEach((docItem) => {
+          const a = document.createElement("a");
+          a.className = "pd-list-item";
+          a.href = docItem.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          const ico = document.createElement("div");
+          ico.className = "pd-list-icon";
+          ico.appendChild(createSvgIcon(docItem.isAudio ? "audio" : "file", "sm"));
+          const txt = document.createElement("div");
+          txt.className = "pd-list-text";
+          const title = document.createElement("div");
+          title.className = "pd-list-title";
+          title.textContent = docItem.name;
+          const sub = document.createElement("div");
+          sub.className = "pd-list-sub";
+          sub.textContent = docItem.isAudio ? "Audio attachment" : "Tap to open or download";
+          txt.appendChild(title);
+          txt.appendChild(sub);
+          a.appendChild(ico);
+          a.appendChild(txt);
+          docsList.appendChild(a);
+        });
+      }
+
+      setPdTab(activePdTab || "media");
+
+      msgBtn.onclick = () => {
+        closePeerProfileDrawer();
         selectConversation(target);
       };
-      $("peerActVoiceBtn").onclick = () => {
-        modal.classList.add("hidden");
+      voiceBtn.onclick = () => {
+        closePeerProfileDrawer();
         selectConversation(target);
         setTimeout(() => startOutgoingCall("audio"), 180);
       };
-      $("peerActVideoBtn").onclick = () => {
-        modal.classList.add("hidden");
+      videoBtn.onclick = () => {
+        closePeerProfileDrawer();
         selectConversation(target);
         setTimeout(() => startOutgoingCall("video"), 180);
       };
+      searchBtn.onclick = () => {
+        closePeerProfileDrawer();
+        $("chatSearchBar").classList.remove("hidden");
+        setTimeout(() => $("chatSearchInput")?.focus(), 120);
+      };
 
       const peerShareBtn = $("peerShareQrBtn");
-      if (peerShareBtn) {
+      const openShare = (() => {
         if (target.type === "direct") {
           const uClean = cleanUser(target.otherUsername || target.id);
           const url = buildProfileShareUrl(uClean);
-          peerShareBtn.classList.remove("hidden");
-          peerShareBtn.onclick = () => openShareQrModal({
+          return () => openShareQrModal({
             title: displayName,
             subtitle: "@" + uClean,
             badge: "MESSENGER TOUR PROFILE",
@@ -7464,8 +8004,7 @@
           const url = buildChannelShareUrl(target.id);
           const chObj = allChannels.find((c) => c.id === target.id) || {};
           const subs = Array.isArray(chObj.subscriberUsernames) ? chObj.subscriberUsernames.length : 0;
-          peerShareBtn.classList.remove("hidden");
-          peerShareBtn.onclick = () => openShareQrModal({
+          return () => openShareQrModal({
             title: displayName,
             subtitle: subs + " subscriber" + (subs === 1 ? "" : "s") + " • Public Channel",
             badge: "MESSENGER TOUR CHANNEL",
@@ -7473,22 +8012,42 @@
             url,
             shareText: "Join channel '" + displayName + "' on Messenger Tour: " + url
           });
-        } else {
-          peerShareBtn.classList.add("hidden");
         }
+        return null;
+      })();
+
+      if (peerShareBtn) {
+        peerShareBtn.classList.toggle("hidden", !openShare);
+        if (openShare) peerShareBtn.onclick = openShare;
+      }
+      if (headerQrBtn) {
+        headerQrBtn.classList.toggle("hidden", !openShare);
+        if (openShare) headerQrBtn.onclick = openShare;
       }
 
       modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => modal.classList.add("open"));
     }
 
-    $("closePeerProfileBtn").addEventListener("click", () => $("peerProfileModal").classList.add("hidden"));
+    $("closePeerProfileBtn").addEventListener("click", closePeerProfileDrawer);
     $("peerProfileModal").addEventListener("click", (ev) => {
-      if (ev.target === $("peerProfileModal")) $("peerProfileModal").classList.add("hidden");
+      if (ev.target === $("peerProfileModal")) closePeerProfileDrawer();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && $("peerProfileModal")?.classList.contains("open")) {
+        closePeerProfileDrawer();
+      }
     });
     $("headerProfileClickWrap").addEventListener("click", (ev) => {
-      if (ev.target === $("mobileMenuBtn")) return;
+      if ($("mobileMenuBtn").contains(ev.target)) return;
       if (activeMode === "chat" && selectedTarget) openPeerProfileModal(selectedTarget);
     });
+    if ($("chatInfoBtn")) {
+      $("chatInfoBtn").addEventListener("click", () => {
+        if (activeMode === "chat" && selectedTarget) openPeerProfileModal(selectedTarget);
+      });
+    }
 
     // --- Settings Modal ---
     function syncSettingsUI() {
