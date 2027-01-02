@@ -713,6 +713,87 @@
       margin-bottom: 5px;
       cursor: pointer;
     }
+    .bubble-media video {
+      max-height: 360px;
+      background: #0b1020;
+      object-fit: contain;
+    }
+    .chat-video-wrap {
+      position: relative;
+      width: min(320px, 72vw);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1020;
+      margin-bottom: 5px;
+    }
+    .chat-video-placeholder {
+      width: 100%;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(145deg, #1e1b4b, #0f172a);
+    }
+    .chat-video-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .rich-link-card {
+      margin-top: 6px;
+      margin-bottom: 4px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      min-width: 225px;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.dark .rich-link-card { background: rgba(15, 23, 42, 0.52); border-color: rgba(255,255,255,0.12); }
+    .bubble.out .rich-link-card { background: rgba(255,255,255,0.72); border-color: rgba(103,80,164,0.22); }
+    body.dark .bubble.out .rich-link-card { background: rgba(15,23,42,0.58); }
+    .rlc-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .rlc-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .rlc-icon.emerald { background: rgba(16,185,129,0.15); color: #059669; }
+    .rlc-icon.blue { background: rgba(37,99,235,0.14); color: #2563eb; }
+    .rlc-meta { min-width: 0; flex: 1; }
+    .rlc-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase; color: var(--accent); }
+    .rlc-title { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rlc-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rlc-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rlc-btn {
+      flex: 1; min-width: 78px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none;
+    }
+    .rlc-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .rlc-btn.emerald { background: #059669; border-color: #059669; color: #fff; }
+    .rlc-btn:hover { filter: brightness(0.96); }
     .bubble-media audio { width: 250px; max-width: 100%; margin-bottom: 4px; }
     .file-card {
       display: inline-flex;
@@ -1691,7 +1772,7 @@
     .todo-del-btn:hover{opacity:1;background:rgba(220,38,38,0.1)}
     .todo-jump-btn{border:1px solid var(--border);background:transparent;color:var(--accent);border-radius:8px;font-size:11px;font-weight:700;padding:2px 8px;cursor:pointer}
 
-    /* === WhatsApp-Style Right Profile Info Drawer (non-shifting) === */
+    /* === WhatsApp-Style Right Profile Info Drawer (usable chat area on desktop) === */
     .profile-drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1706,6 +1787,68 @@
       opacity: 1;
       pointer-events: auto;
     }
+    @media (min-width: 1080px) {
+      .profile-drawer-backdrop {
+        background: transparent;
+        backdrop-filter: none;
+        pointer-events: none !important;
+      }
+      .profile-drawer-backdrop .profile-drawer {
+        pointer-events: auto;
+      }
+      .app-main, #mainPane {
+        transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      body.pd-open .app-main,
+      body.pd-open #mainPane {
+        padding-right: 404px;
+      }
+    }
+    .pd-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px;
+      border-radius: 12px;
+    }
+    .pd-setting-row:hover { background: var(--input-bg); }
+    .pd-setting-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .pd-setting-ico {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pd-setting-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .pd-setting-sub { font-size: 11.5px; color: var(--muted); }
+    .pd-select {
+      height: 32px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 0 8px; max-width: 132px;
+    }
+    .pd-mini-toggle {
+      width: 42px; height: 24px; border-radius: 999px; border: none;
+      background: var(--border); position: relative; cursor: pointer; flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+    .pd-mini-toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.16s ease;
+    }
+    .pd-mini-toggle.on { background: var(--accent); }
+    .pd-mini-toggle.on::after { transform: translateX(18px); }
+    .pd-invite-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--accent); background: var(--input-bg);
+      border: 1px dashed var(--border); border-radius: 10px;
+      padding: 8px 10px; word-break: break-all; margin: 6px 0 8px;
+    }
+    .starred-msg-card {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); margin-bottom: 8px; font-size: 13px;
+    }
+    .starred-msg-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
     .profile-drawer {
       position: fixed;
       top: 0;
@@ -2046,6 +2189,7 @@
             <button class="icon-btn" id="chatSearchToggleBtn" title="Search in chat" aria-label="Search in chat"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
             <button class="icon-btn" id="voiceCallBtn" title="Start voice call" aria-label="Start voice call"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
             <button class="icon-btn" id="videoCallBtn" title="Start video call" aria-label="Start video call"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></button>
+            <button class="icon-btn hidden" id="callLinkHeaderBtn" title="Create &amp; share call link" aria-label="Create call link"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
             <button class="icon-btn" id="chatInfoBtn" title="Profile &amp; Media info" aria-label="Profile and Media info"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
             <span class="header-divider"></span>
           </div>
@@ -2183,6 +2327,9 @@
             <button type="button" class="attach-menu-btn" id="attachMenuFileBtn"><span class="attach-ico purple"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span>Photo, Video or File</span></button>
             <button type="button" class="attach-menu-btn" id="attachMenuTodoBtn"><span class="attach-ico emerald"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Share To-Do List</span></button>
             <button type="button" class="attach-menu-btn" id="attachMenuLocBtn"><span class="attach-ico blue"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Share Location</span></button>
+            <button type="button" class="attach-menu-btn" id="attachMenuContactBtn"><span class="attach-ico purple"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Share Contact</span></button>
+            <button type="button" class="attach-menu-btn" id="attachMenuCallLinkBtn"><span class="attach-ico emerald"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></span><span>Send Call Link</span></button>
+            <button type="button" class="attach-menu-btn hidden" id="attachMenuGroupInviteBtn"><span class="attach-ico blue"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Send Group Invite</span></button>
           </div>
           <button type="button" class="icon-btn" id="emojiBtn" title="Emoji" aria-label="Emoji"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
           <button type="button" class="icon-btn" id="attachBtn" title="Attach file, To-Do list, or Location" aria-label="Attach"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
@@ -2312,9 +2459,13 @@
         <span class="call-ctrl-circle"><svg class="ui-icon lg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
         <span>Flip</span>
       </button>
-      <button class="call-ctrl-btn end" id="callEndBtn" title="End Call">
+      <button class="call-ctrl-btn end" id="callEndBtn" title="Leave / End Call">
         <span class="call-ctrl-circle"><svg class="ui-icon lg" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67"/><path d="M23 1L1 23"/><path d="M8.68 8.68A16 16 0 0 0 6.09 5.27L4.82 6.54a2 2 0 0 1-2.11.45"/></svg></span>
-        <span>End</span>
+        <span id="callEndLabel">End</span>
+      </button>
+      <button class="call-ctrl-btn end hidden" id="callEndAllBtn" title="End Call for Everyone">
+        <span class="call-ctrl-circle" style="background:#991b1b"><svg class="ui-icon lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+        <span>End All</span>
       </button>
     </div>
   </div>
@@ -2774,20 +2925,178 @@
           </div>
         </div>
 
+        <div class="pd-section hidden" id="peerChatOptionsSection">
+          <div class="profile-info-lbl" style="margin-bottom:6px">Chat options</div>
+          <div class="pd-setting-row">
+            <div class="pd-setting-left">
+              <div class="pd-setting-ico"><svg class="ui-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div>
+                <div class="pd-setting-title">Disappearing messages</div>
+                <div class="pd-setting-sub" id="pdDisappearSub">Off</div>
+              </div>
+            </div>
+            <select class="pd-select" id="pdDisappearSelect" aria-label="Disappearing messages">
+              <option value="0">Off</option>
+              <option value="86400">24 hours</option>
+              <option value="604800">7 days</option>
+              <option value="7776000">90 days</option>
+            </select>
+          </div>
+          <div class="pd-setting-row">
+            <div class="pd-setting-left">
+              <div class="pd-setting-ico"><svg class="ui-icon sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div>
+                <div class="pd-setting-title">Chat lock</div>
+                <div class="pd-setting-sub" id="pdChatLockSub">Protect with PIN</div>
+              </div>
+            </div>
+            <button type="button" class="pd-mini-toggle" id="pdChatLockToggle" aria-label="Toggle chat lock"></button>
+          </div>
+          <div class="pd-setting-row">
+            <div class="pd-setting-left">
+              <div class="pd-setting-ico"><svg class="ui-icon sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              <div>
+                <div class="pd-setting-title">Mute notifications</div>
+                <div class="pd-setting-sub" id="pdMuteSub">Alerts enabled</div>
+              </div>
+            </div>
+            <button type="button" class="pd-mini-toggle" id="pdMuteToggle" aria-label="Toggle mute notifications"></button>
+          </div>
+          <button type="button" class="pd-safe-btn" id="pdStarredBtn" style="margin-top:4px">
+            <svg class="ui-icon sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="pdStarredLabel">Starred messages</span>
+          </button>
+        </div>
+
+        <div class="pd-section hidden" id="peerGroupAdminSection">
+          <div class="profile-info-lbl" style="margin-bottom:6px">Group invite &amp; call link</div>
+          <div class="pd-invite-pill" id="pdGroupInviteLink">https://messenger.ujjwaltehc.linkpc.net/?g=</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+            <button type="button" class="secondary-btn" id="pdGroupCopyInviteBtn" style="height:36px;font-size:12px">Copy Link</button>
+            <button type="button" class="primary-btn" id="pdGroupSendInviteBtn" style="height:36px;font-size:12px">Send to Chat</button>
+            <button type="button" class="secondary-btn" id="pdGroupQrInviteBtn" style="height:36px;font-size:12px">Invite QR</button>
+            <button type="button" class="secondary-btn" id="pdGroupResetInviteBtn" style="height:36px;font-size:12px">Reset Link</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+            <button type="button" class="secondary-btn" id="pdGroupVoiceCallBtn" style="height:36px;font-size:12px">Group Voice</button>
+            <button type="button" class="secondary-btn" id="pdGroupCallLinkBtn" style="height:36px;font-size:12px">Send Call Link</button>
+          </div>
+          <div id="pdGroupAdminControls" class="hidden">
+            <div class="pd-meta-divider"></div>
+            <div class="profile-info-lbl" style="margin-bottom:4px">Admin permissions</div>
+            <div class="pd-setting-row">
+              <div class="pd-setting-left">
+                <div>
+                  <div class="pd-setting-title">Invite-only mode</div>
+                  <div class="pd-setting-sub">Require valid invite link to join</div>
+                </div>
+              </div>
+              <button type="button" class="pd-mini-toggle" id="pdGroupInviteOnlyToggle" aria-label="Toggle invite-only mode"></button>
+            </div>
+            <div class="pd-setting-row">
+              <div class="pd-setting-left">
+                <div>
+                  <div class="pd-setting-title">Who can invite</div>
+                  <div class="pd-setting-sub">Control invite link sharing</div>
+                </div>
+              </div>
+              <select class="pd-select" id="pdGroupWhoCanInvite" aria-label="Who can invite">
+                <option value="ALL_MEMBERS">All members</option>
+                <option value="ADMINS_ONLY">Admins only</option>
+              </select>
+            </div>
+            <div class="pd-setting-row">
+              <div class="pd-setting-left">
+                <div>
+                  <div class="pd-setting-title">Only admins message</div>
+                  <div class="pd-setting-sub">Restrict chat posting to admins</div>
+                </div>
+              </div>
+              <button type="button" class="pd-mini-toggle" id="pdGroupAdminsMsgToggle" aria-label="Toggle only admins message"></button>
+            </div>
+          </div>
+        </div>
+
         <div class="pd-section hidden" id="peerMembersWrap">
           <div class="profile-info-lbl" id="peerMembersLabel">Members</div>
           <div id="peerMembersList" style="display:flex;flex-direction:column;gap:2px;margin-top:6px"></div>
         </div>
 
         <div class="pd-section" style="padding:8px 10px">
-          <button type="button" class="pd-safe-btn hidden" id="peerShareQrBtn">
+          <button type="button" class="pd-safe-btn hidden" id="peerClearChatBtn">
+            <svg class="ui-icon sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            <span>Clear chat messages</span>
+          </button>
+          <button type="button" class="pd-danger-btn hidden" id="peerDeleteChatBtn">
+            <svg class="ui-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <span>Delete chat from list</span>
+          </button>
+          <button type="button" class="pd-danger-btn hidden" id="peerBlockBtn"></button>
+          <button type="button" class="pd-safe-btn hidden" id="peerShareQrBtn" style="margin-top:4px;border-top:1px solid var(--border);border-radius:0 0 12px 12px;padding-top:6px">
             <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>
             <span>Share QR code &amp; link</span>
           </button>
-          <button type="button" class="pd-danger-btn hidden" id="peerBlockBtn"></button>
         </div>
       </div>
     </aside>
+  </div>
+
+  <!-- Share Contact Modal -->
+  <div class="modal-backdrop hidden" id="contactShareModal" style="z-index:135">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Share Contact</h3>
+        <button type="button" class="icon-btn" id="closeContactShareBtn" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="field">
+        <label for="csSearchInput">Pick Messenger Tour User</label>
+        <input id="csSearchInput" type="text" placeholder="Search by name or @username..." />
+      </div>
+      <div id="csUsersList" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-bottom:10px"></div>
+      <div class="pd-meta-divider"></div>
+      <div class="field">
+        <label for="csManualName">Or enter contact manually</label>
+        <input id="csManualName" type="text" placeholder="Full name" />
+      </div>
+      <div class="field">
+        <label for="csManualPhone">Phone number or @username</label>
+        <input id="csManualPhone" type="text" placeholder="+91 98765 43210 or @alice" />
+      </div>
+      <div class="row-actions" style="justify-content:flex-end">
+        <button type="button" class="secondary-btn" id="cancelContactShareBtn">Cancel</button>
+        <button type="button" class="primary-btn" id="sendManualContactBtn">Send Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Starred Messages Modal -->
+  <div class="modal-backdrop hidden" id="starredMsgsModal" style="z-index:135">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Starred Messages</h3>
+        <button type="button" class="icon-btn" id="closeStarredMsgsBtn" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="starredMsgsList" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- Chat Lock PIN Modal -->
+  <div class="modal-backdrop hidden" id="chatLockPinModal" style="z-index:145">
+    <div class="modal-card" style="max-width:340px" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="chatLockPinTitle">Enter Chat Lock PIN</h3>
+        <button type="button" class="icon-btn" id="closeChatLockPinBtn" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <p id="chatLockPinSub" style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Enter your 4-digit PIN to continue.</p>
+      <div class="field">
+        <input id="chatLockPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4-digit PIN" style="text-align:center;font-size:20px;letter-spacing:6px" />
+      </div>
+      <div id="chatLockPinErr" class="msg-banner err hidden"></div>
+      <div class="row-actions" style="justify-content:flex-end">
+        <button type="button" class="secondary-btn" id="cancelChatLockPinBtn">Cancel</button>
+        <button type="button" class="primary-btn" id="confirmChatLockPinBtn">Confirm</button>
+      </div>
+    </div>
   </div>
 
   <!-- Reusable Local QR Share Modal (Profile / Channel / Group) -->
@@ -3037,8 +3346,435 @@
       translate: [["path",{d:"M5 8l6 6"}],["path",{d:"M4 14l6-6 2-3"}],["path",{d:"M2 5h12"}],["path",{d:"M7 2h1"}],["path",{d:"M22 22l-5-10-5 10"}],["path",{d:"M14 18h6"}]],
       copy: [["rect",{x:"9",y:"9",width:"13",height:"13",rx:"2"}],["path",{d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"}]],
       edit: [["path",{d:"M12 20h9"}],["path",{d:"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"}]],
-      trash: [["polyline",{points:"3 6 5 6 21 6"}],["path",{d:"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"}],["path",{d:"M10 11v6"}],["path",{d:"M14 11v6"}]]
+      trash: [["polyline",{points:"3 6 5 6 21 6"}],["path",{d:"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"}],["path",{d:"M10 11v6"}],["path",{d:"M14 11v6"}]],
+      star: [["polygon",{points:"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"}]],
+      user: [["path",{d:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"}],["circle",{cx:"12",cy:"7",r:"4"}]],
+      users: [["path",{d:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"}],["circle",{cx:"9",cy:"7",r:"4"}],["path",{d:"M23 21v-2a4 4 0 0 0-3-3.87"}],["path",{d:"M16 3.13a4 4 0 0 1 0 7.75"}]],
+      phone: [["path",{d:"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"}]],
+      lock: [["rect",{x:"3",y:"11",width:"18",height:"11",rx:"2"}],["path",{d:"M7 11V7a5 5 0 0 1 10 0v4"}]],
+      bookmark: [["path",{d:"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"}]],
+      msg: [["path",{d:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"}]]
     };
+    // === Chat media cache (supports fs_chunked: videos from Android), single-video coordinator, and link helpers ===
+    const chatMediaCache = new Map();
+    const chatMediaInflight = new Map();
+    let activeChatVideoEl = null;
+    const unlockedChatIdsSession = new Set();
+
+    function dataUrlToBlobUrl(dataUrl) {
+      try {
+        const s = String(dataUrl || "");
+        if (!s.startsWith("data:")) return s;
+        const comma = s.indexOf(",");
+        if (comma < 0) return s;
+        const header = s.slice(5, comma);
+        const isB64 = header.includes(";base64");
+        const mime = header.split(";")[0] || "application/octet-stream";
+        const body = s.slice(comma + 1);
+        if (!isB64) return s;
+        const bin = atob(body.replace(/\s+/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: mime }));
+      } catch {
+        return dataUrl;
+      }
+    }
+
+    function normalizeVideoUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      if (val.startsWith("blob:") || val.startsWith("data:video/")) return val;
+      if (/^https?:\/\//i.test(val)) {
+        const gd = val.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (gd) return "https://drive.google.com/uc?export=download&id=" + gd[1];
+        const gd2 = val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (val.includes("drive.google.com") && gd2) return "https://drive.google.com/uc?export=download&id=" + gd2[1];
+        return val;
+      }
+      const compact = val.replace(/\s+/g, "");
+      if (compact.length > 120 && /^[A-Za-z0-9+/=_-]+$/.test(compact)) {
+        return "data:video/mp4;base64," + compact.replace(/-/g, "+").replace(/_/g, "/");
+      }
+      return "";
+    }
+
+    function isVideoMessage(msg) {
+      if (!msg) return false;
+      const t = String(msg.mediaType || "").toLowerCase();
+      if (t === "video" || t === "video_note") return true;
+      const u = String(msg.mediaUrl || "").toLowerCase();
+      return u.startsWith("data:video/") || /\.mp4(\?|$)|\.webm(\?|$)|\.mov(\?|$)|\.m4v(\?|$)/.test(u);
+    }
+
+    async function resolveChatMediaUrl(raw, fallbackChatId = "", fallbackMsgId = "", asVideo = false) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      if (val.startsWith("fs_chunked:")) {
+        if (chatMediaCache.has(val)) return chatMediaCache.get(val);
+        if (chatMediaInflight.has(val)) return chatMediaInflight.get(val);
+        const task = (async () => {
+          if (!fb) return "";
+          const parts = val.split(":");
+          const msgId = (parts[1] || fallbackMsgId || "").trim();
+          const chatId = (parts[2] || fallbackChatId || "").trim();
+          if (!msgId || !chatId) return "";
+          try {
+            const chunksRef = fb.fsMod.collection(fb.db, "chats", chatId, "messages", msgId, "chunks");
+            const snap = await fb.fsMod.getDocs(fb.fsMod.query(chunksRef, fb.fsMod.orderBy("idx")));
+            const docs = snap.docs
+              .map((d) => d.data() || {})
+              .sort((a, b) => Number(a.idx ?? 0) - Number(b.idx ?? 0));
+            const expectedTotal = Number(docs[0]?.total || 0);
+            if (!docs.length || (expectedTotal > 0 && docs.length < expectedTotal)) return "";
+            let joined = docs.map((d) => String(d.data || "")).join("");
+            if (!joined) return "";
+            if (!joined.startsWith("data:") && !/^https?:\/\//i.test(joined)) {
+              joined = (asVideo ? "data:video/mp4;base64," : "data:image/jpeg;base64,") + joined;
+            }
+            const resolved = joined.startsWith("data:") && (asVideo || joined.length > 200_000)
+              ? dataUrlToBlobUrl(joined)
+              : joined;
+            chatMediaCache.set(val, resolved);
+            return resolved;
+          } catch {
+            return "";
+          } finally {
+            chatMediaInflight.delete(val);
+          }
+        })();
+        chatMediaInflight.set(val, task);
+        return task;
+      }
+      if (val.startsWith("status_chunked:")) {
+        const res = await resolveStatusMediaUrl({ mediaUrl: val });
+        if (!res) return "";
+        return res.startsWith("data:") && asVideo ? dataUrlToBlobUrl(res) : res;
+      }
+      if (asVideo) {
+        if (chatMediaCache.has(val)) return chatMediaCache.get(val);
+        const norm = normalizeVideoUrl(val);
+        if (!norm) return "";
+        const finalUrl = norm.startsWith("data:video/") ? dataUrlToBlobUrl(norm) : norm;
+        chatMediaCache.set(val, finalUrl);
+        return finalUrl;
+      }
+      if (val.startsWith("data:")) return val;
+      return normalizeImageUrl(val) || (/^https?:\/\//i.test(val) ? val : "");
+    }
+
+    function registerExclusiveVideo(videoEl) {
+      if (!videoEl) return;
+      videoEl.addEventListener("play", () => {
+        if (activeChatVideoEl && activeChatVideoEl !== videoEl) {
+          try { activeChatVideoEl.pause(); } catch {}
+        }
+        activeChatVideoEl = videoEl;
+      });
+    }
+
+    function generateInviteCode(len = 12) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+      let out = "";
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function getSavedWebContacts() {
+      try {
+        const raw = localStorage.getItem("mt_saved_contacts_" + cleanUser(currentUser?.username || "guest"));
+        const arr = JSON.parse(raw || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveWebContact({ name, handle, phone = "" }) {
+      const cleanName = String(name || handle || "Contact").trim();
+      const cleanHandle = cleanUser(String(handle || "").replace(/^@+/, ""));
+      const cleanPhone = String(phone || "").trim();
+      const key = "mt_saved_contacts_" + cleanUser(currentUser?.username || "guest");
+      const list = getSavedWebContacts();
+      const exists = list.some((c) =>
+        (cleanHandle && cleanUser(c.handle) === cleanHandle) ||
+        (cleanPhone && String(c.phone || "").trim() === cleanPhone)
+      );
+      if (!exists) {
+        list.unshift({ name: cleanName, handle: cleanHandle, phone: cleanPhone, savedAt: Date.now() });
+        try { localStorage.setItem(key, JSON.stringify(list.slice(0, 250))); } catch {}
+      }
+      if (fb && currentUser && cleanHandle) {
+        fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), {
+          customAliases: { ...(currentUser.customAliases || {}), [cleanHandle]: cleanName }
+        }, { merge: true }).catch(() => {});
+      }
+      showToast("Saved " + cleanName + " to contacts!");
+    }
+
+    function getStarredIdsSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("mt_starred_" + cleanUser(currentUser?.username || "guest")) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch { return new Set(); }
+    }
+
+    function toggleStarMessage(msg) {
+      if (!msg || !msg.id) return;
+      const key = "mt_starred_" + cleanUser(currentUser?.username || "guest");
+      const set = getStarredIdsSet();
+      if (set.has(msg.id)) {
+        set.delete(msg.id);
+        showToast("Removed from starred");
+      } else {
+        set.add(msg.id);
+        showToast("Message starred!");
+      }
+      try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch {}
+      renderMessages();
+    }
+
+    function openChatLockPinDialog({ title = "Enter Chat Lock PIN", sub = "Enter your 4-digit PIN.", requireNew = false }) {
+      return new Promise((resolve) => {
+        const modal = $("chatLockPinModal");
+        const input = $("chatLockPinInput");
+        const err = $("chatLockPinErr");
+        $("chatLockPinTitle").textContent = title;
+        $("chatLockPinSub").textContent = sub;
+        input.value = "";
+        err.classList.add("hidden");
+        modal.classList.remove("hidden");
+        setTimeout(() => input.focus(), 60);
+        const cleanup = (val) => {
+          modal.classList.add("hidden");
+          $("confirmChatLockPinBtn").onclick = null;
+          $("cancelChatLockPinBtn").onclick = null;
+          $("closeChatLockPinBtn").onclick = null;
+          input.onkeydown = null;
+          resolve(val);
+        };
+        const submit = () => {
+          const pin = input.value.trim();
+          if (pin.length < 4) {
+            err.textContent = "PIN must be at least 4 digits.";
+            err.classList.remove("hidden");
+            return;
+          }
+          if (!requireNew && currentUser?.chatLockPin && pin !== String(currentUser.chatLockPin)) {
+            err.textContent = "Incorrect PIN. Try again.";
+            err.classList.remove("hidden");
+            return;
+          }
+          cleanup(pin);
+        };
+        $("confirmChatLockPinBtn").onclick = submit;
+        $("cancelChatLockPinBtn").onclick = () => cleanup(null);
+        $("closeChatLockPinBtn").onclick = () => cleanup(null);
+        input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+      });
+    }
+
+    function extractTargetFromUrl(rawUrl) {
+      try {
+        const s = String(rawUrl || "").trim();
+        if (s.startsWith("messengertour://")) {
+          const rest = s.replace("messengertour://", "");
+          const mU = rest.match(/^u\/([^/?#]+)/i); if (mU) return { type: "profile", id: cleanUser(decodeURIComponent(mU[1])) };
+          const mG = rest.match(/^g\/([^/?#]+)/i); if (mG) return { type: "group", id: decodeURIComponent(mG[1]).trim() };
+          const mC = rest.match(/^c\/([^/?#]+)/i); if (mC) return { type: "channel", id: decodeURIComponent(mC[1]).trim() };
+          const mCall = rest.match(/^call\/([^/?#]+)/i); if (mCall) return { type: "call", id: decodeURIComponent(mCall[1]).trim() };
+        }
+        const u = new URL(s);
+        const pU = u.searchParams.get("u") || u.searchParams.get("profile") || u.searchParams.get("user");
+        if (pU) return { type: "profile", id: cleanUser(pU).replace(/^@+/, "") };
+        const pG = u.searchParams.get("g") || u.searchParams.get("group") || u.searchParams.get("invite");
+        if (pG) return { type: "group", id: pG.trim() };
+        const pCall = u.searchParams.get("call") || u.searchParams.get("callId");
+        if (pCall) return { type: "call", id: pCall.trim() };
+        const pC = u.searchParams.get("channel") || u.searchParams.get("c");
+        if (pC) return { type: "channel", id: pC.trim() };
+        const h = (u.hash || "").replace(/^#/, "");
+        const hmU = h.match(/^(?:u|user|profile)\/([^/?#]+)/i); if (hmU) return { type: "profile", id: cleanUser(decodeURIComponent(hmU[1])) };
+        const hmG = h.match(/^(?:g|group|invite)\/([^/?#]+)/i); if (hmG) return { type: "group", id: decodeURIComponent(hmG[1]).trim() };
+        const hmCall = h.match(/^call\/([^/?#]+)/i); if (hmCall) return { type: "call", id: decodeURIComponent(hmCall[1]).trim() };
+        const hmC = h.match(/^(?:c|channel)\/([^/?#]+)/i); if (hmC) return { type: "channel", id: decodeURIComponent(hmC[1]).trim() };
+      } catch {}
+      return null;
+    }
+
+    function findGroupByCodeOrId(codeOrId) {
+      const k = String(codeOrId || "").trim();
+      if (!k) return null;
+      return allGroups.find((g) => g.id === k || (g.inviteCode && g.inviteCode === k)) || null;
+    }
+
+    function isGroupAdmin(gObj, uname = "") {
+      if (!gObj) return false;
+      const u = cleanUser(uname || currentUser?.username);
+      if (!u) return false;
+      if (cleanUser(gObj.creatorUsername) === u) return true;
+      return Array.isArray(gObj.adminUsernames) && gObj.adminUsernames.map(cleanUser).includes(u);
+    }
+
+    async function ensureGroupInviteCode(gObj) {
+      if (!gObj || !gObj.id) return "";
+      if (gObj.inviteCode) return gObj.inviteCode;
+      const code = generateInviteCode(12);
+      gObj.inviteCode = code;
+      if (fb) {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", gObj.id), { inviteCode: code }, { merge: true }).catch(() => {});
+      }
+      return code;
+    }
+
+    async function joinGroupByCodeOrId(codeOrId) {
+      if (!fb || !currentUser) { showToast("Please sign in first"); return; }
+      const me = cleanUser(currentUser.username);
+      let g = findGroupByCodeOrId(codeOrId);
+      if (!g) {
+        try {
+          const direct = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "groups", String(codeOrId)));
+          if (direct.exists()) g = { id: direct.id, ...(direct.data() || {}) };
+          else {
+            const snap = await fb.fsMod.getDocs(fb.fsMod.query(fb.fsMod.collection(fb.db, "groups"), fb.fsMod.where("inviteCode", "==", String(codeOrId))));
+            if (!snap.empty) g = { id: snap.docs[0].id, ...(snap.docs[0].data() || {}) };
+          }
+        } catch {}
+      }
+      if (!g) { showToast("Group invite link is invalid or expired"); return; }
+      const members = Array.isArray(g.memberUsernames) ? g.memberUsernames.map(cleanUser) : [];
+      if (!members.includes(me)) {
+        try {
+          await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "groups", g.id), {
+            memberUsernames: fb.fsMod.arrayUnion(currentUser.username)
+          });
+          await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "chats", g.id), {
+            participants: fb.fsMod.arrayUnion(me)
+          }, { merge: true });
+        } catch (err) {
+          showToast("Could not join group: " + friendlyAuthError(err));
+          return;
+        }
+      }
+      showToast("Joined " + (g.name || "group") + "!");
+      selectConversation({
+        type: "group", id: g.id, chatId: g.id, otherUsername: g.id,
+        title: g.name || "Group", subtitle: "Group", photoUrl: getUserPhoto(g)
+      });
+    }
+
+    async function sendGroupInviteToActiveChat(gObj) {
+      if (!gObj || !selectedTarget) { showToast("Open a chat first"); return; }
+      const code = await ensureGroupInviteCode(gObj);
+      const url = SHARE_WEB_BASE_URL + "?g=" + encodeURIComponent(code || gObj.id);
+      const count = Array.isArray(gObj.memberUsernames) ? gObj.memberUsernames.length : 1;
+      await dispatchOutgoingMessage({
+        text: gObj.description || ("Join " + (gObj.name || "our group") + " on Messenger Tour (" + count + " members)"),
+        mediaUrl: url,
+        mediaType: "group_invite",
+        fileName: gObj.name || "Group Invite",
+        fileSize: gObj.id
+      });
+      showToast("Group invite sent!");
+    }
+
+    async function createAndSendCallLink(callType = "video", targetOverride = null) {
+      if (!fb || !currentUser) { showToast("Please sign in first"); return null; }
+      const target = targetOverride || selectedTarget;
+      const callId = "clink_" + Date.now() + "_" + Math.random().toString(16).slice(2, 7);
+      const groupMembers = target?.type === "group"
+        ? ((allGroups.find((g) => g.id === target.id)?.memberUsernames) || [currentUser.username])
+        : [currentUser.username];
+      const url = SHARE_WEB_BASE_URL + "?call=" + encodeURIComponent(callId);
+      const title = target?.type === "group" ? ((target.title || "Group") + " Call") : (callType === "video" ? "Video Call Link" : "Voice Call Link");
+      try {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "calls", callId), {
+          callId,
+          callerUsername: currentUser.username,
+          receiverUsername: target?.type === "group" ? target.id : (target?.otherUsername || ""),
+          callType: callType === "audio" ? "audio" : "video",
+          status: "calling",
+          isCallLink: true,
+          isGroupCall: target?.type === "group",
+          groupId: target?.type === "group" ? target.id : "",
+          groupName: target?.type === "group" ? (target.title || "Group") : "",
+          groupMemberUsernames: groupMembers,
+          joinedUsernames: [currentUser.username],
+          declinedUsernames: [],
+          timestamp: Date.now(),
+          durationSeconds: 0,
+          isCallerVideoOn: callType !== "audio",
+          isReceiverVideoOn: false,
+          isCallerMuted: false,
+          isReceiverMuted: false,
+          receiverRinging: false
+        });
+        if (target) {
+          await dispatchOutgoingMessage({
+            text: url,
+            mediaUrl: url,
+            mediaType: "call_link",
+            fileName: title,
+            fileSize: callId,
+            extra: { callType: callType === "audio" ? "audio" : "video" },
+            targetOverride: target
+          });
+        }
+        showToast("Call link created & sent!");
+        return { callId, url };
+      } catch (err) {
+        showToast("Could not create call link: " + friendlyAuthError(err));
+        return null;
+      }
+    }
+
+    async function joinCallById(callId) {
+      if (!fb || !currentUser || !callId) return;
+      try {
+        const snap = await fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "calls", callId));
+        if (!snap.exists()) { showToast("Call link not found or expired"); return; }
+        const d = snap.data() || {};
+        if (d.status === "ended") { showToast("This call has already ended"); return; }
+        const isCreator = cleanUser(d.callerUsername) === cleanUser(currentUser.username);
+        await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", callId), {
+          status: "accepted",
+          joinedUsernames: fb.fsMod.arrayUnion(currentUser.username),
+          acceptedAt: d.acceptedAt || Date.now()
+        });
+        unlockAudioContext();
+        const callType = d.callType === "audio" ? "audio" : "video";
+        activeCall = {
+          callId,
+          isCaller: isCreator,
+          isGroupCall: Boolean(d.isGroupCall || d.isCallLink),
+          groupName: d.groupName || "",
+          peerUsername: isCreator ? (d.groupName || "Group Call") : (d.callerUsername || "Host"),
+          callType,
+          status: "accepted",
+          startedAt: Date.now(),
+          connectedAt: Date.now(),
+          isMuted: false,
+          isVideoOn: callType === "video",
+          facingMode: "user",
+          peerVideoOn: Boolean(d.isCallerVideoOn),
+          peerMuted: false
+        };
+        callPeerName.textContent = d.groupName || (d.isCallLink ? "Group Call" : ("@" + cleanUser(d.callerUsername || "caller")));
+        callPeerSub.textContent = "Connected (" + ((d.joinedUsernames?.length || 1) + 1) + " in call)";
+        setCallSignalUI("Connecting audio...", "live");
+        syncCallButtonsUI();
+        $("callEndLabel").textContent = activeCall.isGroupCall ? "Leave" : "End";
+        $("callEndAllBtn").classList.toggle("hidden", !activeCall.isGroupCall);
+        callOverlay.classList.remove("hidden");
+        startCallDurationTimer();
+        watchActiveCallDoc(callId);
+        attachCallRelayListeners(callId, isCreator);
+        startCallHeartbeatLoop();
+        await startCallMedia(callType === "video");
+      } catch (err) {
+        showToast("Could not join call: " + friendlyAuthError(err));
+      }
+    }
     function createSvgIcon(name, sizeCls = "") {
       const svg = document.createElementNS(SVG_NS, "svg");
       svg.setAttribute("viewBox", "0 0 24 24");
@@ -3788,7 +4524,8 @@
       const groupDoc = {
         id: groupId, name, description, photoUrl: "",
         creatorUsername: currentUser.username, adminUsernames: [currentUser.username],
-        memberUsernames: members, lastMessageText: "Group created", lastMessageTimestamp: now, createdAt: now
+        memberUsernames: members, lastMessageText: "Group created", lastMessageTimestamp: now, createdAt: now,
+        inviteCode: generateInviteCode(12), inviteOnly: false, whoCanInvite: "ALL_MEMBERS", onlyAdminsCanMessage: false
       };
       try {
         await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", groupId), groupDoc);
@@ -4471,6 +5208,8 @@
       callTimerText.classList.add("hidden");
       callAvatarRing.style.opacity = "1";
       callOverlay.classList.add("hidden");
+      if ($("callEndLabel")) $("callEndLabel").textContent = "End";
+      if ($("callEndAllBtn")) $("callEndAllBtn").classList.add("hidden");
       showCallNotice("");
       activeCall = null;
       if (showEndToast && toastMsg) showToast(toastMsg);
@@ -4525,8 +5264,16 @@
     }
 
     async function startOutgoingCall(callType) {
-      if (!fb || !currentUser || !selectedTarget || selectedTarget.type !== "direct") {
-        showToast("Select a direct chat to place a call");
+      if (!fb || !currentUser || !selectedTarget) {
+        showToast("Select a chat to place a call");
+        return;
+      }
+      if (selectedTarget.type === "group") {
+        await startGroupCall(selectedTarget, callType);
+        return;
+      }
+      if (selectedTarget.type !== "direct") {
+        showToast("Calls are supported in direct chats and groups");
         return;
       }
       if (activeCall) { showToast("You are already in a call"); return; }
@@ -4536,6 +5283,7 @@
       activeCall = {
         callId,
         isCaller: true,
+        isGroupCall: false,
         peerUsername: selectedTarget.otherUsername,
         callType,
         status: "calling",
@@ -4553,6 +5301,8 @@
       setCallSignalUI("Calling...", "wait");
       callTimerText.classList.add("hidden");
       syncCallButtonsUI();
+      if ($("callEndLabel")) $("callEndLabel").textContent = "End";
+      if ($("callEndAllBtn")) $("callEndAllBtn").classList.add("hidden");
       callOverlay.classList.remove("hidden");
       startRingbackTone();
 
@@ -4583,6 +5333,78 @@
       }
     }
 
+    async function startGroupCall(target, callType = "audio") {
+      if (!fb || !currentUser || !target || target.type !== "group") return;
+      if (activeCall) { showToast("You are already in a call"); return; }
+      const gObj = allGroups.find((g) => g.id === target.id) || {};
+      const members = Array.isArray(gObj.memberUsernames) ? gObj.memberUsernames : [currentUser.username];
+      const callId = "gcall_" + Date.now() + "_" + Math.random().toString(16).slice(2, 7);
+      unlockAudioContext();
+      activeCall = {
+        callId,
+        isCaller: true,
+        isGroupCall: true,
+        groupName: gObj.name || target.title || "Group Call",
+        peerUsername: gObj.name || target.title || "Group Call",
+        callType,
+        status: "accepted",
+        startedAt: Date.now(),
+        connectedAt: Date.now(),
+        isMuted: false,
+        isVideoOn: callType === "video",
+        facingMode: "user",
+        peerVideoOn: false,
+        peerMuted: false
+      };
+      callPeerName.textContent = activeCall.groupName;
+      callPeerSub.textContent = "Group " + (callType === "video" ? "Video" : "Voice") + " Call • Calling " + members.length + " members";
+      setCallSignalUI("Group call live", "live");
+      syncCallButtonsUI();
+      if ($("callEndLabel")) $("callEndLabel").textContent = "Leave";
+      if ($("callEndAllBtn")) $("callEndAllBtn").classList.remove("hidden");
+      callOverlay.classList.remove("hidden");
+      startCallDurationTimer();
+      try {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "calls", callId), {
+          callId,
+          callerUsername: currentUser.username,
+          receiverUsername: target.id,
+          callType,
+          status: "calling",
+          isGroupCall: true,
+          groupId: target.id,
+          groupName: activeCall.groupName,
+          groupMemberUsernames: members,
+          joinedUsernames: [currentUser.username],
+          declinedUsernames: [],
+          timestamp: Date.now(),
+          durationSeconds: 0,
+          isCallerVideoOn: callType === "video",
+          isReceiverVideoOn: false,
+          isCallerMuted: false,
+          isReceiverMuted: false,
+          receiverRinging: false
+        });
+        const shareUrl = SHARE_WEB_BASE_URL + "?call=" + encodeURIComponent(callId);
+        await dispatchOutgoingMessage({
+          text: "Started a group " + (callType === "video" ? "video" : "voice") + " call. Tap Join Call!",
+          mediaUrl: shareUrl,
+          mediaType: "call_link",
+          fileName: activeCall.groupName + (callType === "video" ? " Video Call" : " Voice Call"),
+          fileSize: callId,
+          extra: { callType },
+          targetOverride: target
+        });
+        watchActiveCallDoc(callId);
+        attachCallRelayListeners(callId, true);
+        startCallHeartbeatLoop();
+        await startCallMedia(callType === "video");
+      } catch (err) {
+        cleanupCallSession(false);
+        showToast("Could not start group call: " + friendlyAuthError(err));
+      }
+    }
+
     async function acceptIncomingCall(callDoc) {
       if (!fb || !currentUser || !callDoc) return;
       stopIncomingRingtone();
@@ -4590,10 +5412,15 @@
       unlockAudioContext();
 
       const callId = callDoc.callId || callDoc.id;
+      if (callDoc.isGroupCall || callDoc.isCallLink) {
+        await joinCallById(callId);
+        return;
+      }
       const callType = callDoc.callType === "video" ? "video" : "audio";
       activeCall = {
         callId,
         isCaller: false,
+        isGroupCall: false,
         peerUsername: callDoc.callerUsername,
         callType,
         status: "accepted",
@@ -4610,6 +5437,8 @@
       callPeerSub.textContent = "Connected";
       setCallSignalUI("Connecting audio...", "live");
       syncCallButtonsUI();
+      if ($("callEndLabel")) $("callEndLabel").textContent = "End";
+      if ($("callEndAllBtn")) $("callEndAllBtn").classList.add("hidden");
       callOverlay.classList.remove("hidden");
       startCallDurationTimer();
 
@@ -4631,24 +5460,41 @@
       }
     }
 
-    async function endActiveCall(overrideLogStatus = "") {
+    async function endActiveCall(overrideLogStatus = "", forceEndAll = false) {
       if (!activeCall || !fb) { cleanupCallSession(false); return; }
       const snap = { ...activeCall };
       const dur = snap.connectedAt ? Math.max(0, Math.floor((Date.now() - snap.connectedAt) / 1000)) : 0;
       const finalLog = overrideLogStatus || (snap.status === "accepted" ? "completed" : "cancelled");
-      cleanupCallSession(true, overrideLogStatus === "cancelled" ? "No answer" : "Call ended");
+      cleanupCallSession(true, snap.isGroupCall && !forceEndAll ? "Left call" : (overrideLogStatus === "cancelled" ? "No answer" : "Call ended"));
 
       try {
-        await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", snap.callId), {
-          status: "ended",
-          durationSeconds: dur
-        });
+        if (snap.isGroupCall && !forceEndAll) {
+          const ref = fb.fsMod.doc(fb.db, "calls", snap.callId);
+          const cur = await fb.fsMod.getDoc(ref);
+          if (cur.exists()) {
+            const joined = Array.isArray(cur.data()?.joinedUsernames)
+              ? cur.data().joinedUsernames.filter((u) => cleanUser(u) !== cleanUser(currentUser?.username))
+              : [];
+            if (!joined.length) {
+              await fb.fsMod.updateDoc(ref, { status: "ended", joinedUsernames: [], endedAt: Date.now(), durationSeconds: dur });
+            } else {
+              await fb.fsMod.updateDoc(ref, { joinedUsernames: joined });
+            }
+          }
+        } else {
+          await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", snap.callId), {
+            status: "ended",
+            endedAt: Date.now(),
+            durationSeconds: dur
+          });
+        }
       } catch {}
-      writeCallLogMessage(snap, finalLog, dur);
+      if (!snap.isGroupCall) writeCallLogMessage(snap, finalLog, dur);
     }
 
     $("voiceCallBtn").addEventListener("click", () => startOutgoingCall("audio"));
     $("videoCallBtn").addEventListener("click", () => startOutgoingCall("video"));
+    if ($("callLinkHeaderBtn")) $("callLinkHeaderBtn").addEventListener("click", () => createAndSendCallLink("video"));
     $("callAcceptBtn").addEventListener("click", () => acceptIncomingCall(activeIncomingCall));
     $("callDeclineBtn").addEventListener("click", async () => {
       stopIncomingRingtone();
@@ -4658,13 +5504,18 @@
       const callId = inc.callId || inc.id;
       activeIncomingCall = null;
       try {
-        await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", callId), { status: "rejected" });
-        writeCallLogMessage({ callId, isCaller: false, peerUsername: inc.callerUsername, callType: inc.callType }, "declined", 0);
+        if (inc.isGroupCall) {
+          await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", callId), { declinedUsernames: fb.fsMod.arrayUnion(currentUser.username) });
+        } else {
+          await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", callId), { status: "rejected" });
+          writeCallLogMessage({ callId, isCaller: false, peerUsername: inc.callerUsername, callType: inc.callType }, "declined", 0);
+        }
       } catch (err) {
         showToast("Could not decline call: " + friendlyAuthError(err));
       }
     });
-    $("callEndBtn").addEventListener("click", () => endActiveCall());
+    $("callEndBtn").addEventListener("click", () => endActiveCall("", false));
+    if ($("callEndAllBtn")) $("callEndAllBtn").addEventListener("click", () => endActiveCall("ended", true));
 
     callMuteBtn.addEventListener("click", () => {
       if (!activeCall || !fb) return;
@@ -4734,7 +5585,12 @@
             aboutPrivacy: mine.aboutPrivacy || currentUser.aboutPrivacy || "EVERYONE",
             readReceiptsEnabled: mine.readReceiptsEnabled !== false,
             defaultStatusPrivacy: mine.defaultStatusPrivacy || currentUser.defaultStatusPrivacy || "MY_CONTACTS",
-            blockedUsers: Array.isArray(mine.blockedUsers) ? mine.blockedUsers : (currentUser.blockedUsers || [])
+            blockedUsers: Array.isArray(mine.blockedUsers) ? mine.blockedUsers : (currentUser.blockedUsers || []),
+            lockedChats: Array.isArray(mine.lockedChats) ? mine.lockedChats : (currentUser.lockedChats || []),
+            chatLockPin: mine.chatLockPin || currentUser.chatLockPin || "",
+            disappearingChatTimers: mine.disappearingChatTimers && typeof mine.disappearingChatTimers === "object" ? mine.disappearingChatTimers : (currentUser.disappearingChatTimers || {}),
+            mutedChats: Array.isArray(mine.mutedChats) ? mine.mutedChats : (currentUser.mutedChats || []),
+            customAliases: mine.customAliases && typeof mine.customAliases === "object" ? mine.customAliases : (currentUser.customAliases || {})
           };
           if (currentUser.profilePhotoUrl !== prevPhoto) refreshMyProfileButtonAvatar();
           if (!$("settingsModal").classList.contains("hidden")) syncSettingsUI();
@@ -4780,30 +5636,40 @@
         const now = Date.now();
         const incoming = snap.docs
           .map((d) => ({ id: d.id, ...d.data() }))
-          .find((c) =>
-            cleanUser(c.receiverUsername) === me &&
-            c.status === "calling" &&
-            (!c.timestamp || now - Number(c.timestamp) < 60_000) &&
-            (!activeCall || activeCall.callId !== (c.callId || c.id))
-          );
+          .find((c) => {
+            if (!c || c.status === "ended" || c.status === "rejected") return false;
+            if (activeCall && activeCall.callId === (c.callId || c.id)) return false;
+            if (c.timestamp && now - Number(c.timestamp) >= 90_000) return false;
+            if (c.isGroupCall && !c.isCallLink) {
+              const members = Array.isArray(c.groupMemberUsernames) ? c.groupMemberUsernames.map(cleanUser) : [];
+              const joined = Array.isArray(c.joinedUsernames) ? c.joinedUsernames.map(cleanUser) : [];
+              const declined = Array.isArray(c.declinedUsernames) ? c.declinedUsernames.map(cleanUser) : [];
+              return cleanUser(c.callerUsername) !== me && members.includes(me) && !joined.includes(me) && !declined.includes(me);
+            }
+            return cleanUser(c.receiverUsername) === me && c.status === "calling";
+          });
         activeIncomingCall = incoming || null;
         if (incoming && !activeCall) {
           const callerObj = findUserByUsername(incoming.callerUsername);
           const callerName = callerObj?.displayName || ("@" + incoming.callerUsername);
           callBannerAvatar.replaceChildren();
-          callBannerAvatar.appendChild(createAvatarNode(callerName, getUserPhoto(callerObj), true, 48));
-          callBannerTitle.textContent = (incoming.callType === "video" ? "Incoming Video Call" : "Incoming Voice Call");
-          callBannerSub.textContent = callerName + " • @" + cleanUser(incoming.callerUsername);
+          callBannerAvatar.appendChild(createAvatarNode(incoming.isGroupCall ? (incoming.groupName || "Group") : callerName, getUserPhoto(callerObj), true, 48));
+          callBannerTitle.textContent = incoming.isGroupCall
+            ? ("Group " + (incoming.callType === "video" ? "Video" : "Voice") + " Call")
+            : (incoming.callType === "video" ? "Incoming Video Call" : "Incoming Voice Call");
+          callBannerSub.textContent = incoming.isGroupCall
+            ? ((incoming.groupName || "Group") + " • started by " + callerName)
+            : (callerName + " • @" + cleanUser(incoming.callerUsername));
           callBanner.classList.remove("hidden");
 
           const incId = incoming.callId || incoming.id;
-          if (!incoming.receiverRinging) {
+          if (!incoming.isGroupCall && !incoming.receiverRinging) {
             fsMod.updateDoc(fsMod.doc(db, "calls", incId), { receiverRinging: true }).catch(() => {});
           }
           if (lastNotifiedCallId !== incId) {
             lastNotifiedCallId = incId;
             startIncomingRingtone();
-            maybeNotify("Incoming Call", callerName + " is calling you");
+            maybeNotify(incoming.isGroupCall ? "Group Call" : "Incoming Call", incoming.isGroupCall ? ((incoming.groupName || "Group") + " call started") : (callerName + " is calling you"));
           }
         } else {
           stopIncomingRingtone();
@@ -5028,15 +5894,30 @@
     }
     $("replyCancelBtn").addEventListener("click", clearReplyAndEdit);
 
-    function selectConversation(target) {
+    async function selectConversation(target) {
+      if (target && target.chatId) {
+        const isLocked = Array.isArray(currentUser?.lockedChats) && currentUser.lockedChats.includes(target.chatId);
+        if (isLocked && !unlockedChatIdsSession.has(target.chatId)) {
+          const pin = await openChatLockPinDialog({
+            title: "Locked Chat",
+            sub: "Enter your PIN to open " + (target.title || "this chat") + ".",
+            requireNew: false
+          });
+          if (!pin) return;
+          unlockedChatIdsSession.add(target.chatId);
+        }
+      }
       selectedTarget = target;
       clearReplyAndEdit();
       composerError.classList.add("hidden");
       sidebar.classList.remove("mobile-open");
       switchMode("chat");
       chatHeaderActions.classList.remove("hidden");
-      $("voiceCallBtn").classList.toggle("hidden", target.type !== "direct");
-      $("videoCallBtn").classList.toggle("hidden", target.type !== "direct");
+      const canCall = target.type === "direct" || target.type === "group";
+      $("voiceCallBtn").classList.toggle("hidden", !canCall);
+      $("videoCallBtn").classList.toggle("hidden", !canCall);
+      if ($("callLinkHeaderBtn")) $("callLinkHeaderBtn").classList.toggle("hidden", target.type !== "group");
+      if ($("attachMenuGroupInviteBtn")) $("attachMenuGroupInviteBtn").classList.toggle("hidden", target.type !== "group");
       renderHeaderAvatar(target);
       headerTitle.textContent = target.title;
       if (target.type === "direct") {
@@ -5100,11 +5981,67 @@
       }, () => {});
     }
 
+    function buildRichActionCard({ iconName, iconTone = "", badge, title, sub, photoUrl = "", actions = [] }) {
+      const card = document.createElement("div");
+      card.className = "rich-link-card";
+      const head = document.createElement("div");
+      head.className = "rlc-head";
+      if (photoUrl) {
+        head.appendChild(createAvatarNode(title || "?", photoUrl, false, 40));
+      } else {
+        const ico = document.createElement("div");
+        ico.className = "rlc-icon" + (iconTone ? " " + iconTone : "");
+        ico.appendChild(createSvgIcon(iconName, "sm"));
+        head.appendChild(ico);
+      }
+      const meta = document.createElement("div");
+      meta.className = "rlc-meta";
+      const bEl = document.createElement("div");
+      bEl.className = "rlc-badge";
+      bEl.textContent = badge;
+      const tEl = document.createElement("div");
+      tEl.className = "rlc-title";
+      tEl.textContent = title;
+      const sEl = document.createElement("div");
+      sEl.className = "rlc-sub";
+      sEl.textContent = sub;
+      meta.appendChild(bEl); meta.appendChild(tEl); meta.appendChild(sEl);
+      head.appendChild(meta);
+      card.appendChild(head);
+      if (actions.length) {
+        const row = document.createElement("div");
+        row.className = "rlc-actions";
+        actions.forEach((act) => {
+          const btn = document.createElement(act.href ? "a" : "button");
+          if (act.href) {
+            btn.href = act.href;
+            btn.target = act.href.startsWith("tel:") || act.href.startsWith("sms:") ? "_self" : "_blank";
+            btn.rel = "noopener noreferrer";
+          } else {
+            btn.type = "button";
+            btn.addEventListener("click", act.onClick);
+          }
+          btn.className = "rlc-btn" + (act.cls ? " " + act.cls : "");
+          if (act.icon) btn.appendChild(createSvgIcon(act.icon, "sm"));
+          const sp = document.createElement("span");
+          sp.textContent = act.label;
+          btn.appendChild(sp);
+          row.appendChild(btn);
+        });
+        card.appendChild(row);
+      }
+      return card;
+    }
+
     function renderMessages() {
       messagesContainer.replaceChildren();
       const me = cleanUser(currentUser?.username);
       const q = chatSearchInput.value.trim().toLowerCase();
-      const combined = [...currentMessages, ...pendingOptimistic].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+      const nowMs = Date.now();
+      const starredSet = getStarredIdsSet();
+      const combined = [...currentMessages, ...pendingOptimistic]
+        .filter((m) => !(Number(m.expiresAt || 0) > 0 && Number(m.expiresAt) <= nowMs))
+        .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
       if (!combined.length) {
         const empty = document.createElement("div");
@@ -5243,30 +6180,143 @@
           b.appendChild(rq);
         }
 
-        const safeMedia = m.mediaUrl ? (m.mediaUrl.startsWith("data:") ? m.mediaUrl : normalizeImageUrl(m.mediaUrl) || (/^https?:\/\//i.test(m.mediaUrl) ? m.mediaUrl : "")) : "";
+        const isVidMsg = isVideoMessage(m);
+        const rawMedia = String(m.mediaUrl || "").trim();
+        const safeMedia = rawMedia ? (rawMedia.startsWith("data:") ? rawMedia : (rawMedia.startsWith("fs_chunked:") || rawMedia.startsWith("status_chunked:") ? rawMedia : (normalizeImageUrl(rawMedia) || (/^https?:\/\//i.test(rawMedia) ? rawMedia : "")))) : "";
         if (m.mediaType === "todo") {
           b.appendChild(buildTodoBubbleNode(m, selectedTarget?.chatId || m.chatId || ""));
         } else if (m.mediaType === "location") {
           b.appendChild(buildLocationBubbleNode(m));
         } else if (m.mediaType === "poll") {
           b.appendChild(buildPollBubbleNode(m, selectedTarget?.chatId || m.chatId || ""));
+        } else if (m.mediaType === "group_invite") {
+          const parsed = extractTargetFromUrl(m.mediaUrl || m.text || "");
+          const codeOrId = parsed?.id || m.fileSize || "";
+          const gMatch = findGroupByCodeOrId(codeOrId);
+          const gTitle = m.fileName || gMatch?.name || "Group Invite";
+          const gMembers = gMatch?.memberUsernames?.length ? (gMatch.memberUsernames.length + " members") : "Tap Join Group to enter";
+          b.appendChild(buildRichActionCard({
+            iconName: "users",
+            iconTone: "blue",
+            badge: "Group Invite",
+            title: gTitle,
+            sub: gMembers,
+            photoUrl: gMatch ? getUserPhoto(gMatch) : "",
+            actions: [
+              { label: "Join Group", cls: "primary", icon: "users", onClick: () => joinGroupByCodeOrId(codeOrId || gMatch?.id) },
+              { label: "Copy", icon: "copy", onClick: () => copyOrShareLink(m.mediaUrl || (SHARE_WEB_BASE_URL + "?g=" + encodeURIComponent(codeOrId)), gTitle, gTitle) }
+            ]
+          }));
+        } else if (m.mediaType === "call_link") {
+          const parsed = extractTargetFromUrl(m.mediaUrl || m.text || "");
+          const cId = m.fileSize || parsed?.id || "";
+          const cUrl = m.mediaUrl || (SHARE_WEB_BASE_URL + "?call=" + encodeURIComponent(cId));
+          b.appendChild(buildRichActionCard({
+            iconName: m.callType === "audio" ? "phone" : "video",
+            iconTone: "emerald",
+            badge: m.callType === "audio" ? "Voice Call Link" : "Video Call Link",
+            title: m.fileName || "Join Group Call",
+            sub: "Tap to join live call",
+            actions: [
+              { label: "Join Call", cls: "emerald", icon: m.callType === "audio" ? "phone" : "video", onClick: () => joinCallById(cId) },
+              { label: "Copy", icon: "copy", onClick: () => copyOrShareLink(cUrl, m.fileName || "Call Link", cUrl) }
+            ]
+          }));
+        } else if (m.mediaType === "contact") {
+          const cName = m.fileName || "Contact";
+          const cSub = m.fileSize || "";
+          const possibleHandle = cleanUser(cSub.replace(/^@+/, ""));
+          const matchedUser = findUserByUsername(possibleHandle) || allUsers.find((u) => String(u.displayName || "").toLowerCase() === cName.toLowerCase());
+          const actions = [];
+          if (matchedUser) {
+            const uName = cleanUser(matchedUser.username);
+            actions.push({
+              label: "Chat", cls: "primary", icon: "msg",
+              onClick: () => selectConversation({ type: "direct", id: uName, chatId: getChatId(me, uName), otherUsername: uName, title: matchedUser.displayName || ("@" + uName), photoUrl: getVisibleUserPhoto(matchedUser) })
+            });
+          } else if (cSub.startsWith("@") && possibleHandle) {
+            actions.push({
+              label: "Chat", cls: "primary", icon: "msg",
+              onClick: () => selectConversation({ type: "direct", id: possibleHandle, chatId: getChatId(me, possibleHandle), otherUsername: possibleHandle, title: cName, photoUrl: "" })
+            });
+          }
+          actions.push({
+            label: "Save Contact", icon: "bookmark",
+            onClick: () => saveWebContact({ name: cName, handle: matchedUser?.username || (cSub.startsWith("@") ? possibleHandle : ""), phone: cSub.startsWith("@") ? "" : cSub })
+          });
+          if (/^[+\d\s()-]{6,}$/.test(cSub)) {
+            actions.push({ label: "Call", icon: "phone", href: "tel:" + cSub.replace(/\s+/g, "") });
+          }
+          b.appendChild(buildRichActionCard({
+            iconName: "user",
+            badge: matchedUser ? "Messenger Tour Contact" : "Contact",
+            title: cName,
+            sub: matchedUser ? ("@" + cleanUser(matchedUser.username)) : (cSub || "Shared contact"),
+            photoUrl: matchedUser ? getVisibleUserPhoto(matchedUser) : "",
+            actions
+          }));
         } else if (safeMedia) {
           const mediaWrap = document.createElement("div");
           mediaWrap.className = "bubble-media";
-          if (m.mediaType === "image" || m.mediaType === "gif" || safeMedia.startsWith("data:image/")) {
+          if (isVidMsg) {
+            const wrap = document.createElement("div");
+            wrap.className = "chat-video-wrap";
+            const ph = document.createElement("div");
+            ph.className = "chat-video-placeholder";
+            ph.appendChild(createSvgIcon("video", "lg"));
+            const phTxt = document.createElement("div");
+            phTxt.textContent = m._pending ? "Uploading video..." : "Loading video...";
+            ph.appendChild(phTxt);
+            wrap.appendChild(ph);
+            mediaWrap.appendChild(wrap);
+            resolveChatMediaUrl(rawMedia, selectedTarget?.chatId || m.chatId || "", m.id || "", true).then((resolvedUrl) => {
+              if (!resolvedUrl) {
+                phTxt.textContent = "Video unavailable or still syncing.";
+                return;
+              }
+              const vid = document.createElement("video");
+              vid.src = resolvedUrl;
+              vid.controls = true;
+              vid.playsInline = true;
+              vid.preload = "metadata";
+              vid.style.cssText = "width:100%;max-height:360px;display:block;border-radius:12px;background:#0b1020";
+              registerExclusiveVideo(vid);
+              vid.addEventListener("error", () => {
+                wrap.replaceChildren();
+                const errBox = document.createElement("div");
+                errBox.className = "chat-video-placeholder";
+                errBox.textContent = "Could not play inline video.";
+                const dl = document.createElement("a");
+                dl.className = "chat-video-fallback";
+                dl.href = resolvedUrl;
+                dl.target = "_blank";
+                dl.rel = "noopener noreferrer";
+                dl.download = m.fileName || "video.mp4";
+                dl.textContent = "Open / Download video";
+                errBox.appendChild(dl);
+                wrap.appendChild(errBox);
+              });
+              wrap.replaceChildren(vid);
+            });
+          } else if (m.mediaType === "image" || m.mediaType === "gif" || safeMedia.startsWith("data:image/")) {
             const img = document.createElement("img");
-            img.src = safeMedia;
             img.alt = m.fileName || "Photo";
-            img.addEventListener("click", () => openLightboxGallery([safeMedia], 0));
+            if (safeMedia.startsWith("fs_chunked:") || safeMedia.startsWith("status_chunked:")) {
+              resolveChatMediaUrl(rawMedia, selectedTarget?.chatId || m.chatId || "", m.id || "", false).then((u) => {
+                if (u) {
+                  img.src = u;
+                  img.onclick = () => openLightboxGallery([u], 0);
+                }
+              });
+            } else {
+              img.src = safeMedia;
+              img.addEventListener("click", () => openLightboxGallery([safeMedia], 0));
+            }
             mediaWrap.appendChild(img);
           } else if (m.mediaType === "audio" || safeMedia.startsWith("data:audio/")) {
             const aud = document.createElement("audio");
             aud.src = safeMedia; aud.controls = true;
             mediaWrap.appendChild(aud);
-          } else if (m.mediaType === "video" || safeMedia.startsWith("data:video/")) {
-            const vid = document.createElement("video");
-            vid.src = safeMedia; vid.controls = true;
-            mediaWrap.appendChild(vid);
           } else {
             const a = document.createElement("a");
             a.className = "file-card";
@@ -5285,10 +6335,47 @@
           b.appendChild(hint);
         }
 
-        if (m.text && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll") {
+        if (m.text && m.mediaType !== "todo" && m.mediaType !== "location" && m.mediaType !== "poll" && m.mediaType !== "call_link") {
           const body = document.createElement("div");
           body.textContent = m.text;
           b.appendChild(body);
+          // Auto-detect pasted Messenger Tour profile / group invite / call links in plain text!
+          if (!m.mediaType || m.mediaType === "text") {
+            const urlsInText = String(m.text).match(/(?:https?:\/\/|messengertour:\/\/)[^\s<>"']+/gi) || [];
+            const seenTargets = new Set();
+            urlsInText.forEach((rawLink) => {
+              const pt = extractTargetFromUrl(rawLink);
+              if (!pt || seenTargets.has(pt.type + ":" + pt.id)) return;
+              seenTargets.add(pt.type + ":" + pt.id);
+              if (pt.type === "profile") {
+                const uObj = findUserByUsername(pt.id);
+                const dName = uObj?.displayName || ("@" + pt.id);
+                b.appendChild(buildRichActionCard({
+                  iconName: "user", badge: "Messenger Tour Profile",
+                  title: dName, sub: "@" + pt.id,
+                  photoUrl: uObj ? getVisibleUserPhoto(uObj) : "",
+                  actions: [
+                    { label: "Chat", cls: "primary", icon: "msg", onClick: () => selectConversation({ type: "direct", id: pt.id, chatId: getChatId(me, pt.id), otherUsername: pt.id, title: dName, photoUrl: uObj ? getVisibleUserPhoto(uObj) : "" }) },
+                    { label: "Save Contact", icon: "bookmark", onClick: () => saveWebContact({ name: dName, handle: pt.id }) }
+                  ]
+                }));
+              } else if (pt.type === "group") {
+                const gObj = findGroupByCodeOrId(pt.id);
+                b.appendChild(buildRichActionCard({
+                  iconName: "users", iconTone: "blue", badge: "Group Invite",
+                  title: gObj?.name || "Join Group", sub: gObj?.memberUsernames?.length ? (gObj.memberUsernames.length + " members") : "Tap to join group",
+                  photoUrl: gObj ? getUserPhoto(gObj) : "",
+                  actions: [{ label: "Join Group", cls: "primary", icon: "users", onClick: () => joinGroupByCodeOrId(pt.id) }]
+                }));
+              } else if (pt.type === "call") {
+                b.appendChild(buildRichActionCard({
+                  iconName: "video", iconTone: "emerald", badge: "Call Link",
+                  title: "Join Live Call", sub: "Tap to enter call",
+                  actions: [{ label: "Join Call", cls: "emerald", icon: "video", onClick: () => joinCallById(pt.id) }]
+                }));
+              }
+            });
+          }
         }
 
         // Inline translation box
@@ -5324,6 +6411,12 @@
 
         const foot = document.createElement("div");
         foot.className = "bubble-foot";
+        if (starredSet.has(m.id)) {
+          const stIco = document.createElement("span");
+          stIco.textContent = "★";
+          stIco.style.color = "#f59e0b";
+          foot.appendChild(stIco);
+        }
         const timeSpan = document.createElement("span");
         timeSpan.textContent = formatTime(m.timestamp);
         foot.appendChild(timeSpan);
@@ -5356,6 +6449,13 @@
         if (!m._pending && m.mediaType !== "call") {
           const acts = document.createElement("div");
           acts.className = "bubble-actions";
+          const starBtn = document.createElement("button");
+          starBtn.type = "button";
+          starBtn.className = "act-btn";
+          starBtn.title = starredSet.has(m.id) ? "Unstar" : "Star";
+          starBtn.textContent = starredSet.has(m.id) ? "★" : "☆";
+          starBtn.addEventListener("click", () => toggleStarMessage(m));
+          acts.appendChild(starBtn);
           ["❤️", "👍", "😂"].forEach((em) => {
             const rb = document.createElement("button");
             rb.type = "button"; rb.className = "mini-action"; rb.textContent = em; rb.title = "React " + em;
@@ -5498,14 +6598,19 @@
       const preview = text
         || (mediaType === "todo" ? ("☑ To-Do: " + (extra.pollQuestion || "Checklist"))
           : mediaType === "location" ? ("📍 " + (extra.locationName || "Shared location"))
+          : mediaType === "group_invite" ? ("👥 Group Invite: " + (fileName || "Join Group"))
+          : mediaType === "call_link" ? ("📞 Call Link: " + (fileName || "Join Call"))
+          : mediaType === "contact" ? ("👤 Contact: " + (fileName || "Shared Contact"))
           : mediaType === "image" ? "📷 Photo"
           : mediaType === "audio" ? "🎙 Voice message"
           : mediaType === "video" ? "🎥 Video"
           : "📎 " + (fileName || "Attachment"));
+      const disSecs = Number((currentUser?.disappearingChatTimers || {})[target.chatId] || 0);
       const msg = {
         id: msgId, chatId: target.chatId,
         senderUsername: currentUser.username, receiverUsername: target.otherUsername,
         text, timestamp: now, mediaUrl, mediaType, fileName, fileSize, status: "sent",
+        expiresAt: disSecs > 0 ? (now + disSecs * 1000) : 0,
         replyToId: (!targetOverride && replyToMsg) ? replyToMsg.id : "",
         replyToSender: (!targetOverride && replyToMsg) ? (replyToMsg.senderUsername || "") : "",
         replyToText: (!targetOverride && replyToMsg) ? (replyToMsg.text || "[" + (replyToMsg.mediaType || "message") + "]") : "",
@@ -5606,6 +6711,80 @@
     $("attachMenuLocBtn").addEventListener("click", () => {
       attachMenu.classList.add("hidden");
       openLocationModal();
+    });
+    function openContactShareModal() {
+      if (!currentUser || !selectedTarget) { showToast("Select a chat first"); return; }
+      $("csSearchInput").value = "";
+      $("csManualName").value = "";
+      $("csManualPhone").value = "";
+      const renderUsers = () => {
+        const list = $("csUsersList");
+        list.replaceChildren();
+        const q = $("csSearchInput").value.trim().toLowerCase();
+        const me = cleanUser(currentUser.username);
+        allUsers
+          .filter((u) => cleanUser(u.username) !== me)
+          .filter((u) => !q || String(u.displayName || "").toLowerCase().includes(q) || cleanUser(u.username).includes(q))
+          .slice(0, 30)
+          .forEach((u) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pd-member-row";
+            btn.appendChild(createAvatarNode(u.displayName || u.username, getVisibleUserPhoto(u), isUserOnlineVisible(u), 34));
+            const meta = document.createElement("div");
+            meta.style.cssText = "flex:1;min-width:0";
+            const t = document.createElement("div");
+            t.style.cssText = "font-size:13px;font-weight:700";
+            t.textContent = u.displayName || ("@" + u.username);
+            const s = document.createElement("div");
+            s.style.cssText = "font-size:11px;color:var(--muted)";
+            s.textContent = "@" + cleanUser(u.username);
+            meta.appendChild(t); meta.appendChild(s);
+            btn.appendChild(meta);
+            btn.addEventListener("click", async () => {
+              $("contactShareModal").classList.add("hidden");
+              await dispatchOutgoingMessage({
+                text: "Shared contact: " + (u.displayName || ("@" + u.username)),
+                mediaType: "contact",
+                fileName: u.displayName || ("@" + u.username),
+                fileSize: "@" + cleanUser(u.username)
+              });
+            });
+            list.appendChild(btn);
+          });
+      };
+      $("csSearchInput").oninput = renderUsers;
+      renderUsers();
+      $("contactShareModal").classList.remove("hidden");
+    }
+    $("closeContactShareBtn").addEventListener("click", () => $("contactShareModal").classList.add("hidden"));
+    $("cancelContactShareBtn").addEventListener("click", () => $("contactShareModal").classList.add("hidden"));
+    $("sendManualContactBtn").addEventListener("click", async () => {
+      const name = $("csManualName").value.trim();
+      const phone = $("csManualPhone").value.trim();
+      if (!name || !phone) { showToast("Enter both name and phone / @username"); return; }
+      $("contactShareModal").classList.add("hidden");
+      await dispatchOutgoingMessage({
+        text: "Shared contact: " + name,
+        mediaType: "contact",
+        fileName: name,
+        fileSize: phone
+      });
+    });
+    if ($("attachMenuContactBtn")) $("attachMenuContactBtn").addEventListener("click", () => {
+      attachMenu.classList.add("hidden");
+      openContactShareModal();
+    });
+    if ($("attachMenuCallLinkBtn")) $("attachMenuCallLinkBtn").addEventListener("click", () => {
+      attachMenu.classList.add("hidden");
+      createAndSendCallLink("video");
+    });
+    if ($("attachMenuGroupInviteBtn")) $("attachMenuGroupInviteBtn").addEventListener("click", () => {
+      attachMenu.classList.add("hidden");
+      if (selectedTarget?.type === "group") {
+        const gObj = allGroups.find((g) => g.id === selectedTarget.id);
+        if (gObj) sendGroupInviteToActiveChat(gObj);
+      }
     });
     attachFileInput.addEventListener("change", () => {
       const file = attachFileInput.files?.[0];
@@ -7665,6 +8844,7 @@
       const drawerBackdrop = $("peerProfileModal");
       if (!drawerBackdrop) return;
       drawerBackdrop.classList.remove("open");
+      document.body.classList.remove("pd-open");
       drawerBackdrop.setAttribute("aria-hidden", "true");
       clearTimeout(pdCloseTimer);
       pdCloseTimer = setTimeout(() => {
@@ -7833,12 +9013,11 @@
         const u = String(m.mediaUrl || "");
         const mType = String(m.mediaType || "").toLowerCase();
         if (u && (mType === "image" || mType === "gif" || u.startsWith("data:image/"))) {
-          const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
-          if (safe) mediaItems.push({ kind: "image", url: safe, name: m.fileName || "Photo" });
-        } else if (u && (mType === "video" || u.startsWith("data:video/"))) {
-          const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
-          if (safe) mediaItems.push({ kind: "video", url: safe, name: m.fileName || "Video" });
-        } else if (u && mType !== "todo" && mType !== "location" && mType !== "poll" && mType !== "call") {
+          const safe = u.startsWith("data:") || u.startsWith("fs_chunked:") ? u : normalizeImageUrl(u);
+          if (safe) mediaItems.push({ kind: "image", url: safe, name: m.fileName || "Photo", msgId: m.id || "", chatId: m.chatId || target.chatId || "" });
+        } else if (u && isVideoMessage(m)) {
+          mediaItems.push({ kind: "video", url: u, name: m.fileName || "Video", msgId: m.id || "", chatId: m.chatId || target.chatId || "" });
+        } else if (u && !["todo","location","poll","call","group_invite","call_link","contact"].includes(mType)) {
           const safe = u.startsWith("data:") ? u : normalizeImageUrl(u);
           if (safe) docItems.push({ url: safe, name: m.fileName || (mType === "audio" ? "Voice message" : "Document"), isAudio: mType === "audio" || u.startsWith("data:audio/") });
         }
@@ -7862,7 +9041,7 @@
 
       const mediaStrip = $("peerMediaStrip");
       mediaStrip.replaceChildren();
-      const imageGalleryUrls = mediaItems.filter((x) => x.kind === "image").map((x) => x.url).reverse();
+      const imageGalleryUrls = mediaItems.filter((x) => x.kind === "image" && !x.url.startsWith("fs_chunked:")).map((x) => x.url).reverse();
       if (!mediaItems.length) {
         const empty = document.createElement("div");
         empty.className = "pd-empty";
@@ -7875,23 +9054,47 @@
           tile.className = "pd-media-tile";
           if (item.kind === "video") {
             const vid = document.createElement("video");
-            vid.src = item.url;
             vid.preload = "metadata";
             vid.muted = true;
+            vid.playsInline = true;
             tile.appendChild(vid);
             const badge = document.createElement("div");
             badge.className = "pd-video-badge";
             badge.appendChild(createSvgIcon("play", "lg"));
             tile.appendChild(badge);
-            tile.addEventListener("click", () => window.open(item.url, "_blank", "noopener,noreferrer"));
+            resolveChatMediaUrl(item.url, item.chatId, item.msgId, true).then((resolved) => {
+              if (!resolved) return;
+              vid.src = resolved;
+              tile.onclick = () => {
+                const win = window.open("", "_blank", "noopener,noreferrer");
+                if (win) {
+                  const v = win.document.createElement("video");
+                  v.src = resolved; v.controls = true; v.autoplay = true;
+                  v.style.cssText = "width:100vw;height:100vh;background:#000;object-fit:contain;margin:0";
+                  win.document.body.style.cssText = "margin:0;background:#000";
+                  win.document.body.appendChild(v);
+                } else {
+                  window.open(resolved, "_blank", "noopener,noreferrer");
+                }
+              };
+            });
           } else {
             const img = document.createElement("img");
-            img.src = item.url;
             img.alt = item.name || "Shared media";
             img.loading = "lazy";
             tile.appendChild(img);
-            const gIdx = imageGalleryUrls.indexOf(item.url);
-            tile.addEventListener("click", () => openLightboxGallery(imageGalleryUrls, gIdx >= 0 ? gIdx : 0));
+            if (item.url.startsWith("fs_chunked:")) {
+              resolveChatMediaUrl(item.url, item.chatId, item.msgId, false).then((resolved) => {
+                if (resolved) {
+                  img.src = resolved;
+                  tile.onclick = () => openLightboxGallery([resolved], 0);
+                }
+              });
+            } else {
+              img.src = item.url;
+              const gIdx = imageGalleryUrls.indexOf(item.url);
+              tile.onclick = () => openLightboxGallery(imageGalleryUrls, gIdx >= 0 ? gIdx : 0);
+            }
           }
           mediaStrip.appendChild(tile);
         });
@@ -7987,6 +9190,216 @@
         setTimeout(() => $("chatSearchInput")?.focus(), 120);
       };
 
+      // === WhatsApp Chat Options (Disappearing, Chat Lock, Mute, Starred, Clear/Delete) ===
+      const optsSec = $("peerChatOptionsSection");
+      const showChatOpts = Boolean(currentUser && target.chatId && (target.type === "direct" || target.type === "group"));
+      if (optsSec) {
+        optsSec.classList.toggle("hidden", !showChatOpts);
+        if (showChatOpts) {
+          const curTimer = Number((currentUser.disappearingChatTimers || {})[target.chatId] || 0);
+          const disSel = $("pdDisappearSelect");
+          const disSub = $("pdDisappearSub");
+          const labelForSecs = (s) => s === 86400 ? "24 hours" : s === 604800 ? "7 days" : s === 7776000 ? "90 days" : "Off";
+          if (disSel) {
+            disSel.value = String(curTimer);
+            disSub.textContent = labelForSecs(curTimer);
+            disSel.onchange = async () => {
+              const sec = Number(disSel.value || 0);
+              const nextMap = { ...(currentUser.disappearingChatTimers || {}) };
+              if (sec > 0) nextMap[target.chatId] = sec; else delete nextMap[target.chatId];
+              currentUser.disappearingChatTimers = nextMap;
+              disSub.textContent = labelForSecs(sec);
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), { disappearingChatTimers: nextMap }, { merge: true }).catch(() => {});
+              showToast("Disappearing messages: " + labelForSecs(sec));
+            };
+          }
+          const isLocked = Array.isArray(currentUser.lockedChats) && currentUser.lockedChats.includes(target.chatId);
+          const lockTgl = $("pdChatLockToggle");
+          const lockSub = $("pdChatLockSub");
+          if (lockTgl) {
+            lockTgl.classList.toggle("on", isLocked);
+            lockSub.textContent = isLocked ? "Locked with PIN" : "Protect with PIN";
+            lockTgl.onclick = async () => {
+              if (!isLocked) {
+                const needNew = !currentUser.chatLockPin;
+                const pin = await openChatLockPinDialog({
+                  title: needNew ? "Set Chat Lock PIN" : "Confirm PIN to Lock Chat",
+                  sub: needNew ? "Choose a 4-digit PIN to protect locked chats." : "Enter your PIN to lock this chat.",
+                  requireNew: needNew
+                });
+                if (!pin) return;
+                const nextLocked = Array.from(new Set([...(currentUser.lockedChats || []), target.chatId]));
+                currentUser.lockedChats = nextLocked;
+                currentUser.chatLockPin = currentUser.chatLockPin || pin;
+                unlockedChatIdsSession.add(target.chatId);
+                lockTgl.classList.add("on");
+                lockSub.textContent = "Locked with PIN";
+                if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), { lockedChats: nextLocked, chatLockPin: currentUser.chatLockPin }, { merge: true }).catch(() => {});
+                showToast("Chat locked!");
+              } else {
+                const pin = await openChatLockPinDialog({ title: "Unlock Chat", sub: "Enter your PIN to remove chat lock.", requireNew: false });
+                if (!pin) return;
+                const nextLocked = (currentUser.lockedChats || []).filter((id) => id !== target.chatId);
+                currentUser.lockedChats = nextLocked;
+                lockTgl.classList.remove("on");
+                lockSub.textContent = "Protect with PIN";
+                if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), { lockedChats: nextLocked }, { merge: true }).catch(() => {});
+                showToast("Chat unlocked!");
+              }
+            };
+          }
+          const isMuted = Array.isArray(currentUser.mutedChats) && currentUser.mutedChats.includes(target.chatId);
+          const muteTgl = $("pdMuteToggle");
+          const muteSub = $("pdMuteSub");
+          if (muteTgl) {
+            muteTgl.classList.toggle("on", isMuted);
+            muteSub.textContent = isMuted ? "Muted" : "Alerts enabled";
+            muteTgl.onclick = async () => {
+              const nextMuted = isMuted
+                ? (currentUser.mutedChats || []).filter((id) => id !== target.chatId)
+                : Array.from(new Set([...(currentUser.mutedChats || []), target.chatId]));
+              currentUser.mutedChats = nextMuted;
+              muteTgl.classList.toggle("on", !isMuted);
+              muteSub.textContent = !isMuted ? "Muted" : "Alerts enabled";
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "users", currentUser.uid), { mutedChats: nextMuted }, { merge: true }).catch(() => {});
+              showToast(!isMuted ? "Notifications muted" : "Notifications unmuted");
+              openPeerProfileModal(target);
+            };
+          }
+          const starredSet = getStarredIdsSet();
+          const starredHere = (sameChat ? currentMessages : []).filter((m) => starredSet.has(m.id));
+          $("pdStarredLabel").textContent = "Starred messages (" + starredHere.length + ")";
+          $("pdStarredBtn").onclick = () => {
+            const list = $("starredMsgsList");
+            list.replaceChildren();
+            if (!starredHere.length) {
+              const em = document.createElement("div");
+              em.className = "pd-empty";
+              em.textContent = "No starred messages in this chat yet. Hover a message and click ☆.";
+              list.appendChild(em);
+            } else {
+              starredHere.forEach((sm) => {
+                const card = document.createElement("div");
+                card.className = "starred-msg-card";
+                const meta = document.createElement("div");
+                meta.className = "starred-msg-meta";
+                meta.textContent = "@" + (sm.senderUsername || "user") + " • " + formatTime(sm.timestamp);
+                const txt = document.createElement("div");
+                txt.textContent = sm.text || ("[" + (sm.mediaType || "message") + "]");
+                card.appendChild(meta); card.appendChild(txt);
+                list.appendChild(card);
+              });
+            }
+            $("starredMsgsModal").classList.remove("hidden");
+          };
+        }
+      }
+      if ($("closeStarredMsgsBtn")) $("closeStarredMsgsBtn").onclick = () => $("starredMsgsModal").classList.add("hidden");
+
+      // === Group Invite Link, Group Calls & Admin Settings ===
+      const grpAdminSec = $("peerGroupAdminSection");
+      if (grpAdminSec) {
+        const isGrp = target.type === "group";
+        grpAdminSec.classList.toggle("hidden", !isGrp);
+        if (isGrp) {
+          const gObj = allGroups.find((g) => g.id === target.id) || { id: target.id, name: target.title };
+          const amAdmin = isGroupAdmin(gObj, me);
+          const whoCanInvite = gObj.whoCanInvite || "ALL_MEMBERS";
+          const canShareInvite = amAdmin || whoCanInvite === "ALL_MEMBERS";
+          ensureGroupInviteCode(gObj).then((code) => {
+            const inviteUrl = SHARE_WEB_BASE_URL + "?g=" + encodeURIComponent(code || gObj.id);
+            $("pdGroupInviteLink").textContent = canShareInvite ? inviteUrl : "Invite links restricted to group admins";
+            $("pdGroupCopyInviteBtn").onclick = () => canShareInvite ? copyOrShareLink(inviteUrl, gObj.name || "Group", inviteUrl) : showToast("Only admins can invite");
+            $("pdGroupSendInviteBtn").onclick = () => canShareInvite ? sendGroupInviteToActiveChat(gObj) : showToast("Only admins can invite");
+            $("pdGroupQrInviteBtn").onclick = () => canShareInvite ? openShareQrModal({
+              title: gObj.name || "Group",
+              subtitle: (gObj.memberUsernames?.length || 1) + " members • Group Invite",
+              badge: "GROUP INVITE",
+              photoUrl,
+              url: inviteUrl,
+              shareText: "Join '" + (gObj.name || "Group") + "' on Messenger Tour: " + inviteUrl
+            }) : showToast("Only admins can invite");
+            $("pdGroupResetInviteBtn").classList.toggle("hidden", !amAdmin);
+            $("pdGroupResetInviteBtn").onclick = async () => {
+              const nextCode = generateInviteCode(12);
+              gObj.inviteCode = nextCode;
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", gObj.id), { inviteCode: nextCode }, { merge: true }).catch(() => {});
+              showToast("Invite link reset! Old link revoked.");
+              openPeerProfileModal(target);
+            };
+          });
+          $("pdGroupVoiceCallBtn").onclick = () => startGroupCall(target, "audio");
+          $("pdGroupCallLinkBtn").onclick = () => createAndSendCallLink("video", target);
+
+          const adminControls = $("pdGroupAdminControls");
+          adminControls.classList.toggle("hidden", !amAdmin);
+          if (amAdmin) {
+            const invOnlyTgl = $("pdGroupInviteOnlyToggle");
+            invOnlyTgl.classList.toggle("on", Boolean(gObj.inviteOnly));
+            invOnlyTgl.onclick = async () => {
+              const next = !Boolean(gObj.inviteOnly);
+              gObj.inviteOnly = next;
+              invOnlyTgl.classList.toggle("on", next);
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", gObj.id), { inviteOnly: next }, { merge: true }).catch(() => {});
+              showToast(next ? "Invite-only mode enabled" : "Invite-only mode disabled");
+            };
+            const whoSel = $("pdGroupWhoCanInvite");
+            whoSel.value = whoCanInvite;
+            whoSel.onchange = async () => {
+              const val = whoSel.value;
+              gObj.whoCanInvite = val;
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", gObj.id), { whoCanInvite: val }, { merge: true }).catch(() => {});
+              showToast("Updated who can invite");
+            };
+            const admMsgTgl = $("pdGroupAdminsMsgToggle");
+            admMsgTgl.classList.toggle("on", Boolean(gObj.onlyAdminsCanMessage));
+            admMsgTgl.onclick = async () => {
+              const next = !Boolean(gObj.onlyAdminsCanMessage);
+              gObj.onlyAdminsCanMessage = next;
+              admMsgTgl.classList.toggle("on", next);
+              if (fb) await fb.fsMod.setDoc(fb.fsMod.doc(fb.db, "groups", gObj.id), { onlyAdminsCanMessage: next }, { merge: true }).catch(() => {});
+              showToast(next ? "Only admins can message" : "All members can message");
+            };
+          }
+        }
+      }
+
+      // === Clear / Delete Chat ===
+      const clearBtn = $("peerClearChatBtn");
+      const delBtn = $("peerDeleteChatBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !sameChat);
+        clearBtn.onclick = async () => {
+          if (!fb || !currentUser || !sameChat) return;
+          if (!confirm("Clear all messages in this chat for you?")) return;
+          currentMessages.forEach((m) => {
+            fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "chats", target.chatId, "messages", m.id), {
+              deletedFor: fb.fsMod.arrayUnion(me)
+            }).catch(() => {});
+          });
+          showToast("Chat cleared for you");
+        };
+      }
+      if (delBtn) {
+        delBtn.classList.toggle("hidden", !currentUser || target.type === "channel");
+        delBtn.onclick = async () => {
+          if (!fb || !currentUser) return;
+          if (!confirm("Remove this chat from your list?")) return;
+          if (target.type === "group") {
+            await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "groups", target.id), {
+              memberUsernames: fb.fsMod.arrayRemove(currentUser.username)
+            }).catch(() => {});
+            showToast("Left group");
+          } else {
+            await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "chats", target.chatId), {
+              deletedFor: fb.fsMod.arrayUnion(me)
+            }).catch(() => {});
+            showToast("Chat removed");
+          }
+          closePeerProfileDrawer();
+        };
+      }
+
       const peerShareBtn = $("peerShareQrBtn");
       const openShare = (() => {
         if (target.type === "direct") {
@@ -8012,6 +9425,17 @@
             url,
             shareText: "Join channel '" + displayName + "' on Messenger Tour: " + url
           });
+        } else if (target.type === "group") {
+          const gObj = allGroups.find((g) => g.id === target.id) || {};
+          const url = SHARE_WEB_BASE_URL + "?g=" + encodeURIComponent(gObj.inviteCode || target.id);
+          return () => openShareQrModal({
+            title: displayName,
+            subtitle: (gObj.memberUsernames?.length || 1) + " members • Group Invite",
+            badge: "GROUP INVITE",
+            photoUrl,
+            url,
+            shareText: "Join group '" + displayName + "' on Messenger Tour: " + url
+          });
         }
         return null;
       })();
@@ -8027,6 +9451,7 @@
 
       modal.classList.remove("hidden");
       modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("pd-open");
       requestAnimationFrame(() => modal.classList.add("open"));
     }
 
@@ -8183,24 +9608,32 @@
         const sp = new URLSearchParams(window.location.search || "");
         const uParam = sp.get("u") || sp.get("profile") || sp.get("user") || "";
         const cParam = sp.get("channel") || sp.get("channelId") || sp.get("c") || "";
-        if (cParam.trim()) {
-          return { type: "channel", id: cParam.trim() };
-        }
-        if (uParam.trim()) {
-          return { type: "profile", id: cleanUser(uParam).replace(/^@+/, "") };
-        }
+        const gParam = sp.get("g") || sp.get("group") || sp.get("invite") || "";
+        const callParam = sp.get("call") || sp.get("callId") || "";
+        if (callParam.trim()) return { type: "call", id: callParam.trim() };
+        if (gParam.trim()) return { type: "group", id: gParam.trim() };
+        if (cParam.trim()) return { type: "channel", id: cParam.trim() };
+        if (uParam.trim()) return { type: "profile", id: cleanUser(uParam).replace(/^@+/, "") };
         const hash = String(window.location.hash || "").replace(/^#/, "").trim();
         if (hash) {
           const hm = hash.match(/^(?:u|user|profile)\/([^/?#]+)/i);
           if (hm && hm[1]) return { type: "profile", id: cleanUser(decodeURIComponent(hm[1])).replace(/^@+/, "") };
           const cm = hash.match(/^(?:c|channel)\/([^/?#]+)/i);
           if (cm && cm[1]) return { type: "channel", id: decodeURIComponent(cm[1]).trim() };
+          const gm = hash.match(/^(?:g|group|invite)\/([^/?#]+)/i);
+          if (gm && gm[1]) return { type: "group", id: decodeURIComponent(gm[1]).trim() };
+          const calm = hash.match(/^call\/([^/?#]+)/i);
+          if (calm && calm[1]) return { type: "call", id: decodeURIComponent(calm[1]).trim() };
         }
         const path = String(window.location.pathname || "");
         const pu = path.match(/\/(?:u|user|profile)\/([^/?#]+)/i);
         if (pu && pu[1]) return { type: "profile", id: cleanUser(decodeURIComponent(pu[1])).replace(/^@+/, "") };
         const pc = path.match(/\/(?:c|channel)\/([^/?#]+)/i);
         if (pc && pc[1]) return { type: "channel", id: decodeURIComponent(pc[1]).trim() };
+        const pg = path.match(/\/(?:g|group|invite)\/([^/?#]+)/i);
+        if (pg && pg[1]) return { type: "group", id: decodeURIComponent(pg[1]).trim() };
+        const pcall = path.match(/\/call\/([^/?#]+)/i);
+        if (pcall && pcall[1]) return { type: "call", id: decodeURIComponent(pcall[1]).trim() };
       } catch {}
       return null;
     }
@@ -8351,6 +9784,14 @@
         switchMode("chat");
         return true;
       }
+      if (target.type === "group") {
+        joinGroupByCodeOrId(target.id);
+        return true;
+      }
+      if (target.type === "call") {
+        joinCallById(target.id);
+        return true;
+      }
       return false;
     }
 
@@ -8417,25 +9858,43 @@
       if (!target || !target.id) return;
       currentLandingTarget = target;
       const isChannel = target.type === "channel";
-      const shareUrl = isChannel ? buildChannelShareUrl(target.id) : buildProfileShareUrl(target.id);
-      const appUri = isChannel ? buildChannelAppUri(target.id) : buildProfileAppUri(target.id);
-      const friendlyName = isChannel
-        ? (target.id.replace(/^channel_/, "").replace(/[_-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()) || "Channel")
-        : ("@" + cleanUser(target.id));
+      const isGroup = target.type === "group";
+      const isCall = target.type === "call";
+      const shareUrl = isCall
+        ? (SHARE_WEB_BASE_URL + "?call=" + encodeURIComponent(target.id))
+        : isGroup
+          ? (SHARE_WEB_BASE_URL + "?g=" + encodeURIComponent(target.id))
+          : isChannel ? buildChannelShareUrl(target.id) : buildProfileShareUrl(target.id);
+      const appUri = isCall
+        ? (SHARE_APP_SCHEME + "://call/" + encodeURIComponent(target.id))
+        : isGroup
+          ? (SHARE_APP_SCHEME + "://g/" + encodeURIComponent(target.id))
+          : isChannel ? buildChannelAppUri(target.id) : buildProfileAppUri(target.id);
+      const friendlyName = isCall
+        ? "Live Call Invite"
+        : isGroup
+          ? (findGroupByCodeOrId(target.id)?.name || "Group Invite")
+          : isChannel
+            ? (target.id.replace(/^channel_/, "").replace(/[_-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()) || "Channel")
+            : ("@" + cleanUser(target.id));
 
       const logo = $("shareLandingLogo");
       if (logo) logo.src = getBrandLogoDataUrl();
-      $("shareLandingBadge").textContent = isChannel ? "MESSENGER TOUR CHANNEL" : "MESSENGER TOUR PROFILE";
+      $("shareLandingBadge").textContent = isCall ? "MESSENGER TOUR CALL LINK" : isGroup ? "MESSENGER TOUR GROUP INVITE" : isChannel ? "MESSENGER TOUR CHANNEL" : "MESSENGER TOUR PROFILE";
       $("shareLandingName").textContent = friendlyName;
-      $("shareLandingHandle").textContent = isChannel ? "Public Broadcast Channel" : ("@" + cleanUser(target.id) + " on Messenger Tour");
-      $("shareLandingBio").textContent = isChannel
-        ? "Open this channel in the Messenger Tour app or web to view updates and subscribe."
-        : "Chat, call, and share updates directly with this Messenger Tour profile.";
+      $("shareLandingHandle").textContent = isCall ? "Join this live voice/video call" : isGroup ? "Tap Join Group to enter" : isChannel ? "Public Broadcast Channel" : ("@" + cleanUser(target.id) + " on Messenger Tour");
+      $("shareLandingBio").textContent = isCall
+        ? "Open this call link in the Messenger Tour app or right here in your browser."
+        : isGroup
+          ? "Join this Messenger Tour group chat via app or web."
+          : isChannel
+            ? "Open this channel in the Messenger Tour app or web to view updates and subscribe."
+            : "Chat, call, and share updates directly with this Messenger Tour profile.";
       $("shareLandingVerified").classList.add("hidden");
       $("shareLandingUrlPill").textContent = shareUrl;
       $("shareLandingOpenAppBtn").href = appUri;
       $("shareLandingApkBtn").href = APK_DIRECT_URL;
-      $("shareLandingOpenWebBtn").textContent = isChannel ? "📢 Open Channel on Web" : "💬 Message on Messenger Tour Web";
+      $("shareLandingOpenWebBtn").textContent = isCall ? "📞 Join Call on Web" : isGroup ? "👥 Join Group on Web" : isChannel ? "📢 Open Channel on Web" : "💬 Message on Messenger Tour Web";
 
       const avSlot = $("shareLandingAvatar");
       avSlot.replaceChildren();
