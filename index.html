@@ -5446,7 +5446,7 @@
         await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, "calls", callId), {
           status: "accepted",
           acceptedAt: Date.now(),
-          receiverRinging: true,
+          receiverRinging: false,
           isReceiverVideoOn: callType === "video",
           isReceiverMuted: false
         });
