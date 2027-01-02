@@ -6072,7 +6072,12 @@
       const q = chatSearchInput.value.trim().toLowerCase();
       const nowMs = Date.now();
       const starredSet = getStarredIdsSet();
-      const combined = [...currentMessages, ...pendingOptimistic]
+      const dedupMap = new Map();
+      [...pendingOptimistic, ...currentMessages].forEach((m) => {
+        if (!m || !m.id || String(m.id).startsWith("summary_")) return;
+        dedupMap.set(m.id, m);
+      });
+      const combined = Array.from(dedupMap.values())
         .filter((m) => !(Number(m.expiresAt || 0) > 0 && Number(m.expiresAt) <= nowMs))
         .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
